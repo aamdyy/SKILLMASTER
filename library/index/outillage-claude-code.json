@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-16T14:10:57.613Z",
+  "genere_le": "2026-11-23T16:25:59.304Z",
   "type": "outillage-claude-code",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -253,40 +253,6 @@
   ],
   "ajouts": [
     {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
-      "nom": "building-python-mcp-servers",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/mcp-server-design",
-      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
-      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
-      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
-      "licence": "MIT",
-      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
-      "note": 8,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
-      "nom": "mcp-integration",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/plugin-dev/skills/mcp-integration",
-      "skill_md": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
-      "sha_epingle": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6",
-      "empreinte": "9019d325e27db1c6475ea3e7ebda6ed4408fdf1109d41dd795bfc5458df24fd3",
-      "licence": "Apache-2.0",
-      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
       "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
       "nom": "writing-hookify-rules",
       "place": "ajout",
@@ -315,76 +281,38 @@
       ]
     },
     {
-      "id": "nvidia/skillspector/skills/skill-inspector",
-      "nom": "skill-inspector",
+      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
+      "nom": "mcp-integration",
       "place": "ajout",
-      "repo": "NVIDIA/SkillSpector",
-      "chemin_skill": "skills/skill-inspector",
-      "skill_md": "skills/skill-inspector/SKILL.md",
-      "sha_epingle": "e48d771a26f7398b36256ceb8d8f94adce3d5c44",
-      "empreinte": "4c517862413f1eed5a31b197eaacc7fd1665095c5de94e6d5f1a9f3ff20db310",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/plugin-dev/skills/mcp-integration",
+      "skill_md": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "sha_epingle": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6",
+      "empreinte": "9019d325e27db1c6475ea3e7ebda6ed4408fdf1109d41dd795bfc5458df24fd3",
       "licence": "Apache-2.0",
-      "resume_fr": "analyse un skill avant installation avec SkillSpector → évite les skills malveillants ou trop permissifs",
-      "note": 10,
-      "editeur_confiance": false,
+      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
+      "note": 9,
+      "editeur_confiance": true,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
     },
     {
-      "id": "juliusbrussee/caveman/skills/caveman-learn",
-      "nom": "caveman-learn",
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
+      "nom": "building-python-mcp-servers",
       "place": "ajout",
-      "repo": "JuliusBrussee/caveman",
-      "chemin_skill": "skills/caveman-learn",
-      "skill_md": "skills/caveman-learn/SKILL.md",
-      "sha_epingle": "3dc497a7f858c774d6e15b25e8c6120ef3a0eda8",
-      "empreinte": "491746ac03cc3c02647f8869ff1e95058e77ad26bdfd0f2a66aeb482a3fe1af9",
-      "licence": "Apache-2.0",
-      "resume_fr": "mesure où partent les tokens, propose des corrections validées → coûts réduits, économies mesurées",
-      "note": 9,
+      "repo": "kajisho5/ffmpeg-skill",
+      "chemin_skill": ".claude/skills/mcp-server-design",
+      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
+      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
+      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
+      "licence": "MIT",
+      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
+      "note": 8,
       "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "eleve",
-          "source": "scan",
-          "code": "modifie la configuration de Claude Code"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "tests/skill-file.test.mjs"
-        },
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "CLAUDE.md ou .claude/ embarqué : instructions lues par Claude Code une fois dans le projet",
-          "detail": "CLAUDE.md"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "tests/index.js"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "donnees",
-          "code": "Lit les transcripts de sessions (JSONL) et copie des blocs de texte verbatim dans un magasin local ~/.caveman : données potentiellement sensibles persistées hors projet."
-        },
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "destruction",
-          "code": "Retire du CLAUDE.md ou de la mémoire le texte déplacé vers cavemem : action destructive sur la config, couverte par le consentement et la réversibilité décrits mais à surveiller."
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
@@ -407,193 +335,6 @@
           "source": "juge",
           "categorie": "autre",
           "code": "Les exemples rendent des données de contacts via innerHTML sans échappement : risque de XSS si les données proviennent de tiers, et le skill sert ce motif de référence."
-        }
-      ]
-    },
-    {
-      "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/coding-agent-sessions",
-      "nom": "coding-agent-sessions",
-      "place": "ajout",
-      "repo": "code-yeongyu/oh-my-openagent",
-      "chemin_skill": "packages/shared-skills/skills/coding-agent-sessions",
-      "skill_md": "packages/shared-skills/skills/coding-agent-sessions/SKILL.md",
-      "sha_epingle": "dba00eb69cc082572c495e90c6a04fd0eb4f2be6",
-      "empreinte": "7cf0fb16d3cb864cd37bd260713b9691ecd9a5208a0bdc2b036d6c0817c11c80",
-      "licence": "NOASSERTION",
-      "resume_fr": "retrouve les sessions passées de Codex, Claude, OpenCode → évite de répondre de mémoire",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/agent_sessions/aside_scanner.py, scripts/agent_sessions/cli.py, scripts/agent_sessions/file_scanners.py, script…"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "scripts/agent_sessions/__init__.py, scripts/agent_sessions/claude.py, scripts/agent_sessions/codex.py, scripts/agent_se…"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Les transcrits locaux peuvent contenir des secrets (clés, tokens, identifiants) qui seraient lus et renvoyés dans le contexte du modèle ou dans les sorties JSON"
-        }
-      ]
-    },
-    {
-      "id": "chromedevtools/chrome-devtools-mcp/skills/troubleshooting",
-      "nom": "troubleshooting",
-      "place": "ajout",
-      "repo": "ChromeDevTools/chrome-devtools-mcp",
-      "chemin_skill": "skills/troubleshooting",
-      "skill_md": "skills/troubleshooting/SKILL.md",
-      "sha_epingle": "7e10c08d30172f4a9d0dba64fa21890afebed09a",
-      "empreinte": "61c96d70a7fc241c7bb1b09212d58144c7c0385373e81a2712253d3142df049d",
-      "licence": "Apache-2.0",
-      "resume_fr": "diagnostique les échecs de connexion Chrome DevTools MCP → retrouve la cause sans tâtonner",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "donnees",
-          "code": "Demande de lire ~/.claude.json et d'autres fichiers de configuration utilisateur, qui peuvent contenir des jetons : l'agent devrait ne pas recopier leur contenu dans la conversation sans l'accord de …"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Lance `npx chrome-devtools-mcp@latest` sans version épinglée, donc exécution de code npm distant ; et `NODE_DEBUG=*` peut journaliser des données sensibles."
-        }
-      ]
-    },
-    {
-      "id": "juliusbrussee/caveman/skills/caveman-compress",
-      "nom": "caveman-compress",
-      "place": "ajout",
-      "repo": "JuliusBrussee/caveman",
-      "chemin_skill": "skills/caveman-compress",
-      "skill_md": "skills/caveman-compress/SKILL.md",
-      "sha_epingle": "9b243662ff98d392bc0a95b865a554583d71be75",
-      "empreinte": "f68bbffc1a2a65725240f845ec2a8faeb225679c64948645c60ef1d1000dca69",
-      "licence": "Apache-2.0",
-      "resume_fr": "compresse tes fichiers mémoire en caveman, envoyés au modèle → réduit les tokens d'entrée",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "scan",
-          "code": "accès à des secrets locaux (script scripts/compress.py)"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/__main__.py, scripts/benchmark.py, scripts/compress.py"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "scripts/__init__.py, scripts/cli.py, scripts/detect.py, scripts/validate.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le contenu complet du fichier est envoyé au fournisseur de modèle choisi (Claude, OpenAI-compatible, opencode) ; avec openai-compat sur un endpoint http non local, le fichier et la clé partent en cla…"
-        }
-      ]
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/champion-kit/skills/routines",
-      "nom": "routines",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/champion-kit/skills/routines",
-      "skill_md": "plugins/champion-kit/skills/routines/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "84c7d640397a66e10d695f97d85c16bd02688c017efb6afef4ef8e8d98e2bfb9",
-      "licence": "Apache-2.0",
-      "resume_fr": "planifie digest hebdo et contrôles mensuels du dépôt → suivi automatique, sans lancement manuel",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "virgiliojr94/book-to-skill/book-to-skill",
-      "nom": "book-to-skill",
-      "place": "ajout",
-      "repo": "virgiliojr94/book-to-skill",
-      "chemin_skill": "",
-      "skill_md": "SKILL.md",
-      "sha_epingle": "e7bb659d3261491c8b28793dcb9102fa64a46c22",
-      "empreinte": "d23b83dd95be0c05dfb9bb6aaf78c2e3d4a7c80144f37ccf89c511bdaa22e360",
-      "licence": "MIT",
-      "resume_fr": "extrait frameworks et principes d'un livre → applique les idées d'un auteur à tes projets",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "eleve",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf)"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "book_to_skill/cli.py, book_to_skill/config.py, book_to_skill/dependencies.py, book_to_skill/exceptions.py, book_to_skil…"
-        },
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "CLAUDE.md ou .claude/ embarqué : instructions lues par Claude Code une fois dans le projet",
-          "detail": "CLAUDE.md"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "book_to_skill/__init__.py, book_to_skill/__main__.py, book_to_skill/parsers/__init__.py, book_to_skill/parsers/calibre.…"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Le script de recherche d'extract.py inclut des chemins relatifs au projet courant (.claude/skills, skills/, etc.) : un dépôt malveillant peut y déposer un extract.py exécuté automatiquement."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Le bloc Bash exécute le script trouvé puis lit et écrit des fichiers dans des racines personnelles (~/.agents, ~/.claude) et crée des symlinks, sans confirmation explicite de la racine choisie."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "La commande de confiance Hermes (hermes skills trust) élargit les permissions sur un répertoire projet après génération."
         }
       ]
     },
@@ -655,6 +396,250 @@
           "source": "juge",
           "categorie": "reseau",
           "code": "Les sondes SSRF envoient des requêtes à des cibles sensibles (IMDS, file:///etc/passwd) via les outils du serveur ; mal utilisées, elles peuvent exposer des données locales"
+        }
+      ]
+    },
+    {
+      "id": "juliusbrussee/caveman/skills/caveman-compress",
+      "nom": "caveman-compress",
+      "place": "ajout",
+      "repo": "JuliusBrussee/caveman",
+      "chemin_skill": "skills/caveman-compress",
+      "skill_md": "skills/caveman-compress/SKILL.md",
+      "sha_epingle": "b89752f6bca5a26bfde8b019813554241800ca99",
+      "empreinte": "80dab4e1771cbde22cc83e350232181fc6e745e3209d2e650621252cc3e2b6c9",
+      "licence": "Apache-2.0",
+      "resume_fr": "compresse tes fichiers mémoire en style caveman → moins de tokens, copie lisible gardée",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "scan",
+          "code": "accès à des secrets locaux (script scripts/compress.py)"
+        },
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/__main__.py, scripts/benchmark.py, scripts/compress.py"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "scripts/__init__.py, scripts/cli.py, scripts/detect.py, scripts/validate.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Un CLAUDE.md réécrit par un LLM peut modifier silencieusement des consignes d'agent (risque d'intégrité des instructions chargées à chaque session)."
+        }
+      ]
+    },
+    {
+      "id": "anthropics/claude-plugins-official/plugins/champion-kit/skills/routines",
+      "nom": "routines",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/champion-kit/skills/routines",
+      "skill_md": "plugins/champion-kit/skills/routines/SKILL.md",
+      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "empreinte": "84c7d640397a66e10d695f97d85c16bd02688c017efb6afef4ef8e8d98e2bfb9",
+      "licence": "Apache-2.0",
+      "resume_fr": "planifie digest hebdo et contrôles mensuels du dépôt → suivi automatique, sans lancement manuel",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/coding-agent-sessions",
+      "nom": "coding-agent-sessions",
+      "place": "ajout",
+      "repo": "code-yeongyu/oh-my-openagent",
+      "chemin_skill": "packages/shared-skills/skills/coding-agent-sessions",
+      "skill_md": "packages/shared-skills/skills/coding-agent-sessions/SKILL.md",
+      "sha_epingle": "dba00eb69cc082572c495e90c6a04fd0eb4f2be6",
+      "empreinte": "7cf0fb16d3cb864cd37bd260713b9691ecd9a5208a0bdc2b036d6c0817c11c80",
+      "licence": "NOASSERTION",
+      "resume_fr": "retrouve les sessions passées de Codex, Claude, OpenCode → évite de répondre de mémoire",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/agent_sessions/aside_scanner.py, scripts/agent_sessions/cli.py, scripts/agent_sessions/file_scanners.py, script…"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "scripts/agent_sessions/__init__.py, scripts/agent_sessions/claude.py, scripts/agent_sessions/codex.py, scripts/agent_se…"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Les transcrits locaux peuvent contenir des secrets (clés, tokens, identifiants) qui seraient lus et renvoyés dans le contexte du modèle ou dans les sorties JSON"
+        }
+      ]
+    },
+    {
+      "id": "nanocoai/nanoclaw/.claude/skills/add-codex",
+      "nom": "add-codex",
+      "place": "ajout",
+      "repo": "nanocoai/nanoclaw",
+      "chemin_skill": ".claude/skills/add-codex",
+      "skill_md": ".claude/skills/add-codex/SKILL.md",
+      "sha_epingle": "53099d281f894521049e3930ee9e56d0dad7c1cf",
+      "empreinte": "39be86108675f84d24fce9459e1be6725cc05bbf6de54c16e9fe939cdd248222",
+      "licence": "MIT",
+      "resume_fr": "lance Codex comme agent complet par groupe → alternative à Claude, clés gardées dans le coffre",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "eleve",
+          "source": "scan",
+          "code": "télécharge et exécute un script (curl | sh) (script payload/setup/providers/codex.test.ts)"
+        },
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "payload/container/agent-runner/src/provider-contracts/codex.ts, payload/container/agent-runner/src/providers/codex-app-…"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le skill exécute pnpm dlx sur un paquet npm externe pendant la connexion ChatGPT, et installe un CLI global dans le conteneur."
+        },
+        {
+          "gravite": "eleve",
+          "source": "juge",
+          "categorie": "destruction",
+          "code": "Les étapes copient et écrasent de nombreux fichiers de trunk et suppriment des fichiers (rm -f) via des directives nc:run, sans confirmation."
+        }
+      ]
+    },
+    {
+      "id": "nanocoai/nanoclaw/.claude/skills/add-cursor",
+      "nom": "add-cursor",
+      "place": "ajout",
+      "repo": "nanocoai/nanoclaw",
+      "chemin_skill": ".claude/skills/add-cursor",
+      "skill_md": ".claude/skills/add-cursor/SKILL.md",
+      "sha_epingle": "67335cdda78857662781c1f2e5b56a464de9c397",
+      "empreinte": "a641bd9823912378831fe880f70fff0bfad0ade16fd7573640677e52fe28721a",
+      "licence": "MIT",
+      "resume_fr": "utilise Cursor comme agent complet, outils MCP compris → choisis ton agent par groupe",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "payload/container/agent-runner/src/provider-contracts/cursor.ts, payload/container/agent-runner/src/providers/cursor-au…"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Installe une dépendance tierce (@cursor/sdk) exécutée dans le conteneur et modifie des fichiers de barrel, sans mécanisme de vérification d'intégrité décrit."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "donnees",
+          "code": "Manipule une clé API Cursor et un fichier de transfert en mode 0600 ; la clé transite par une passerelle d'identifiants dont la sécurité n'est pas détaillée dans le skill."
+        }
+      ]
+    },
+    {
+      "id": "alirezarezvani/claude-skills/engineering/skills/mcp-oauth-triage",
+      "nom": "mcp-oauth-triage",
+      "place": "ajout",
+      "repo": "alirezarezvani/claude-skills",
+      "chemin_skill": "engineering/skills/mcp-oauth-triage",
+      "skill_md": "engineering/skills/mcp-oauth-triage/SKILL.md",
+      "sha_epingle": "8f082544116fc0d014188e521ca40304cdfc86b0",
+      "empreinte": "f18c029f28b07137ad63e729a57486b9a73ae7dfd5ee6cf70693cc45a6186de2",
+      "licence": "MIT",
+      "resume_fr": "classe la panne d'un connecteur OAuth MCP → évite de corriger le mauvais défaut",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/oauth_triage.py, scripts/run_fixtures.py"
+        }
+      ]
+    },
+    {
+      "id": "kkkkhazix/khazix-skills/neat-freak",
+      "nom": "neat-freak",
+      "place": "ajout",
+      "repo": "KKKKhazix/khazix-skills",
+      "chemin_skill": "neat-freak",
+      "skill_md": "neat-freak/SKILL.md",
+      "sha_epingle": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
+      "empreinte": "13964ee8f8988120f62e4e42d1ef5629901905a0c89799df2560f5fe77bb4c64",
+      "licence": "MIT",
+      "resume_fr": "aligne docs, CLAUDE.md et mémoire sur le code réel → plus de réponses contradictoires",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "scan",
+          "code": "lien symbolique",
+          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/taskflow/AGENTS.md"
+        },
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "evals/fixtures/eval-10-vibe-project/project/server.js, evals/fixtures/eval-11-unknown-platform/project/main.py, evals/f…"
+        },
+        {
+          "gravite": "info",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "CLAUDE.md ou .claude/ embarqué : instructions lues par Claude Code une fois dans le projet",
+          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/CLAUDE.md"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/taskflow/src/router.ts, evals/fixtures/eval-1-routine-dev-sync/workspa…"
         }
       ]
     }

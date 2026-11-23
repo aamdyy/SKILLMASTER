@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-16T14:10:57.612Z",
+  "genere_le": "2026-11-23T16:25:59.304Z",
   "type": "methode",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -11,11 +11,11 @@
       "repo": "EveryInc/compound-engineering-plugin",
       "chemin_skill": "skills/ce-debug",
       "skill_md": "skills/ce-debug/SKILL.md",
-      "sha_epingle": "ee46dde75a40e297bd8eac4055a410a771d3ac1d",
-      "empreinte": "0bc2264ad4a184169785f9bbc92d5aa92dce61fc83151dc8b0b1f68803c2b030",
+      "sha_epingle": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+      "empreinte": "46bac94cbd5e921632bfe85fecf73269a0049fa9f13d1d071764c7982343c0ca",
       "licence": "MIT",
-      "resume_fr": "trouve la cause d'un bug, puis corrige avec test → évite les correctifs au hasard",
-      "note": 9,
+      "resume_fr": "trouve la cause racine d'un bug avant correction → évite les correctifs qui masquent le problème",
+      "note": 8,
       "editeur_confiance": false,
       "risque_max": "moyen",
       "risque_max_projet": "eleve",
@@ -31,13 +31,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "execution",
-          "code": "Mode pipeline : commit et push automatiques sur la branche courante sans confirmation utilisateur"
+          "code": "En mode pipeline, le skill pousse automatiquement le correctif sur la branche courante et peut ouvrir une PR sans confirmation humaine"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "execution",
-          "code": "Lance un script Python local (packs-resolve.py) avant chaque édition, à auditer"
+          "code": "Le handoff interactif invoque ce-commit-push-pr qui pousse toute la branche dès que trois conditions sont jugées remplies, appréciation laissée à l'agent"
         }
       ]
     },
@@ -96,8 +96,8 @@
       "repo": "EveryInc/compound-engineering-plugin",
       "chemin_skill": "skills/ce-code-review",
       "skill_md": "skills/ce-code-review/SKILL.md",
-      "sha_epingle": "ee46dde75a40e297bd8eac4055a410a771d3ac1d",
-      "empreinte": "829e4bd24cbcaabe24cb27674b03faf0a10f571dc5aea20fc89e2e90c9e9872b",
+      "sha_epingle": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+      "empreinte": "860f09b925b89b180fb2d8e83cd4dff4aeb9585eb8e2b02833d96b794b990c5d",
       "licence": "MIT",
       "resume_fr": "relit une PR pour bugs, régressions et tests → évite de merger du code défectueux",
       "note": 9,
@@ -116,13 +116,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Invoquer le skill vaut autorisation d'envoyer le diff à un modèle pair externe via npx/acpx : du code relu peut quitter la machine sans confirmation renouvelée"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Exécution de paquets récupérés à la volée (npx) pour lancer le pair cross-modèle, sans version épinglée"
+          "code": "Une fois le skill invoqué, le diff local peut être envoyé à un modèle pair tiers via une route configurée, sans nouvelle confirmation de l'utilisateur ; seule une divulgation préalable est requise."
         }
       ]
     },
@@ -163,11 +157,11 @@
       "repo": "alibaba/open-code-review",
       "chemin_skill": "skills/open-code-review-delegate",
       "skill_md": "skills/open-code-review-delegate/SKILL.md",
-      "sha_epingle": "dd1a7e12a3565f5f7396acb394d83ab18102e6ce",
-      "empreinte": "b55c5af2f2ce050c9e91ed5e54026d874b59178417731c67726924ad41ec14be",
+      "sha_epingle": "e74f2c6bd4422bd1e12d257d1725bcce1d6b9ddd",
+      "empreinte": "a1b4e773471db84f7152d39f895aee76aad51e948d02514d0c9272a220cabed8",
       "licence": "Apache-2.0",
-      "resume_fr": "fait relire tes diffs par ton propre agent → revues plus ciblées, sans endpoint LLM",
-      "note": 10,
+      "resume_fr": "relit tes changements, commits et branches avec ton agent → sans clé API OCR séparée",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
@@ -374,6 +368,23 @@
       ]
     },
     {
+      "id": "obra/superpowers/skills/finishing-a-development-branch",
+      "nom": "finishing-a-development-branch",
+      "place": "ajout",
+      "repo": "obra/superpowers",
+      "chemin_skill": "skills/finishing-a-development-branch",
+      "skill_md": "skills/finishing-a-development-branch/SKILL.md",
+      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "empreinte": "79af101c0a3c11d3007579708febeed1350a21800ad602efe1fa7ae6addd9103",
+      "licence": "MIT",
+      "resume_fr": "te fait choisir merge, PR ou conservation après tests verts → évite les fusions hasardeuses",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
       "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
       "nom": "ce-dogfood",
       "place": "ajout",
@@ -405,33 +416,16 @@
       ]
     },
     {
-      "id": "obra/superpowers/skills/finishing-a-development-branch",
-      "nom": "finishing-a-development-branch",
-      "place": "ajout",
-      "repo": "obra/superpowers",
-      "chemin_skill": "skills/finishing-a-development-branch",
-      "skill_md": "skills/finishing-a-development-branch/SKILL.md",
-      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "empreinte": "79af101c0a3c11d3007579708febeed1350a21800ad602efe1fa7ae6addd9103",
-      "licence": "MIT",
-      "resume_fr": "te fait choisir merge, PR ou conservation après tests verts → évite les fusions hasardeuses",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
       "id": "alibaba/open-code-review/skills/open-code-review",
       "nom": "open-code-review",
       "place": "ajout",
       "repo": "alibaba/open-code-review",
       "chemin_skill": "skills/open-code-review",
       "skill_md": "skills/open-code-review/SKILL.md",
-      "sha_epingle": "dd1a7e12a3565f5f7396acb394d83ab18102e6ce",
-      "empreinte": "9a5632e2bfc6bd70d07b2ec23825c4f44007cdf4566ad54b4ab3e0c229bd4ab4",
+      "sha_epingle": "e74f2c6bd4422bd1e12d257d1725bcce1d6b9ddd",
+      "empreinte": "8e410cd888e86883f5eb6ef4ca0cb8460024c73b33578f631a454cd05d950947",
       "licence": "Apache-2.0",
-      "resume_fr": "relit tes changements Git par IA → repère bugs et failles avant relecture humaine",
+      "resume_fr": "revoit changements et commits avec ton fournisseur de modèle → repère les bugs ligne par ligne",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
@@ -441,79 +435,15 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le diff et le contexte du dépôt sont envoyés à un fournisseur LLM externe configuré ; le skill ne met pas en garde sur les secrets présents dans le code."
+          "code": "Le code du dépôt (diffs, contexte) est envoyé à un fournisseur LLM tiers choisi par la configuration locale ; à signaler à l'utilisateur pour du code confidentiel."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Installation globale via npm (`npm i -g`) sans version ni vérification d'intégrité, suggérée en cas d'erreur."
+          "code": "Installation globale via npm (@alibaba-group/open-code-review) ou binaire GitHub, à faire avec validation de l'utilisateur."
         }
       ]
-    },
-    {
-      "id": "alirezarezvani/claude-skills/engineering/skills/agent-regression-evals",
-      "nom": "agent-regression-evals",
-      "place": "ajout",
-      "repo": "alirezarezvani/claude-skills",
-      "chemin_skill": "engineering/skills/agent-regression-evals",
-      "skill_md": "engineering/skills/agent-regression-evals/SKILL.md",
-      "sha_epingle": "8f082544116fc0d014188e521ca40304cdfc86b0",
-      "empreinte": "5e56522eb121c6008fd2e9367c4ae9828058e4673a97f83ca71b0b33e17c4453",
-      "licence": "MIT",
-      "resume_fr": "compare chaque modification d'agent à la baseline par statistiques → évite les régressions invisibles",
-      "note": 10,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "scan",
-          "code": "exécution dynamique de code"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/flake_detector.py, scripts/regression_gate.py, scripts/trajectory_checker.py"
-        }
-      ]
-    },
-    {
-      "id": "ccusage/ccusage/.agents/skills/tdd",
-      "nom": "tdd",
-      "place": "ajout",
-      "repo": "ccusage/ccusage",
-      "chemin_skill": ".agents/skills/tdd",
-      "skill_md": ".agents/skills/tdd/SKILL.md",
-      "sha_epingle": "cf9f9588d46c62520c4f6196e0c43e8dcf505242",
-      "empreinte": "bef782d5b54288a5a8bc147e8aab42ddd1ee439b2e83eb1d54d707f95423a074",
-      "licence": "NOASSERTION",
-      "resume_fr": "te fait écrire les tests avant le code → moins de régressions sur la logique",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
-      "nom": "reviewing-ffmpeg-skill-changes",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/code-review",
-      "skill_md": ".claude/skills/code-review/SKILL.md",
-      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
-      "empreinte": "2792c200d56791ac8e6fca3767019d7203ccad1d7c33de58a084315904a74f0c",
-      "licence": "MIT",
-      "resume_fr": "vérifie qu'un changement ffmpeg ne ment pas dans son JSON → évite les faux succès",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
     },
     {
       "id": "kajisho5/ffmpeg-skill/.claude/skills/sibling-sweep",
@@ -593,6 +523,79 @@
           "gravite": "info",
           "source": "scan",
           "code": "exécution dynamique de code (dans un exemple de code, à vérifier)"
+        }
+      ]
+    },
+    {
+      "id": "obra/superpowers/skills/executing-plans",
+      "nom": "executing-plans",
+      "place": "ajout",
+      "repo": "obra/superpowers",
+      "chemin_skill": "skills/executing-plans",
+      "skill_md": "skills/executing-plans/SKILL.md",
+      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "empreinte": "72a2e314b40d2deb3e6ecdc126fcf4018b3cec392e8cebd4d1ccc83ca2bbae18",
+      "licence": "MIT",
+      "resume_fr": "exécute le plan toi-même, tâche par tâche → moins de coût, une seule revue finale",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/task-done, scripts/task-start"
+        }
+      ]
+    },
+    {
+      "id": "tw93/mole/.claude/skills/release-flow",
+      "nom": "release-flow",
+      "place": "ajout",
+      "repo": "tw93/Mole",
+      "chemin_skill": ".claude/skills/release-flow",
+      "skill_md": ".claude/skills/release-flow/SKILL.md",
+      "sha_epingle": "ee7be609c70a568d7bc386b1442963f47c6a33ed",
+      "empreinte": "daa85c5b9891e0c13d589d1c525b8406212bed0c968f2d4e9fa87da743363b4b",
+      "licence": "GPL-3.0",
+      "resume_fr": "déroule une release Mole avec contrôles pré-vol et vérification des assets → évite les publications cassées",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "eleve",
+          "source": "juge",
+          "categorie": "destruction",
+          "code": "Procédures destructrices (gh release delete --cleanup-tag, réécriture d'historique) décrites sans garde-fou explicite de confirmation"
+        }
+      ]
+    },
+    {
+      "id": "cherryhq/cherry-studio/.agents/skills/gh-create-pr",
+      "nom": "gh-create-pr",
+      "place": "ajout",
+      "repo": "CherryHQ/cherry-studio",
+      "chemin_skill": ".agents/skills/gh-create-pr",
+      "skill_md": ".agents/skills/gh-create-pr/SKILL.md",
+      "sha_epingle": "e814ec514fa9df812d3f5fa56e851392a08811a9",
+      "empreinte": "af84fac0f560d605d5bb4d80e82cb8554acbb514048d6c39bad1151201d0fb6a",
+      "licence": "AGPL-3.0",
+      "resume_fr": "crée une PR selon le modèle du dépôt → descriptions complètes et conformes",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Commandes d'installation d'extension gh (gh extension install github/gh-stack) et push git vers un remote, à exécuter sur instruction"
         }
       ]
     }

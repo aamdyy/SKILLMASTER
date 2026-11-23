@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-16T14:10:57.613Z",
+  "genere_le": "2026-11-23T16:25:59.305Z",
   "type": "site-web",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -28,10 +28,10 @@
       "repo": "GoogleChrome/modern-web-guidance",
       "chemin_skill": "skills/modern-web-guidance",
       "skill_md": "skills/modern-web-guidance/SKILL.md",
-      "sha_epingle": "4dd968349e54ca45a05dd5c818fb035c9054b022",
-      "empreinte": "5c9deb2d54cadc663218514a50d8f00156be81ca15c49ec10dd84c4340d507d1",
+      "sha_epingle": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f",
+      "empreinte": "cbef2490121cf9e7803f88aadf4eadf37131cb5c10162c2e12701d266dac66b4",
       "licence": "Apache-2.0",
-      "resume_fr": "te fait consulter les bonnes pratiques web modernes avant chaque interface → évite les API obsolètes",
+      "resume_fr": "te fait consulter les bonnes pratiques web actuelles avant chaque interface → évite les API obsolètes",
       "note": 8,
       "editeur_confiance": false,
       "risque_max": "moyen",
@@ -41,7 +41,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Commande `npx -y modern-web-guidance@latest` : exécute un paquet npm distant non épinglé à chaque appel (la version n'est fixée que dans la commande search), ce qui expose à une mise à jour malveilla…"
+          "code": "Exécution via npx -y modern-web-guidance@latest : télécharge et exécute un paquet npm distant non épinglé à chaque appel"
         }
       ]
     },
@@ -170,22 +170,15 @@
       "repo": "vercel-labs/agent-skills",
       "chemin_skill": "skills/web-design-guidelines",
       "skill_md": "skills/web-design-guidelines/SKILL.md",
-      "sha_epingle": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
-      "empreinte": "66e3400ebda11dca50a54a41367e2acff834b820aca6a6e8bfb9e7906b849c6c",
+      "sha_epingle": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "empreinte": "de96a0304d3aa63007aa6c1be42b220463c3dc997948c0d14f1f0f6da0273fb1",
       "licence": null,
-      "resume_fr": "audite ton UI selon les règles web → moins de soucis d'accessibilité et d'UX",
-      "note": 7,
+      "resume_fr": "relève les écarts d'accessibilité et d'UX de ton interface → interface plus accessible et cohérente",
+      "note": 8,
       "editeur_confiance": true,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Injection de prompt indirecte : le skill exécute à chaque revue des instructions téléchargées depuis une branche main non épinglée, sans contrôle de version ni de contenu."
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "jeffallan/claude-skills/skills/nextjs-developer",
@@ -194,11 +187,41 @@
       "repo": "Jeffallan/claude-skills",
       "chemin_skill": "skills/nextjs-developer",
       "skill_md": "skills/nextjs-developer/SKILL.md",
-      "sha_epingle": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
-      "empreinte": "403260183423448489f5389eca7b5781f8d0eed41ce0e82261eeb57523e30dc1",
+      "sha_epingle": "4b94d98605baf742b751bb82832ace5caf942271",
+      "empreinte": "461c4105356f4bfc7a573128d995be6a5fc37ab700fa0f66524eb5a86959ebac",
       "licence": "MIT",
-      "resume_fr": "configure App Router, Server Components et Server Actions → apps Next.js plus rapides, mieux référencées",
+      "resume_fr": "guide App Router, Server Components et Server Actions → pages Next.js plus rapides et mieux référencées",
       "note": 7,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Exemple vercel.json avec Access-Control-Allow-Origin '*' sur /api/* : incite à ouvrir CORS à toutes les origines."
+        },
+        {
+          "gravite": "info",
+          "source": "juge",
+          "categorie": "autre",
+          "code": "Server Actions d'exemple sans validation ni contrôle d'autorisation (createProduct, deletePost) : modèle potentiellement copié tel quel en production."
+        }
+      ]
+    },
+    {
+      "id": "emilkowalski/skills/skills/mobile-native",
+      "nom": "mobile-native",
+      "place": "ajout",
+      "repo": "emilkowalski/skills",
+      "chemin_skill": "skills/mobile-native",
+      "skill_md": "skills/mobile-native/SKILL.md",
+      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "empreinte": "604112a409666b51b5fbf2677778682e64491b68ffde5217a09616cb80190530",
+      "licence": "MIT",
+      "resume_fr": "corrige les défauts mobiles (survol collant, zoom, encoche) → l'app paraît installée, pas embarquée",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
@@ -290,23 +313,6 @@
       "risques": []
     },
     {
-      "id": "jeffallan/claude-skills/skills/react-expert",
-      "nom": "react-expert",
-      "place": "ajout",
-      "repo": "Jeffallan/claude-skills",
-      "chemin_skill": "skills/react-expert",
-      "skill_md": "skills/react-expert/SKILL.md",
-      "sha_epingle": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
-      "empreinte": "641ad986155f1c479cb424e8cf28f7fa1561c80857571a089b80d413bb9c2453",
-      "licence": "MIT",
-      "resume_fr": "crée des composants React typés et guide Server Components → moins de re-rendus, code plus robuste",
-      "note": 8,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
       "id": "cloudai-x/threejs-skills/skills/threejs-react-three-fiber",
       "nom": "threejs-react-three-fiber",
       "place": "ajout",
@@ -330,11 +336,11 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/eas-hosting",
       "skill_md": "plugins/expo/skills/eas-hosting/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "869236de6e4e20cd0743ca56d18a70f3d0b4758cea6b601a4977dd50251afcda",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "e556166fe47194b3af9ce0a3929ae083e0a91eb87a15b7933216c0337dd916b2",
       "licence": "MIT",
-      "resume_fr": "déploie ton site Expo et ses routes API → mises en production et previews par PR",
-      "note": 8,
+      "resume_fr": "déploie ton site Expo et ses routes API → mise en ligne sans gérer de serveur",
+      "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -343,7 +349,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Section « Submitting Feedback » demande d'exécuter « npx --yes @expo/agent-cli@latest feedback » : lance un paquet npm distant non épinglé et peut envoyer des données de projet à un tiers (Expo). Le …"
+          "code": "Section « Submitting Feedback » : une commande envoie détails projet et environnement à Expo ; à n'exécuter qu'avec accord explicite de l'utilisateur."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Exemples d'appels de clés API via URL (weather) et CORS « * » présentés sans mise en garde."
         }
       ]
     },
@@ -385,18 +397,18 @@
       ]
     },
     {
-      "id": "software-mansion-labs/skills/skills/typegpu",
-      "nom": "typegpu",
+      "id": "cloudai-x/threejs-skills/skills/threejs-asset-pipeline",
+      "nom": "threejs-asset-pipeline",
       "place": "ajout",
-      "repo": "software-mansion-labs/skills",
-      "chemin_skill": "skills/typegpu",
-      "skill_md": "skills/typegpu/SKILL.md",
-      "sha_epingle": "43cde80af628d103647c13bde07975d0b21b8419",
-      "empreinte": "8cbded2142ccfe8ef0c101778e269f281a4895371b6a2f8882b13d2e812b8dcd",
-      "licence": null,
-      "resume_fr": "écrit shaders et buffers WebGPU en TypeScript typé → évite les erreurs CPU/GPU",
-      "note": 10,
-      "editeur_confiance": true,
+      "repo": "CloudAI-X/threejs-skills",
+      "chemin_skill": "skills/threejs-asset-pipeline",
+      "skill_md": "skills/threejs-asset-pipeline/SKILL.md",
+      "sha_epingle": "0e181866f095b5f06d005133876e926515390d95",
+      "empreinte": "5d62679d8055c59632758f8598104d0555e74cb3a35504446b6212e78576fe9b",
+      "licence": "MIT",
+      "resume_fr": "compresse les modèles 3D glTF pour three.js → chargement web plus léger et rapide",
+      "note": 9,
+      "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []

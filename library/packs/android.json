@@ -1,6 +1,6 @@
 {
   "type": "android",
-  "genere_le": "2026-11-16T14:08:26.275Z",
+  "genere_le": "2026-11-23T16:23:58.180Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -13,8 +13,9 @@
     "chrisbanes/skills/skills/compose-focus-navigation",
     "chrisbanes/skills/skills/compose-performance",
     "chrisbanes/skills/skills/compose-state-and-effects",
+    "chrisbanes/skills/skills/compose-ui-testing-patterns",
     "chrisbanes/skills/skills/kotlin-concurrency-and-flow",
-    "cometchat/cometchat-skills/skills/cometchat-android-v6-compose-components",
+    "cometchat/cometchat-skills/skills/cometchat-android-v6-compose-customization",
     "hamen/compose_skill/skills/compose-agent",
     "hamen/compose_skill/skills/jetpack-compose-audit",
     "hamen/material-3-skill/skills/material-3",
@@ -22,7 +23,6 @@
     "meet-miyani/compose-skill/skills/compose-data",
     "meet-miyani/compose-skill/skills/compose-feature",
     "rcosteira79/android-skills/plugins/android-skills/skills/android-debugging",
-    "rcosteira79/android-skills/plugins/android-skills/skills/android-ux",
     "rcosteira79/android-skills/plugins/android-skills/skills/coil-compose",
     "rcosteira79/android-skills/plugins/android-skills/skills/compose",
     "skydoves/compose-performance-skills/audit/auditing-compose-performance",
@@ -35,22 +35,22 @@
   "changements": [],
   "ecartes": [
     {
-      "nom": "cometchat-android-v6-compose-components",
-      "raison": "Spécifique au kit UI CometChat, un produit précis."
+      "nom": "cometchat-android-v6-compose-customization",
+      "raison": "Spécifique au SDK de chat CometChat, un produit précis."
     },
     {
       "nom": "preserving-state-across-reloads",
-      "raison": "Ne vaut que pour l'outil HotSwan."
+      "raison": "Dédié à l'outil HotSwan, un produit précis."
     },
     {
       "nom": "understanding-hot-reload-limits",
-      "raison": "Ne vaut que pour l'outil HotSwan."
+      "raison": "Dédié à l'outil HotSwan, un produit précis."
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Les tenants Compose (performance, état et effets, compose-agent) et la concurrence Kotlin couvrent le plus large besoin Android, sans challenger nettement meilleur."
+    "meme_composition_sans_tenants": true,
+    "raison_tirage_1": "La tête du pack reste les skills Compose généralistes sur l'état, les effets, la performance et les coroutines, qui couvrent le code Android quotidien. Aucun challenger n'est nettement meilleur que les tenants."
   },
   "recommandes": [
     {
@@ -64,7 +64,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill ciblé et technique : rapports du compilateur, phases layout et draw, pièges réels et exemples Kotlin. Procédure dense, et liens vers trois skills non fournis. Note amputée d'un point de qualité."
+      "raison": "Skill ciblé, précis, avec routeur, règles testables et pièges réels (strong skipping, faux pistes). Références cohérentes ; liens vers gradle-run et compose-component-design non fournis. Annexe avec exemple de Compose Reports bien ciblé."
     },
     {
       "id": "chrisbanes/skills/skills/compose-component-design",
@@ -77,7 +77,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill ciblé, déclencheur précis, règles concrètes avec exemples Kotlin et exceptions explicites. Note tirée vers le bas par des renvois vers des skills et références absents de la fourniture."
+      "raison": "Déclenchement précis et savoir-faire réel (modifier racine, slots vs primitives, scope receivers). Exemples Kotlin concrets. Lien vers une annexe de performance absent, à signaler. Pas de sécurité concernée."
     },
     {
       "id": "hamen/material-3-skill/skills/material-3",
@@ -96,14 +96,14 @@
       "id": "chrisbanes/skills/skills/kotlin-concurrency-and-flow",
       "nom": "kotlin-concurrency-and-flow",
       "repo": "chrisbanes/skills",
-      "resume_fr": "vérifie la portée des coroutines et StateFlow ou Channel → évite fuites et événements perdus",
+      "resume_fr": "contrôle la portée des coroutines et des Flow → évite fuites de travail et événements perdus",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill précis et ciblé : critères de choix d'un primitive Flow, pièges de scope et d'annulation, exemples Kotlin vérifiables. Note limitée par des renvois à des skills non fournis et une annexe tronquée."
+      "raison": "Skill de mainteneur, ciblé et précis : propriétaire de scope, annulation, Channel vs SharedFlow, stateIn avec exemples. Défauts : annexe structured-concurrency tronquée et renvois vers des skills non fournis."
     },
     {
       "id": "maxrave-dev/kotlin-footguns/skills/footgun-scan",
@@ -142,7 +142,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill Compose ciblé, à jour et précis : choix d'effets par cycle de vie, clés, rememberUpdatedState, séparation écran/contenu. Procédure dense et répétitive, avec quelques règles tortueuses (revue de contrat)."
+      "raison": "Déclenchement précis, valeur réelle pour Compose (pièges de rememberUpdatedState, clés d'effets, séparation des trois seams). Références bien câblées, exemples concrets. Quelques règles procédurales lourdes et verbeuses."
     },
     {
       "id": "rcosteira79/android-skills/plugins/android-skills/skills/android-debugging",
@@ -186,6 +186,32 @@
       "raison": "Déclenchement précis (symptôme large, sprint perf, audit). Méthode concrète : jalons Measure→Verify, exemple Macrobenchmark, versions minimales, gabarit de rapport. Périmètre net Compose. Réserve : 25 skills frères absents."
     },
     {
+      "id": "chrisbanes/skills/skills/compose-animations",
+      "nom": "compose-animations",
+      "repo": "chrisbanes/skills",
+      "resume_fr": "te guide vers la bonne API d'animation Compose → évite les contenus fantômes et transitions incohérentes",
+      "note": 10,
+      "pertinence": 6,
+      "score_pack": 8.4,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Skill ciblé, précis, avec exemples Compose vérifiables et annexe sur l'identité d'AnimatedContent. Quelques liens externes et une règle de test un peu floue ; le cadrage est net."
+    },
+    {
+      "id": "chrisbanes/skills/skills/compose-ui-testing-patterns",
+      "nom": "compose-ui-testing-patterns",
+      "repo": "chrisbanes/skills",
+      "resume_fr": "te guide pour tester l'UI Compose sans logique métier → tests plus stables et ciblés",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Skill Compose ciblé, avec un tableau de décision clair, des exemples Kotlin et une annexe précise sur MutableInteractionSource. Léger défaut : renvoi vers un skill compose-focus-navigation non fourni, et une section screenshot un peu verbeuse."
+    },
+    {
       "id": "aldefy/compose-skill/skills/compose-expert",
       "nom": "compose-expert",
       "repo": "aldefy/compose-skill",
@@ -197,19 +223,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement très précis, routage par sujet, exemples vérifiables et contenu à jour. Périmètre très large et SKILL.md, annexes tronqués : confiance basse."
-    },
-    {
-      "id": "rcosteira79/android-skills/plugins/android-skills/skills/coil-compose",
-      "nom": "coil-compose",
-      "repo": "rcosteira79/android-skills",
-      "resume_fr": "guide Coil 3 en Compose KMP → évite les OOM et saccades dans les listes",
-      "note": 10,
-      "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et savoir-faire réel : LocalPlatformContext en KMP, interdiction de SubcomposeAsyncImage dans LazyColumn, taille obligatoire avec rememberAsyncImagePainter. Exemples de code concrets, périmètre net."
     },
     {
       "id": "hamen/compose_skill/skills/jetpack-compose-audit",
@@ -225,17 +238,30 @@
       "raison": "Déclenchement précis et règles Compose ancrées dans la doc officielle, avec un cas Android 12+ très concret. Annexes tronquées et search-playbook absent : qualité notée un cran plus bas."
     },
     {
-      "id": "chrisbanes/skills/skills/compose-animations",
-      "nom": "compose-animations",
-      "repo": "chrisbanes/skills",
-      "resume_fr": "choisit la plus simple API d'animation Compose → évite les contenus fantômes après sortie",
+      "id": "skydoves/compose-performance-skills/measurement/generating-baseline-profiles",
+      "nom": "generating-baseline-profiles",
+      "repo": "skydoves/compose-performance-skills",
+      "resume_fr": "génère et mesure les Baseline Profiles Compose → démarrage plus rapide, scroll plus fluide",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et pièges réels (identité AnimatedContent, contentKey). Exemples Kotlin vérifiables. Note limitée par la procédure étape 4, touffue, et des renvois vers des skills frères absents."
+      "raison": "Skill Android Compose ciblé, précis, avec commandes Gradle, code et pièges réels (BaselineProfileMode.Require, mesure en release). Retranché d'un point pour gains cités sans source et annexe tronquée."
+    },
+    {
+      "id": "rcosteira79/android-skills/plugins/android-skills/skills/coil-compose",
+      "nom": "coil-compose",
+      "repo": "rcosteira79/android-skills",
+      "resume_fr": "guide Coil 3 en Compose KMP → évite les OOM et saccades dans les listes",
+      "note": 10,
+      "pertinence": 6,
+      "score_pack": 8.4,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et savoir-faire réel : LocalPlatformContext en KMP, interdiction de SubcomposeAsyncImage dans LazyColumn, taille obligatoire avec rememberAsyncImagePainter. Exemples de code concrets, périmètre net."
     },
     {
       "id": "meet-miyani/compose-skill/skills/compose-feature",
@@ -249,19 +275,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis avec exclusions explicites et règles kit concrètes (Contract, launchGuarded, SavedStateHandle, matrice d'états). Note limitée par des annexes tronquées et des skills référencés absents."
-    },
-    {
-      "id": "skydoves/compose-performance-skills/measurement/generating-baseline-profiles",
-      "nom": "generating-baseline-profiles",
-      "repo": "skydoves/compose-performance-skills",
-      "resume_fr": "génère et mesure les Baseline Profiles Compose → démarrage plus rapide, scroll plus fluide",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Skill Android Compose ciblé, précis, avec commandes Gradle, code et pièges réels (BaselineProfileMode.Require, mesure en release). Retranché d'un point pour gains cités sans source et annexe tronquée."
     },
     {
       "id": "meet-miyani/compose-skill/skills/compose-data",
@@ -301,19 +314,6 @@
       "modele": "haiku",
       "risque_max": "info",
       "raison": "Déclenchement clair et contenu technique précis (API, SDK gates, recettes AGSL). Qualité entamée : dates de vérification contradictoires, VERSIONS.md absent, bug de recomposition dans les exemples particules."
-    },
-    {
-      "id": "cometchat/cometchat-skills/skills/cometchat-android-v6-compose-customization",
-      "nom": "cometchat-android-v6-compose-customization",
-      "repo": "cometchat/cometchat-skills",
-      "resume_fr": "applique tes couleurs et le mode sombre au chat Compose → interface cohérente avec ta marque",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclencheurs précis et API vérifiées (lightColorScheme, slots, bubble factories) avec pièges documentés. Note réduite : renvoie à des annexes et pages absentes, et à des « logged internally » non vérifiables."
     }
   ]
 }

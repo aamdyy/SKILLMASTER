@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-16T14:10:57.614Z",
+  "genere_le": "2026-11-23T16:25:59.305Z",
   "type": "video",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -11,11 +11,11 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-best-practices",
       "skill_md": "skills/remotion-best-practices/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "af055cdcc002dd597a5c4d4438ae216a0ac55ba1c3d34a6581379c50b5425d27",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "cca274b5b8cc12cb3d4289044ce68c0584ca34533ededdca507919632d8567e3",
       "licence": null,
-      "resume_fr": "dirige vers le bon guide Remotion selon ta tâche → évite de chercher la doc soi-même",
-      "note": 6,
+      "resume_fr": "route vers le bon guide Remotion selon la tâche → évite de deviner les API vidéo",
+      "note": 7,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -29,8 +29,8 @@
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "reseau",
-          "code": "Requêtes vers un service tiers (Algolia) avec une clé API publique codée en dur, à l'initiative de l'agent"
+          "categorie": "execution",
+          "code": "Scaffolding via « npx create-video@latest » et « npm i » : exécution de paquets distants non épinglés, à faire avec précaution."
         }
       ]
     },
@@ -41,15 +41,22 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-captions",
       "skill_md": "skills/remotion-captions/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "f8d89ac9a6920b12b6eab22ffbd19555ce30fbc639045bb9a71d5b87c5b2bce4",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "691c1b688acab541533f10eacc3ed97472178e2bbc7cc46eaa1ed5e70326749a",
       "licence": null,
-      "resume_fr": "transcrit, affiche et anime tes sous-titres en JSON → vidéos sous-titrées plus vite",
+      "resume_fr": "transcrit, affiche et anime tes sous-titres → gagne du temps sur la synchronisation",
       "note": 8,
       "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le script de transcription écrit dans public/ et télécharge des modèles depuis un tiers (Hugging Face) sans vérification d'intégrité"
+        }
+      ]
     },
     {
       "id": "remotion-dev/skills/skills/remotion-create",
@@ -58,10 +65,10 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-create",
       "skill_md": "skills/remotion-create/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "398806b75f1b7fad1408f1ab4e966dfee28a77e1c83c76a9f5032bcfd9468018",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "9b163d8b3aabc615a571896441dddb46d931b4bf8f66fccc8d829801041583a2",
       "licence": null,
-      "resume_fr": "crée un projet Remotion et l'ouvre en aperçu → évite de coder une vidéo à l'aveugle",
+      "resume_fr": "crée un projet Remotion avec aperçu en direct → voir ta vidéo évoluer dès le début",
       "note": 7,
       "editeur_confiance": true,
       "risque_max": "eleve",
@@ -70,14 +77,14 @@
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "reseau",
-          "code": "npx create-video@latest exécute un paquet npm distant non épinglé ; à faire seulement avec confiance dans le registre."
+          "categorie": "execution",
+          "code": "Exécution de npx create-video@latest, paquet distant non épinglé, lancé sans validation explicite de l'utilisateur."
         },
         {
           "gravite": "eleve",
           "source": "juge",
           "categorie": "destruction",
-          "code": "Demande de supprimer des fichiers (.DS_Store) avant scaffold : action destructrice limitée mais présente."
+          "code": "Instruction de supprimer des fichiers (.DS_Store) dans le dossier courant avant scaffold, sans confirmation."
         }
       ]
     },
@@ -88,11 +95,11 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-docs",
       "skill_md": "skills/remotion-docs/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "d89f4f251d25d8a92e09d57b7407d48d1d87bdb813b3155d0d0698bd58d31ad9",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "72ec6823960130e345519f4cd54e23de9ad6d60301bdcc8588af3bad90518c36",
       "licence": null,
-      "resume_fr": "cherche la doc Remotion à jour → évite d'implémenter avec des API périmées",
-      "note": 8,
+      "resume_fr": "cherche la doc Remotion à jour → évite les API obsolètes tirées de la mémoire",
+      "note": 7,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -101,7 +108,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Les requêtes de recherche de l'utilisateur sont envoyées à un tiers (Algolia) ; risque faible, mais à connaître."
+          "code": "Les termes de recherche sont envoyés à un tiers (Algolia) ; à noter si le contexte de travail est confidentiel."
         }
       ]
     },
@@ -112,10 +119,10 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-markup",
       "skill_md": "skills/remotion-markup/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "175fee38f27354df9ab264cf8f16a3836380ee389562a404d0b4b5069a0d26bf",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "3deae59fa3543e9a23098faf68c34124cc05faf8c42d798f41a6963a379f9353",
       "licence": null,
-      "resume_fr": "te guide pour animations Remotion éditables dans Studio → évite les transitions CSS cassées",
+      "resume_fr": "te guide dans Remotion React Markup, animations pilotées par frames → rendus fiables, éditables dans Studio",
       "note": 7,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -137,10 +144,10 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-render",
       "skill_md": "skills/remotion-render/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "86597d73b61053e273c1edd25c6389c2cee34e405f1a7c0845feceaf3c6cb58d",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "8e2ddb085c406e0729a32be5892bb716b1059903e152e66cb3a54f00f3d951c6",
       "licence": null,
-      "resume_fr": "exporte vidéos, images et timelines OpenTimelineIO depuis Remotion → rendus reproductibles, prêts pour ton montage",
+      "resume_fr": "exporte vidéos, images fixes ou timelines éditables Remotion → livre plus vite, sans bricolage de rendu",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": null,
@@ -148,35 +155,21 @@
       "risques": []
     },
     {
-      "id": "opensensenova/sensenova-skills/skills/sn-code-video",
-      "nom": "sn-code-video",
+      "id": "remotion-dev/skills/skills/remotion-interactivity",
+      "nom": "remotion-interactivity",
       "place": "recommande",
-      "repo": "OpenSenseNova/SenseNova-Skills",
-      "chemin_skill": "skills/sn-code-video",
-      "skill_md": "skills/sn-code-video/SKILL.md",
-      "sha_epingle": "004a2426fa092097d65ac9233ca0bcb2be793f57",
-      "empreinte": "bb623b3ea782e5c419a2b6fd2b6754a0c887ebf895dc465ebc9974d57cb374c8",
-      "licence": "MIT",
-      "resume_fr": "crée des vidéos par code image par image → rendus fiables et vérifiés en MP4",
+      "repo": "remotion-dev/skills",
+      "chemin_skill": "skills/remotion-interactivity",
+      "skill_md": "skills/remotion-interactivity/SKILL.md",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "9f614a2a04291eec52c6c2928d3e9fb1a095046989074a8cd82aac769bdff86e",
+      "licence": null,
+      "resume_fr": "rend le markup Remotion éditable dans Studio → ajustez timing et styles sans toucher au code",
       "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/audio_check.sh, scripts/capture.mjs, scripts/check_video.sh, scripts/contact_sheet.sh, scripts/sync_check.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le SKILL.md installe des dépendances (Playwright, Puppeteer, pip) et utilise edge-tts, qui envoie le texte à un service réseau tiers"
-        }
-      ]
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "kajisho5/ffmpeg-skill/ffmpeg-skill",
@@ -185,11 +178,11 @@
       "repo": "kajisho5/ffmpeg-skill",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
-      "empreinte": "f49faf72574ea3f52b96071c430b196c97a98b052a3330b3fa8cb7c32fdb299d",
+      "sha_epingle": "c559cb5fcbfbb37b8a48165b0c49e6bdfa674883",
+      "empreinte": "041b9daece54ff3560b89bce73e33cb9c01996f7f42b3b66cf514fc53c837168",
       "licence": "MIT",
-      "resume_fr": "coupe, sous-titre et exporte vidéo ou audio en local → livrables contrôlés avant publication",
-      "note": 10,
+      "resume_fr": "coupes, sous-titres, sync et loudness en local → exports prêts pour YouTube et TikTok",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "eleve",
       "risque_max_projet": "eleve",
@@ -257,21 +250,35 @@
   ],
   "ajouts": [
     {
-      "id": "remotion-dev/skills/skills/remotion-interactivity",
-      "nom": "remotion-interactivity",
+      "id": "opensensenova/sensenova-skills/skills/sn-code-video",
+      "nom": "sn-code-video",
       "place": "ajout",
-      "repo": "remotion-dev/skills",
-      "chemin_skill": "skills/remotion-interactivity",
-      "skill_md": "skills/remotion-interactivity/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "0bef4cf08f40e03ef01e22662f97220931c2cfaa19080370da6937f2899f5968",
-      "licence": null,
-      "resume_fr": "rend tes calques Remotion éditables dans Studio → timing et styles ajustables sans coder",
+      "repo": "OpenSenseNova/SenseNova-Skills",
+      "chemin_skill": "skills/sn-code-video",
+      "skill_md": "skills/sn-code-video/SKILL.md",
+      "sha_epingle": "004a2426fa092097d65ac9233ca0bcb2be793f57",
+      "empreinte": "bb623b3ea782e5c419a2b6fd2b6754a0c887ebf895dc465ebc9974d57cb374c8",
+      "licence": "MIT",
+      "resume_fr": "crée des vidéos par code image par image → rendus fiables et vérifiés en MP4",
       "note": 9,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/audio_check.sh, scripts/capture.mjs, scripts/check_video.sh, scripts/contact_sheet.sh, scripts/sync_check.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le SKILL.md installe des dépendances (Playwright, Puppeteer, pip) et utilise edge-tts, qui envoie le texte à un service réseau tiers"
+        }
+      ]
     },
     {
       "id": "remotion-dev/skills/skills/remotion-studio",
@@ -280,15 +287,63 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-studio",
       "skill_md": "skills/remotion-studio/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "c987a310291dbbb9474ddf57b42869782ac5b73db7a2692c4d25a72efe2548d0",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "9ad8442f8469e90e1c25b25c9a07812574e26e1fd69e8368975a165109608ff3",
       "licence": null,
-      "resume_fr": "lance l'aperçu Remotion dès le début → tu suis chaque modification de ta vidéo en direct",
-      "note": 7,
+      "resume_fr": "ouvre Remotion Studio pendant l'édition → tu prévisualises et ajustes chaque changement en direct",
+      "note": 5,
       "editeur_confiance": true,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
+    },
+    {
+      "id": "remotion-dev/skills/skills/remotion-multimedia",
+      "nom": "remotion-multimedia",
+      "place": "ajout",
+      "repo": "remotion-dev/skills",
+      "chemin_skill": "skills/remotion-multimedia",
+      "skill_md": "skills/remotion-multimedia/SKILL.md",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "d4fad214e088aa6e62c8f870cbcc00eb47c0d1e6ec93361eaa58cfe1714f58f4",
+      "licence": null,
+      "resume_fr": "lit la durée et les dimensions de tes vidéos → évite de les envoyer au serveur",
+      "note": 7,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Les fonctions acceptent une URL arbitraire (UrlSource) : sans validation, un src contrôlé par l'utilisateur peut faire requêter une adresse interne (SSRF) si le code tourne côté serveur."
+        }
+      ]
+    },
+    {
+      "id": "trunghaiy/appshot/skills/appshot-videos",
+      "nom": "appshot-videos",
+      "place": "ajout",
+      "repo": "trunghaiy/appshot",
+      "chemin_skill": "skills/appshot-videos",
+      "skill_md": "skills/appshot-videos/SKILL.md",
+      "sha_epingle": "4c3853ff81383604485d7d6e5702d7da586e4d4f",
+      "empreinte": "284c88518dffb0f1d7dcbc1fd3bd6abf018a3cdd716c8871a189f4f01e2bbeba",
+      "licence": "MIT",
+      "resume_fr": "crée des vidéos d'aperçu App Store et Play Store → scènes sur mesure, sans gabarit générique",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le skill lance npm install sur des dépendances tierces et un serveur de dev en arrière-plan, puis tue tout processus sur le port 3000 via lsof | xargs kill sans vérifier le processus."
+        }
+      ]
     },
     {
       "id": "vincentwei1021/video-shotcraft/video-shotcraft",
@@ -297,11 +352,11 @@
       "repo": "Vincentwei1021/video-shotcraft",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "42f922fe076f6428814d10f6184caf22a8b2adc2",
-      "empreinte": "1e9d27424df58bf8f9e94cea2602112563f777280b620713d0a776c94ac30639",
+      "sha_epingle": "59f3e9b9e936ff2bce0e18446226d770a3f2f61f",
+      "empreinte": "d1aaee8c4f9dc6195e92d011456329e1714108f4f613f03e146b09fb5b5e6573",
       "licence": "Apache-2.0",
       "resume_fr": "crée des promos produit cinématiques depuis ton projet web → vidéos soignées sans design improvisé",
-      "note": 9,
+      "note": 8,
       "editeur_confiance": false,
       "risque_max": "moyen",
       "risque_max_projet": "eleve",
@@ -341,37 +396,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Publication sur réseaux sociaux via une clé API (UPLOAD_POST_API_KEY) et envoi de contenu à un tiers, sur demande utilisateur"
+          "code": "Publication sur réseaux sociaux via une API tierce (Upload-Post) avec clé API : la vidéo et les identifiants quittent la machine, à faire seulement sur demande explicite."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Téléchargement de fichiers audio depuis Freesound via scripts Python lancés par l'agent"
-        }
-      ]
-    },
-    {
-      "id": "trunghaiy/appshot/skills/appshot-videos",
-      "nom": "appshot-videos",
-      "place": "ajout",
-      "repo": "trunghaiy/appshot",
-      "chemin_skill": "skills/appshot-videos",
-      "skill_md": "skills/appshot-videos/SKILL.md",
-      "sha_epingle": "4c3853ff81383604485d7d6e5702d7da586e4d4f",
-      "empreinte": "284c88518dffb0f1d7dcbc1fd3bd6abf018a3cdd716c8871a189f4f01e2bbeba",
-      "licence": "MIT",
-      "resume_fr": "crée des vidéos d'aperçu App Store et Play Store → scènes sur mesure, sans gabarit générique",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le skill lance npm install sur des dépendances tierces et un serveur de dev en arrière-plan, puis tue tout processus sur le port 3000 via lsof | xargs kill sans vérifier le processus."
+          "code": "Captures de pages d'un projet ou d'un site pouvant contenir des données sensibles, envoyées vers des outils tiers si le skill n'est pas strictement encadré."
         }
       ]
     },
@@ -382,11 +413,11 @@
       "repo": "remotion-dev/skills",
       "chemin_skill": "skills/remotion-upgrade",
       "skill_md": "skills/remotion-upgrade/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "913254e9bef82343eabddcc60d0864b3148e27cc94ba297a8874fd71013abf31",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "94c756f6d5d3c3f57750ca95e5310445eb95678e68fd8c6f8e1fc8b5fac66053",
       "licence": null,
-      "resume_fr": "met à jour Remotion et ses paquets liés → garde toutes les versions alignées et compatibles",
-      "note": 8,
+      "resume_fr": "aligne Remotion et ses paquets sur la dernière version → évite les conflits de dépendances",
+      "note": 6,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -394,104 +425,8 @@
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "reseau",
-          "code": "Commande npx skills update --yes installe du code distant sans confirmation"
-        }
-      ]
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-multimedia",
-      "nom": "remotion-multimedia",
-      "place": "ajout",
-      "repo": "remotion-dev/skills",
-      "chemin_skill": "skills/remotion-multimedia",
-      "skill_md": "skills/remotion-multimedia/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "ac8060e02672836cc8cbbcb282accfb4a4811a7f6722de9893397452d59bbe27",
-      "licence": null,
-      "resume_fr": "lit durées et dimensions média dans le navigateur → évite tout envoi serveur",
-      "note": 7,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-maps",
-      "nom": "remotion-maps",
-      "place": "ajout",
-      "repo": "remotion-dev/skills",
-      "chemin_skill": "skills/remotion-maps",
-      "skill_md": "skills/remotion-maps/SKILL.md",
-      "sha_epingle": "3e20ac75161bc34468845df714701cc9bf6075f4",
-      "empreinte": "65a7b3f397a5298c97feba843146560c058354f9ab76b0641dedb2f207c35655",
-      "licence": null,
-      "resume_fr": "choisit une technique de carte Remotion par plan → évite de charger des guides inutiles",
-      "note": 7,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "techniques/cesium/assets/flight-path.ts, techniques/cesium/scripts/prep-cesium-path.mjs, techniques/maptiler/assets/Map…"
-        }
-      ]
-    },
-    {
-      "id": "vincentwei1021/anything2explainer/anything2explainer",
-      "nom": "anything2explainer",
-      "place": "ajout",
-      "repo": "Vincentwei1021/anything2explainer",
-      "chemin_skill": "",
-      "skill_md": "SKILL.md",
-      "sha_epingle": "4f738189d866a8a1d1abd008456303617279a2c2",
-      "empreinte": "e181ceb94b5a51c43c17aa9b7b80fcf856780b79a1456de54993aa8ac4ac6b22",
-      "licence": "NOASSERTION",
-      "resume_fr": "transforme un sujet en vidéo explicative narrée → évite tournage et montage manuels",
-      "note": 8,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "examples/rag/shots_src/G0/index.ts, examples/rag/shots_src/G0/util.ts, examples/rag/shots_src/G1/index.ts, examples/rag…"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe reference/agent-build-rules.md)"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "fichier de plus de 1 Mo",
-          "detail": "template/public/fonts/NotoSansSC.ttf"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "template/scripts/sheet.py, template/src/common/easing.ts, template/src/common/types.ts"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Les scripts d'exécution (TTS, rendu, npm install) sont lancés par le pipeline : téléchargements et exécution de dépendances à vérifier"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Consignes d'exécution d'agents en parallèle avec permissions larges sur le système de fichiers du projet"
+          "categorie": "execution",
+          "code": "Exécute 'npx remotion upgrade' et 'npx skills update ... --yes' qui installent du code tiers sans confirmation."
         }
       ]
     },
@@ -502,8 +437,8 @@
       "repo": "Vincentwei1021/video-talkcraft",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "e19acbd958e45dbe0773817cffdf5b0e7646bf1c",
-      "empreinte": "e165d69af013cb1db8039c731972e3bd4dd1f51452bf1b361cc6cc9189300442",
+      "sha_epingle": "8ec0f3740868c8cb14e137c19b481d41bb034ea8",
+      "empreinte": "04b58fb19d6085ccc282cbf982b3e1cecebc39649ee6813f67b6e83f70fc78d9",
       "licence": "NOASSERTION",
       "resume_fr": "transforme ta voix-off en vidéo animée synchronisée → montages explicatifs plus rapides et soignés",
       "note": 9,
@@ -540,19 +475,87 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le texte du script est envoyé à un tiers (Fish Audio) en option B, avec une clé API lue depuis .env."
+          "code": "Envoi du texte du script et de la clé API Fish Audio à un tiers (tts_fishaudio.py), à signaler avant usage"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Clés API Pexels / Pixabay et téléchargements de médias distants à la volée ; Playwright capture des pages web arbitraires."
+          "code": "Clés API Pexels et Pixabay à stocker et utiliser dans des requêtes sortantes ; la mise à jour du runtime (npm ci, --upgrade) installe des dépendances distantes"
+        }
+      ]
+    },
+    {
+      "id": "remotion-dev/skills/skills/remotion-maps",
+      "nom": "remotion-maps",
+      "place": "ajout",
+      "repo": "remotion-dev/skills",
+      "chemin_skill": "skills/remotion-maps",
+      "skill_md": "skills/remotion-maps/SKILL.md",
+      "sha_epingle": "89c8afa3eee9cdd83838ac31979c2ba1384615aa",
+      "empreinte": "c5fd4c4a320e881abc39b9fa3a1cb7ee8b7ef71a5775337c280fea48189b3806",
+      "licence": null,
+      "resume_fr": "te guide vers une technique de carte Remotion → évite de charger toute la documentation",
+      "note": 5,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "techniques/cesium/assets/flight-path.ts, techniques/cesium/scripts/prep-cesium-path.mjs, techniques/maptiler/assets/Map…"
         },
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "execution",
-          "code": "Installation de dépendances partagées (runtime/node_modules, navigateur headless) via --upgrade, qui modifie un répertoire commun."
+          "categorie": "donnees",
+          "code": "Le skill demande de créer des clés API Google/MapTiler et de les placer dans le code source (remplacement de YOUR_API_KEY), risque de fuite de credentials si commitées"
+        }
+      ]
+    },
+    {
+      "id": "andyhuo520/digital-human-koubo/skills/finance-explainer",
+      "nom": "finance-explainer",
+      "place": "ajout",
+      "repo": "andyhuo520/digital-human-koubo",
+      "chemin_skill": "skills/finance-explainer",
+      "skill_md": "skills/finance-explainer/SKILL.md",
+      "sha_epingle": "f661a6c047bb74ea306ef58aeb1d461a52c01871",
+      "empreinte": "0732b5da8852f4890d21c28eed040e6ed82b7093fbc30fa113b7488bd7b860cc",
+      "licence": "MIT",
+      "resume_fr": "transforme un sujet financier en vidéo sourcée → évite les chiffres inventés",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/align_recording.py, scripts/build_timeline.py, scripts/classify.py, scripts/copy_stats.py, scripts/fetch_stock.…"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "templates/engine/remotion.config.ts, templates/engine/src/index.ts, templates/engine/src/lib/types.ts"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Envoi à des tiers (moteurs de recherche, Renoise, MiMo) de requêtes, de textes, d'audio du présentateur et d'images ; la confidentialité dépend de chaque fournisseur."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Des URL arbitraires sont récupérées et scrapées (research.py scrape) ; risque de contenu non fiable injecté dans les faits sourcés."
         }
       ]
     },
@@ -563,8 +566,8 @@
       "repo": "feitangyuan/onetake",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "abb6d17279cdc749e27e99aa534a062d8fd01ced",
-      "empreinte": "0e57aaa708188548e8a15e2532a1a442353ff71d947a13e8049d670a160598f2",
+      "sha_epingle": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+      "empreinte": "208270f042cfc4dd2d96e86d4a9e1af8d26ded80e12e76a2aaf1ca2e657d0715",
       "licence": "NOASSERTION",
       "resume_fr": "transforme tes captures d'écran en vidéo de lancement animée → rythme cinématique au lieu d'un diaporama",
       "note": 8,
@@ -584,18 +587,49 @@
           "source": "scan",
           "code": "fichier de plus de 1 Mo",
           "detail": "assets/cases/clawd.gif"
+        }
+      ]
+    },
+    {
+      "id": "andyhuo520/digital-human-koubo/skills/digital-human-koubo",
+      "nom": "digital-human-koubo",
+      "place": "ajout",
+      "repo": "andyhuo520/digital-human-koubo",
+      "chemin_skill": "skills/digital-human-koubo",
+      "skill_md": "skills/digital-human-koubo/SKILL.md",
+      "sha_epingle": "f661a6c047bb74ea306ef58aeb1d461a52c01871",
+      "empreinte": "2000cc61d1eb20c911f05fa659f79044728ba0b4b12782cf66c23e9768e32b76",
+      "licence": "MIT",
+      "resume_fr": "fait parler ton avatar fixe avec des habillages viraux → vidéos plus rythmées et reconnaissables",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/align.py, scripts/assemble.py, scripts/build_tasks.py, scripts/check_edit.py, scripts/cover_first.py"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "scripts/rangedl_mp4.py, templates/reference/launch-169/src/ref/cinematic/geist.ts, templates/reference/launch-169/src/r…"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le skill télécharge des sources audio et des modèles (Kokoro, faster-whisper, Kenney, Voxengo) depuis Internet ; provenance à vérifier avant exécution."
+          "code": "Envoi de la photo et de la voix de l'utilisateur à des services tiers (Renoise, MiMo) pour le clonage et la génération."
         },
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "execution",
-          "code": "Le skill exécute des scripts Python/Node et un navigateur Playwright sur le poste local ; à lancer uniquement depuis un dépôt de confiance."
+          "categorie": "consigne",
+          "code": "Autorise à retirer la mention « contenu généré par IA » sur demande ; seul un rappel est prévu, ce qui peut favoriser des deepfakes trompeurs."
         }
       ]
     }

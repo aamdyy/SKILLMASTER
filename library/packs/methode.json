@@ -1,6 +1,6 @@
 {
   "type": "methode",
-  "genere_le": "2026-11-16T14:10:57.158Z",
+  "genere_le": "2026-11-23T16:25:58.958Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -21,8 +21,8 @@
     "everyinc/compound-engineering-plugin/skills/ce-code-review",
     "everyinc/compound-engineering-plugin/skills/ce-debug",
     "everyinc/compound-engineering-plugin/skills/ce-dogfood",
-    "everyinc/compound-engineering-plugin/skills/ce-optimize",
     "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
+    "kajisho5/ffmpeg-skill/.claude/skills/code-review",
     "obra/superpowers/skills/finishing-a-development-branch",
     "obra/superpowers/skills/requesting-code-review",
     "obra/superpowers/skills/subagent-driven-development",
@@ -36,63 +36,71 @@
   "ecartes": [
     {
       "nom": "codex-qa",
-      "raison": "Ne sert qu'à tester le plugin Codex d'omo, outil précis."
+      "raison": "QA d'un plugin Codex précis, pas une méthode générale"
     },
     {
       "nom": "opencode-qa",
-      "raison": "Ne sert qu'à tester opencode, outil précis."
+      "raison": "Ne vaut que pour l'outil opencode"
     },
     {
       "nom": "senpi-qa",
-      "raison": "Ne sert qu'à tester l'adaptateur Senpi, outil précis."
-    },
-    {
-      "nom": "cherry-regression-test",
-      "raison": "Spécifique à Cherry Studio, pas une méthode générale."
+      "raison": "Ne vaut que pour l'adaptateur senpi"
     },
     {
       "nom": "cognee-custom-graph-models",
-      "raison": "Spécifique à la bibliothèque Cognee."
+      "raison": "Spécifique à la bibliothèque Cognee"
     },
     {
       "nom": "cognee-custom-pipelines",
-      "raison": "Spécifique à la bibliothèque Cognee."
+      "raison": "Spécifique à la bibliothèque Cognee"
     },
     {
       "nom": "cognee-permissions",
-      "raison": "Spécifique à la bibliothèque Cognee."
+      "raison": "Spécifique à la bibliothèque Cognee"
     },
     {
       "nom": "cognee-recall",
-      "raison": "Spécifique à la bibliothèque Cognee."
-    },
-    {
-      "nom": "release-notes",
-      "raison": "Ne vaut que pour les releases du projet Mole."
+      "raison": "Spécifique à la bibliothèque Cognee"
     },
     {
       "nom": "android-tombstone-symbolication",
-      "raison": "Spécifique à .NET/MAUI, absent de sa stack."
+      "raison": "Spécifique à .NET/MAUI, absent de sa stack"
+    },
+    {
+      "nom": "release-notes",
+      "raison": "Ne vaut que pour le dépôt Mole"
+    },
+    {
+      "nom": "reviewing-ffmpeg-skill-changes",
+      "raison": "Ne vaut que pour le dépôt ffmpeg-skill"
+    },
+    {
+      "nom": "cherry-regression-test",
+      "raison": "Ne vaut que pour Cherry Studio"
+    },
+    {
+      "nom": "agent-regression-evals",
+      "raison": "Évaluation d'agents LLM, pas une méthode générale de code"
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "Le débogage par cause racine et la relecture de code, indépendants de la techno, dominent le pack, suivis des garde-fous de qualité."
+    "meme_composition_sans_tenants": false,
+    "raison_tirage_1": "Le débogage par cause racine et la relecture de code servent quelle que soit la techno, donc les tenants généralistes restent en tête, alors que les skills liés à un outil ou à un produit précis sont écartés."
   },
   "recommandes": [
     {
       "id": "everyinc/compound-engineering-plugin/skills/ce-debug",
       "nom": "ce-debug",
       "repo": "EveryInc/compound-engineering-plugin",
-      "resume_fr": "trouve la cause d'un bug, puis corrige avec test → évite les correctifs au hasard",
-      "note": 9,
+      "resume_fr": "trouve la cause racine d'un bug avant correction → évite les correctifs qui masquent le problème",
+      "note": 8,
       "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
+      "score_pack": 6.4,
+      "note_juge": 8,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Méthode de débogage riche et procédurale : reproduction vérifiable, escalade après échecs, TDD, règles convergent/divergent. Annexes tronquées et longueur excessive pénalisent la qualité."
+      "raison": "Procédure de débogage très détaillée et spécifique (statuts exacts, seuils d'escalade, périmètre des fichiers). Périmètre large mêlant débogage, commit et PR ; annexes partiellement tronquées et skills cités absents."
     },
     {
       "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/debugging",
@@ -118,7 +126,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill de mainteneur très précis : étapes ordonnées, modes, rubrique de sévérité, format de findings et scripts. Très long et complexe, avec de nombreuses annexes, ce qui pèse sur la qualité. Annexes vues tronquées."
+      "raison": "Déclenchement précis et pipeline détaillé (sélection de reviewers, validation, rapport). Très dense et complexe pour un skill de revue ; annexes tronquées, donc jugement partiel."
     },
     {
       "id": "addyosmani/agent-skills/skills/constraint-driven-development",
@@ -137,14 +145,14 @@
       "id": "alibaba/open-code-review/skills/open-code-review-delegate",
       "nom": "open-code-review-delegate",
       "repo": "alibaba/open-code-review",
-      "resume_fr": "fait relire tes diffs par ton propre agent → revues plus ciblées, sans endpoint LLM",
-      "note": 10,
+      "resume_fr": "relit tes changements, commits et branches avec ton agent → sans clé API OCR séparée",
+      "note": 9,
       "pertinence": 4,
-      "score_pack": 7.6,
-      "note_juge": 10,
+      "score_pack": 7,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill du mainteneur, ciblé sur un mode précis. Commandes git exactes, couverture obligatoire, gestion des cas range/commit/workspace et des versions de CLI. Pas d'annexe, mais le contenu se suffit à lui-même."
+      "raison": "Mode délégué net et bien distinct du pipeline OCR natif. Commandes exactes, règles de couverture et de rapport vérifiables. Un peu verbeux, répétitions et cas de compatibilité de version alourdissent le texte."
     },
     {
       "id": "obra/superpowers/skills/requesting-code-review",
@@ -214,19 +222,6 @@
       "raison": "Déclenchement net, contraste avec ce-code-review. Procédures GitHub précises, modes pipeline et reprise bien définis. Note réduite : annexes très denses, scripts et agent fixeur non fournis."
     },
     {
-      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
-      "nom": "ce-dogfood",
-      "repo": "EveryInc/compound-engineering-plugin",
-      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
-      "note": 10,
-      "pertinence": 4,
-      "score_pack": 7.6,
-      "note_juge": 10,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill de mainteneur très structuré : périmètre net, phases, matrice, gabarit de rapport, pièges concrets (PR, trunk, worktree). Annexes clés tronquées à la lecture et script packs-resolve.py non vu."
-    },
-    {
       "id": "obra/superpowers/skills/finishing-a-development-branch",
       "nom": "finishing-a-development-branch",
       "repo": "obra/superpowers",
@@ -240,56 +235,30 @@
       "raison": "Déclenchement précis et garde-fous réels (confirmation « discard » tapée, pas de --force sans accord, worktrees limités à .worktrees/). Commandes exactes. Qualité légèrement gênée par le mélange anglais et le ton propre à un agent."
     },
     {
-      "id": "alibaba/open-code-review/skills/open-code-review",
-      "nom": "open-code-review",
-      "repo": "alibaba/open-code-review",
-      "resume_fr": "relit tes changements Git par IA → repère bugs et failles avant relecture humaine",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclencheurs clairs et flags CLI précis (--from/--to, --output, --resume, budget, règles). Défauts : seuils de sévérité arbitraires et consignes de correction contradictoires entre les étapes 2 et 4."
-    },
-    {
-      "id": "alirezarezvani/claude-skills/engineering/skills/agent-regression-evals",
-      "nom": "agent-regression-evals",
-      "repo": "alirezarezvani/claude-skills",
-      "resume_fr": "compare chaque modification d'agent à la baseline par statistiques → évite les régressions invisibles",
+      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
+      "nom": "ce-dogfood",
+      "repo": "EveryInc/compound-engineering-plugin",
+      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
       "note": 10,
       "pertinence": 4,
       "score_pack": 7.6,
       "note_juge": 10,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill précis et ciblé : statistiques appariées, McNemar, pass^k, politique de quarantaine avec expiration, codes de sortie bloquants. Annexes sourcées. Scripts non fournis, donc non vérifiés."
+      "raison": "Skill de mainteneur très structuré : périmètre net, phases, matrice, gabarit de rapport, pièges concrets (PR, trunk, worktree). Annexes clés tronquées à la lecture et script packs-resolve.py non vu."
     },
     {
-      "id": "ccusage/ccusage/.agents/skills/tdd",
-      "nom": "tdd",
-      "repo": "ccusage/ccusage",
-      "resume_fr": "te fait écrire les tests avant le code → moins de régressions sur la logique",
+      "id": "alibaba/open-code-review/skills/open-code-review",
+      "nom": "open-code-review",
+      "repo": "alibaba/open-code-review",
+      "resume_fr": "revoit changements et commits avec ton fournisseur de modèle → repère les bugs ligne par ligne",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et périmètre net pour ccusage. Méthode TDD largement connue de Claude ; la valeur réside dans les commandes de test et les seams du dépôt. Instructions concrètes et cohérentes."
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
-      "nom": "reviewing-ffmpeg-skill-changes",
-      "repo": "kajisho5/ffmpeg-skill",
-      "resume_fr": "vérifie qu'un changement ffmpeg ne ment pas dans son JSON → évite les faux succès",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et savoir-faire propre au dépôt (honnêteté des documents, design-decisions, surfaces, tests épinglés). Qualité amputée par des annexes tronquées et des références absentes (process-pitfalls, reproducing-ci-locally)."
+      "risque_max": "moyen",
+      "raison": "Déclenchement net et commandes OCR précises (flags, budgets, reprise, pièges). Qualité pénalisée par la longueur et des consignes de dépannage répétitives ; annexes absentes mais non requises."
     },
     {
       "id": "kajisho5/ffmpeg-skill/.claude/skills/sibling-sweep",
@@ -342,6 +311,45 @@
       "modele": "haiku",
       "risque_max": "info",
       "raison": "Description déclenchante précise et périmètre net. Checklist générique utile mais surtout connue ; exemples Python bien ciblés, mais quelques correctifs incomplets (SSRF sans protection DNS rebinding, pas d'annexes)."
+    },
+    {
+      "id": "obra/superpowers/skills/executing-plans",
+      "nom": "executing-plans",
+      "repo": "obra/superpowers",
+      "resume_fr": "exécute le plan toi-même, tâche par tâche → moins de coût, une seule revue finale",
+      "note": 8,
+      "pertinence": 4,
+      "score_pack": 6.4,
+      "note_juge": 8,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et workflow concret (registre, rulings, revue finale). Note réduite : scripts et annexes (code-reviewer.md, sdd-workspace, review-package) non fournis, texte très long et répétitif."
+    },
+    {
+      "id": "tw93/mole/.claude/skills/release-flow",
+      "nom": "release-flow",
+      "repo": "tw93/Mole",
+      "resume_fr": "déroule une release Mole avec contrôles pré-vol et vérification des assets → évite les publications cassées",
+      "note": 8,
+      "pertinence": 4,
+      "score_pack": 6.4,
+      "note_juge": 8,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Runbook très riche en pièges réels et vérifiables (tag V majuscule, [skip ci], checksums, Go minos). Périmètre net mais très long et dépendant de références externes ; ton parfois anecdotique."
+    },
+    {
+      "id": "cherryhq/cherry-studio/.agents/skills/gh-create-pr",
+      "nom": "gh-create-pr",
+      "repo": "CherryHQ/cherry-studio",
+      "resume_fr": "crée une PR selon le modèle du dépôt → descriptions complètes et conformes",
+      "note": 8,
+      "pertinence": 4,
+      "score_pack": 6.4,
+      "note_juge": 8,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et règles très spécifiques au dépôt (hotfix, backport, bases de branche, template). Périmètre un peu large et dépendances à des outils/annexes non fournis (gh-stack, pnpm scripts). Contenu dense mais quelques défauts."
     }
   ]
 }

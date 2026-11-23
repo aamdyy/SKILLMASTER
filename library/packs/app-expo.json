@@ -1,6 +1,6 @@
 {
   "type": "app-expo",
-  "genere_le": "2026-11-16T14:08:01.801Z",
+  "genere_le": "2026-11-23T16:23:37.987Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -14,7 +14,7 @@
     "emilkowalski/skills/skills/animate-expo",
     "expo/skills/plugins/expo/skills/eas-app-stores",
     "expo/skills/plugins/expo/skills/eas-observe",
-    "expo/skills/plugins/expo/skills/eas-update-insights",
+    "expo/skills/plugins/expo/skills/eas-update",
     "expo/skills/plugins/expo/skills/expo-animation",
     "expo/skills/plugins/expo/skills/expo-brownfield",
     "expo/skills/plugins/expo/skills/expo-dev-client",
@@ -36,25 +36,17 @@
   "ecartes": [
     {
       "nom": "dt-setup-react-native",
-      "raison": "Produit Dynatrace précis, hors stack."
+      "raison": "Produit Dynatrace spécifique, hors de sa stack."
     },
     {
       "nom": "fishjam",
-      "raison": "Plateforme WebRTC Fishjam spécifique, hors stack."
-    },
-    {
-      "nom": "expo-horizon",
-      "raison": "Ne vaut que pour Meta Quest."
-    },
-    {
-      "nom": "react-native-tv-best-practices",
-      "raison": "Ciblé TV, hors stack mobile."
+      "raison": "Plateforme WebRTC Fishjam précise, hors de sa stack."
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "Le pack est mené par le routeur Expo, l'animation Reanimated et les bonnes pratiques de performance React Native, qui couvrent tout projet Expo."
+    "meme_composition_sans_tenants": false,
+    "raison_tirage_1": "Les skills officiels Expo et les règles de performance React Native (animation, navigation, UI native, publication) couvrent le cœur d'une app Expo, sans challenger nettement meilleur."
   },
   "recommandes": [
     {
@@ -87,27 +79,27 @@
       "id": "expo/skills/plugins/expo/skills/eas-app-stores",
       "nom": "eas-app-stores",
       "repo": "expo/skills",
-      "resume_fr": "compile et soumet tes apps iOS et Android aux stores → sorties plus rapides, moins d'erreurs",
+      "resume_fr": "publie tes apps iOS et Android via EAS → évite les envois vers la mauvaise cible",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Description précise et périmètre clair, avec renvois vers les skills voisins. Annexes détaillées sur les pièges réels (CFBundleVersion, icônes alpha, Podfile minimal). Périmètre un peu large (store + natif + Expo)."
+      "raison": "Déclenchement précis et pièges réels bien documentés (easignore, CFBundleVersion, pistes Play). Commandes concrètes. Note retenue en baisse pour la répétition des garde-fous et des annexes incomplètes."
     },
     {
       "id": "expo/skills/plugins/expo/skills/expo-dev-client",
       "nom": "expo-dev-client",
       "repo": "expo/skills",
-      "resume_fr": "crée un client Expo local ou TestFlight → teste ton code natif sur appareil",
-      "note": 8,
+      "resume_fr": "compile un client de développement Expo → teste tes modules natifs sans attendre le store",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 7.2,
-      "note_juge": 8,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Périmètre net et commandes EAS exactes, avec un renvoi clair vers eas-app-stores. Valeur surtout de référence, avec quelques paramètres d'URL utiles. Note limitée par une annexe absente et une commande « eas update » mal placée."
+      "raison": "Sujet net et déclencheur précis, commandes EAS vérifiables et réglages spécifiques (SDK 58+, paramètres de lancement). Note amputée par une annexe citée absente et des commandes npx non épinglées."
     },
     {
       "id": "software-mansion-labs/skills/skills/react-native-best-practices",
@@ -119,8 +111,8 @@
       "score_pack": 8,
       "note_juge": 8,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement très explicite et sous-skills officiels, à jour (Reanimated 4, worklets). Mais c'est surtout un routeur : peu d'instructions directes ici, périmètre large, et la plupart des annexes ne sont pas fournies."
+      "risque_max": "info",
+      "raison": "Déclenchement très large mais routage clair vers sous-skills ; contenu précis et à jour (Reanimated 4, worklets, RNGH v3). Annexes tronquées ou absentes pour certaines, périmètre fourre-tout."
     },
     {
       "id": "expo/skills/plugins/expo/skills/expo-router",
@@ -139,14 +131,14 @@
       "id": "expo/skills/plugins/expo/skills/expo-overview",
       "nom": "expo-overview",
       "repo": "expo/skills",
-      "resume_fr": "te route toute tâche Expo vers le bon skill → évite les erreurs de départ",
+      "resume_fr": "oriente tes tâches Expo et EAS vers le bon skill → évite les réponses improvisées",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement précis avec signaux clairs et règles concrètes (commandes exactes, docs versionnées par SDK). Périmètre large car il couvre tout l'écosystème Expo/EAS. Skills feuilles non fournis, donc non vérifiés."
+      "raison": "Déclenchement précis et carte des skills utile, commandes exactes et règles SDK concrètes. Note retirée pour la dépendance à de nombreux sous-skills et à un CLI « @latest » non épinglé, et pour une annexe unique."
     },
     {
       "id": "expo/skills/plugins/expo/skills/expo-animation",
@@ -163,6 +155,19 @@
     }
   ],
   "ajouts": [
+    {
+      "id": "expo/skills/plugins/expo/skills/eas-update",
+      "nom": "eas-update",
+      "repo": "expo/skills",
+      "resume_fr": "Publie des mises à jour JavaScript sans nouveau build → évite de resoumettre l'app aux stores",
+      "note": 10,
+      "pertinence": 6,
+      "score_pack": 8.4,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill officiel Expo, ciblé et précis : commandes EAS CLI, modèle build/canal/branche, règles de compatibilité runtime, garde-fous avant publication en production. Déclenchement net, contenu à jour."
+    },
     {
       "id": "suleimanodetoro/skills/skills/engineer-react-native",
       "nom": "engineer-react-native",
@@ -188,19 +193,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis, méthode solide (meta.json pour alias et dépréciations, ajout non destructif, deps via expo install). Qualité réduite par un catalogue qui dérive et une section feedback boilerplate."
-    },
-    {
-      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
-      "nom": "multithreading",
-      "repo": "software-mansion-labs/skills",
-      "resume_fr": "déplace les calculs lourds hors du thread JS → interface plus fluide, sans blocages",
-      "note": 10,
-      "pertinence": 8,
-      "score_pack": 9.2,
-      "note_juge": 10,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Skill officiel de Software Mansion, déclencheurs précis (API worklets nommées), règles et pièges concrets. Annexes tronquées et licence absente limitent la confiance, pas la qualité du corps."
     },
     {
       "id": "devsemih/appstore-review-skill/skills/appstore-review",
@@ -229,6 +221,45 @@
       "raison": "Déclenchement précis et savoir-faire réel (politiques Play, mises à jour octobre 2026, pièges de manifest fusionné). Pénalisé : références et script non fournis, annexes A/B/C tronquées, documentation longue."
     },
     {
+      "id": "emilkowalski/skills/skills/animate-expo",
+      "nom": "animate-expo",
+      "repo": "emilkowalski/skills",
+      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
+      "note": 9,
+      "pertinence": 8,
+      "score_pack": 8.6,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et savoir-faire réel : thread UI, gestes, Reanimated 4, scheduleOnRN, 120fps. Code concret et vérifiable. Note amputée par un bloc « Initial Response » inutile et des annexes partiellement visibles."
+    },
+    {
+      "id": "expo/skills/plugins/expo/skills/eas-observe",
+      "nom": "eas-observe",
+      "repo": "expo/skills",
+      "resume_fr": "mesure démarrage et navigation de ton app Expo → repère lenteurs et crashs en production",
+      "note": 9,
+      "pertinence": 8,
+      "score_pack": 8.6,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill officiel Expo, ciblé, précis (commandes, APIs SDK 55/56, seuils, plateformes). Très long et dense, périmètre légèrement large (setup, requêtes, bibliothèques tierces), tiers de références hors SKILL.md non vérifiés."
+    },
+    {
+      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
+      "nom": "multithreading",
+      "repo": "software-mansion-labs/skills",
+      "resume_fr": "exécute du JavaScript en parallèle sans bloquer l'interface → apps React Native plus fluides",
+      "note": 9,
+      "pertinence": 8,
+      "score_pack": 8.6,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Skill officiel Software Mansion, déclencheurs très précis, pièges réels (closures copiées, runtimes à réutiliser, API dépréciées). Note réduite pour le sous-skill Bundle Mode référencé mais absent et annexes tronquées."
+    },
+    {
       "id": "callstackincubator/agent-skills/skills/upgrading-react-native",
       "nom": "upgrading-react-native",
       "repo": "callstackincubator/agent-skills",
@@ -240,19 +271,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis, workflow reproductible (diff rn-diff-purge, commandes exactes, pièges de dépendances connus). Annexe core tronquée et routeur absent, ce qui pèse sur la qualité."
-    },
-    {
-      "id": "expo/skills/plugins/expo/skills/eas-update-insights",
-      "nom": "eas-update-insights",
-      "repo": "expo/skills",
-      "resume_fr": "mesure crashs et installations d'une mise à jour EAS → détecte vite les régressions",
-      "note": 10,
-      "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill officiel Expo, déclencheurs précis, commandes exactes et schémas JSON en annexes, pièges documentés (crash rate, top-N, lag des métriques). Pas de réglage esthétique. Léger point sur l'envoi de feedback à un tiers."
     },
     {
       "id": "software-mansion-labs/skills/skills/rnrepo",
@@ -268,17 +286,17 @@
       "raison": "Skill officiel Software Mansion, ciblé et précis : commandes, fichiers, messages de log et pièges réels (Xcode 26, C++ debug/release). Note amputée par la licence incohérente et le statut beta."
     },
     {
-      "id": "expo/skills/plugins/expo/skills/eas-observe",
-      "nom": "eas-observe",
-      "repo": "expo/skills",
-      "resume_fr": "ajoute EAS Observe à ton app Expo → suit les démarrages, navigations et crashs en production",
-      "note": 10,
+      "id": "rossark0/rossark-motion-skill/rossark-motion-skill",
+      "nom": "rossark-motion-skill",
+      "repo": "rossark0/rossark-motion-skill",
+      "resume_fr": "anime illustrations, icônes et scènes avec un mouvement calme → rendu vivant sans effets chargés",
+      "note": 9,
       "pertinence": 8,
-      "score_pack": 9.2,
-      "note_juge": 10,
+      "score_pack": 8.6,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill officiel Expo, ciblé et précis : versions SDK 55/56+, API exactes, commandes CLI, seuils de métriques et pièges (configure remplace la config, Reanimated). Références longues mais cohérentes."
+      "raison": "Description claire et précise, méthode détaillée et chiffrée avec templates et outils. SKILL.md tronqué, annexes partielles et domaine large (plus de 20 sujets) ; pas de risque nouveau repéré."
     },
     {
       "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/enable-worklets-bundle-mode",
@@ -292,32 +310,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis, pièges réels (SHA-1, resolver uniwind, patches version-spécifiques), commandes concrètes. Pénalisé pour la longueur, les versions datées qui vieillissent et les patches appliqués sans vérification de hash."
-    },
-    {
-      "id": "emilkowalski/skills/skills/animate-expo",
-      "nom": "animate-expo",
-      "repo": "emilkowalski/skills",
-      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
-      "note": 9,
-      "pertinence": 8,
-      "score_pack": 8.6,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et savoir-faire réel : thread UI, gestes, Reanimated 4, scheduleOnRN, 120fps. Code concret et vérifiable. Note amputée par un bloc « Initial Response » inutile et des annexes partiellement visibles."
-    },
-    {
-      "id": "rossark0/rossark-motion-skill/rossark-motion-skill",
-      "nom": "rossark-motion-skill",
-      "repo": "rossark0/rossark-motion-skill",
-      "resume_fr": "anime illustrations, icônes et scènes avec un mouvement calme → rendu vivant sans effets chargés",
-      "note": 9,
-      "pertinence": 8,
-      "score_pack": 8.6,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Description claire et précise, méthode détaillée et chiffrée avec templates et outils. SKILL.md tronqué, annexes partielles et domaine large (plus de 20 sujets) ; pas de risque nouveau repéré."
     }
   ]
 }

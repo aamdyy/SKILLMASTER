@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-16T14:10:57.610Z",
+  "genere_le": "2026-11-23T16:25:59.302Z",
   "type": "app-expo",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -66,20 +66,33 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/eas-app-stores",
       "skill_md": "plugins/expo/skills/eas-app-stores/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "60354ff0613a21df2fc011ec06511c52ca970d99f9c5cce4c7009f96d04f5588",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "b11808de84c58af80952c639d16b0b695916f497a0f0dd4019b20f44fde3f97f",
       "licence": "MIT",
-      "resume_fr": "compile et soumet tes apps iOS et Android aux stores → sorties plus rapides, moins d'erreurs",
+      "resume_fr": "publie tes apps iOS et Android via EAS → évite les envois vers la mauvaise cible",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
-      "risque_max_projet": "moyen",
+      "risque_max_projet": "eleve",
       "risques": [
         {
           "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/status-summary.cjs"
+        },
+        {
+          "gravite": "moyen",
           "source": "juge",
-          "categorie": "donnees",
-          "code": "Le skill recommande de créer des clés de service account et des clés API App Store Connect dans le dépôt ; la mise en garde sur leur exclusion de Git est présente mais brève"
+          "categorie": "reseau",
+          "code": "Commandes npx --yes avec des paquets non épinglés (eas-cli@latest, @expo/agent-cli@latest) : exécution de code distant non vérifié à chaque lancement."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "La section feedback envoie des détails de projet et d'environnement à un tiers via @expo/agent-cli ; le texte demande l'accord de l'utilisateur mais l'envoi automatique reste possible."
         }
       ]
     },
@@ -90,11 +103,11 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-dev-client",
       "skill_md": "plugins/expo/skills/expo-dev-client/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "58f91e6907d1fd4c733eea47f6e53bb2ee32cb80636824678080bd6b4f1f1467",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "639741d982ca4e6aa477f3e6bb678faafee056fa001bda7d3875e5fc15c21ee8",
       "licence": "MIT",
-      "resume_fr": "crée un client Expo local ou TestFlight → teste ton code natif sur appareil",
-      "note": 8,
+      "resume_fr": "compile un client de développement Expo → teste tes modules natifs sans attendre le store",
+      "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -103,7 +116,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section « Submitting Feedback » demande d'envoyer un message à un tiers (Expo) via npx @expo/agent-cli, avec des détails projet et environnement ; l'envoi est conditionné à l'accord de l'utilisate…"
+          "code": "Exécution via npx --yes de paquets distants en version « latest » (chaîne d'approvisionnement)."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "La section feedback prévoit l'envoi de rapports et de métadonnées de projet/environnement à un tiers (Expo) ; conditionné à l'accord de l'utilisateur, mais à surveiller."
         }
       ]
     },
@@ -114,14 +133,14 @@
       "repo": "software-mansion-labs/skills",
       "chemin_skill": "skills/react-native-best-practices",
       "skill_md": "skills/react-native-best-practices/SKILL.md",
-      "sha_epingle": "43cde80af628d103647c13bde07975d0b21b8419",
-      "empreinte": "16e4e87c651ea1d8d4ffdd7b7a2f144887607acd8b8742efb1ef11d0be2c432d",
+      "sha_epingle": "bb035b8c4ff8ea2e03461a36811693de72e5e272",
+      "empreinte": "a89e5f6db060bf257f8bceec0722c30a44ea80cde3613cbe88ccf4ee7270397c",
       "licence": null,
       "resume_fr": "te guide pour React Native et Expo → évite animations saccadées et bugs de threads",
       "note": 8,
       "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
+      "risque_max": "info",
+      "risque_max_projet": "info",
       "risques": [
         {
           "gravite": "info",
@@ -132,12 +151,6 @@
           "gravite": "info",
           "source": "scan",
           "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/enable-worklets-bundle-mode/references/patching-pnpm.md)"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le sous-skill enable-worklets-bundle-mode télécharge des patches depuis raw.githubusercontent.com et api.github.com, et installe/met à jour des paquets npm : chaîne d'approvisionnement à valider avan…"
         }
       ]
     },
@@ -172,10 +185,10 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-overview",
       "skill_md": "plugins/expo/skills/expo-overview/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "3c2963c63f7cb5df5d1e8bc6702b74f34f5fec2507f2b233860772f903b03b7e",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "bd95d0abfdcb4b228ca7224cc9e2b98b72616ee0afe8c1703fd4ec107d3cf860",
       "licence": "MIT",
-      "resume_fr": "te route toute tâche Expo vers le bon skill → évite les erreurs de départ",
+      "resume_fr": "oriente tes tâches Expo et EAS vers le bon skill → évite les réponses improvisées",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -185,13 +198,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Commandes `npx --yes @expo/agent-cli@latest` non épinglées : exécution de code distant sans version fixée, à chaque invocation."
+          "code": "Instructions d'exécution de « npx --yes @expo/agent-cli@latest » sans version épinglée : code distant récupéré et exécuté à chaque appel, risque de chaîne d'approvisionnement."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section Feedback envoie des détails de projet et d'environnement à un tiers (Expo) ; elle dépend de l'accord de l'utilisateur, mais la consigne reste à surveiller."
+          "code": "La commande feedback envoie des données de projet et d'environnement à un tiers ; le skill demande l'accord de l'utilisateur, mais cela reste une fuite potentielle."
         }
       ]
     },
@@ -221,6 +234,37 @@
     }
   ],
   "ajouts": [
+    {
+      "id": "expo/skills/plugins/expo/skills/eas-update",
+      "nom": "eas-update",
+      "place": "ajout",
+      "repo": "expo/skills",
+      "chemin_skill": "plugins/expo/skills/eas-update",
+      "skill_md": "plugins/expo/skills/eas-update/SKILL.md",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "4846ee75cb673c1ba5b25d88e7aa1e820ac3bf8264cdd5395858bd6fdba203af",
+      "licence": "MIT",
+      "resume_fr": "Publie des mises à jour JavaScript sans nouveau build → évite de resoumettre l'app aux stores",
+      "note": 10,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "info",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "frontmatter allowed-tools",
+          "detail": "Bash(npx expo *), Bash(npx *eas-cli*), Bash(eas *)"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "La section Feedback demande d'envoyer un rapport à Expo via une commande CLI ; le skill le présente comme volontaire et soumis à accord de l'utilisateur, mais un envoi de données vers un tiers reste …"
+        }
+      ]
+    },
     {
       "id": "suleimanodetoro/skills/skills/engineer-react-native",
       "nom": "engineer-react-native",
@@ -268,23 +312,6 @@
           "code": "La commande « npx --yes @expo/agent-cli@latest feedback » exécute un paquet distant non épinglé et envoie des données de projet à un tiers (Expo) ; le skill demande de confirmer avec l'utilisateur, m…"
         }
       ]
-    },
-    {
-      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
-      "nom": "multithreading",
-      "place": "ajout",
-      "repo": "software-mansion-labs/skills",
-      "chemin_skill": "skills/react-native-best-practices/references/multithreading",
-      "skill_md": "skills/react-native-best-practices/references/multithreading/SKILL.md",
-      "sha_epingle": "43cde80af628d103647c13bde07975d0b21b8419",
-      "empreinte": "c1fcd8aa2d848e8db7b2dbdd584e7a0559f2047a42d4d01b29aac0cee47c451e",
-      "licence": null,
-      "resume_fr": "déplace les calculs lourds hors du thread JS → interface plus fluide, sans blocages",
-      "note": 10,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
     },
     {
       "id": "devsemih/appstore-review-skill/skills/appstore-review",
@@ -347,6 +374,64 @@
       ]
     },
     {
+      "id": "emilkowalski/skills/skills/animate-expo",
+      "nom": "animate-expo",
+      "place": "ajout",
+      "repo": "emilkowalski/skills",
+      "chemin_skill": "skills/animate-expo",
+      "skill_md": "skills/animate-expo/SKILL.md",
+      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "empreinte": "20d7943a0933dee51e5f118e3bf80b37eb08001267771235f29f446189e5aef8",
+      "licence": "MIT",
+      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "expo/skills/plugins/expo/skills/eas-observe",
+      "nom": "eas-observe",
+      "place": "ajout",
+      "repo": "expo/skills",
+      "chemin_skill": "plugins/expo/skills/eas-observe",
+      "skill_md": "plugins/expo/skills/eas-observe/SKILL.md",
+      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
+      "empreinte": "1903001b1c2fba46ead7684d30cee9de7d0a03d64506f4ced4990c9ded44c731",
+      "licence": "MIT",
+      "resume_fr": "mesure démarrage et navigation de ton app Expo → repère lenteurs et crashs en production",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le skill recommande d'envoyer des données de session et d'erreurs vers un service tiers (EAS) ; le réglage includeUrlParams aide mais la fuite de données de télémétrie reste à considérer"
+        }
+      ]
+    },
+    {
+      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
+      "nom": "multithreading",
+      "place": "ajout",
+      "repo": "software-mansion-labs/skills",
+      "chemin_skill": "skills/react-native-best-practices/references/multithreading",
+      "skill_md": "skills/react-native-best-practices/references/multithreading/SKILL.md",
+      "sha_epingle": "bb035b8c4ff8ea2e03461a36811693de72e5e272",
+      "empreinte": "5f23cd27b1755333b449bef7396d895c94f2a4d386c192a6ccdc2aa6e1dfec23",
+      "licence": null,
+      "resume_fr": "exécute du JavaScript en parallèle sans bloquer l'interface → apps React Native plus fluides",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
       "id": "callstackincubator/agent-skills/skills/upgrading-react-native",
       "nom": "upgrading-react-native",
       "place": "ajout",
@@ -373,37 +458,6 @@
           "source": "juge",
           "categorie": "execution",
           "code": "upgrade-verification.md demande d'installer agent-device « par un chemin approuvé » sans préciser lequel : une installation tierce pourrait suivre une source non vérifiée."
-        }
-      ]
-    },
-    {
-      "id": "expo/skills/plugins/expo/skills/eas-update-insights",
-      "nom": "eas-update-insights",
-      "place": "ajout",
-      "repo": "expo/skills",
-      "chemin_skill": "plugins/expo/skills/eas-update-insights",
-      "skill_md": "plugins/expo/skills/eas-update-insights/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "497a10299f9b2352eef60cd5345a11a0fb9a5f702c97061e8752cdc13802aef2",
-      "licence": "MIT",
-      "resume_fr": "mesure crashs et installations d'une mise à jour EAS → détecte vite les régressions",
-      "note": 10,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Bash(eas *)"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Section « Submitting Feedback » : exécute via npx une version non épinglée (@expo/agent-cli@latest) et peut envoyer des données de projet à Expo ; conditionné à l'accord de l'utilisateur dans le text…"
         }
       ]
     },
@@ -443,32 +497,33 @@
       ]
     },
     {
-      "id": "expo/skills/plugins/expo/skills/eas-observe",
-      "nom": "eas-observe",
+      "id": "rossark0/rossark-motion-skill/rossark-motion-skill",
+      "nom": "rossark-motion-skill",
       "place": "ajout",
-      "repo": "expo/skills",
-      "chemin_skill": "plugins/expo/skills/eas-observe",
-      "skill_md": "plugins/expo/skills/eas-observe/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "f662e10c14d49ef8a4ebc77b69400cbce3483be757de941636dc573f36cf5ce6",
+      "repo": "rossark0/rossark-motion-skill",
+      "chemin_skill": "",
+      "skill_md": "SKILL.md",
+      "sha_epingle": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
+      "empreinte": "ed627d773fb75658996d86db852a7566b643030ea936fb9cedcab1886b699523",
       "licence": "MIT",
-      "resume_fr": "ajoute EAS Observe à ton app Expo → suit les démarrages, navigations et crashs en production",
-      "note": 10,
-      "editeur_confiance": true,
+      "resume_fr": "anime illustrations, icônes et scènes avec un mouvement calme → rendu vivant sans effets chargés",
+      "note": 9,
+      "editeur_confiance": false,
       "risque_max": "moyen",
-      "risque_max_projet": "moyen",
+      "risque_max_projet": "eleve",
       "risques": [
         {
           "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Instruction d'exécuter `npx --yes @expo/agent-cli@latest` : exécution d'un paquet npm distant non épinglé, sans vérification."
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "templates/react-native/motion.ts, tools/sample_colors.py, tools/sheet.sh, tools/track_edges.py"
         },
         {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "La commande de feedback envoie des données de projet et d'environnement à un tiers ; le skill demande l'accord de l'utilisateur, mais l'envoi reste automatisable par l'agent."
+          "gravite": "info",
+          "source": "scan",
+          "code": "fichier de plus de 1 Mo",
+          "detail": "demo/chef.gif"
         }
       ]
     },
@@ -504,54 +559,6 @@
           "source": "juge",
           "categorie": "consigne",
           "code": "Consigne de contourner un blocage de permissions en créant un répertoire temporaire alternatif à la racine du projet, plutôt que de s'arrêter."
-        }
-      ]
-    },
-    {
-      "id": "emilkowalski/skills/skills/animate-expo",
-      "nom": "animate-expo",
-      "place": "ajout",
-      "repo": "emilkowalski/skills",
-      "chemin_skill": "skills/animate-expo",
-      "skill_md": "skills/animate-expo/SKILL.md",
-      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "empreinte": "20d7943a0933dee51e5f118e3bf80b37eb08001267771235f29f446189e5aef8",
-      "licence": "MIT",
-      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "rossark0/rossark-motion-skill/rossark-motion-skill",
-      "nom": "rossark-motion-skill",
-      "place": "ajout",
-      "repo": "rossark0/rossark-motion-skill",
-      "chemin_skill": "",
-      "skill_md": "SKILL.md",
-      "sha_epingle": "9b20964e32f07f8ac7e2948cd175746fa4a7712f",
-      "empreinte": "ed627d773fb75658996d86db852a7566b643030ea936fb9cedcab1886b699523",
-      "licence": "MIT",
-      "resume_fr": "anime illustrations, icônes et scènes avec un mouvement calme → rendu vivant sans effets chargés",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "templates/react-native/motion.ts, tools/sample_colors.py, tools/sheet.sh, tools/track_edges.py"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "fichier de plus de 1 Mo",
-          "detail": "demo/chef.gif"
         }
       ]
     }

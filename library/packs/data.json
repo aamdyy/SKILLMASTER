@@ -1,13 +1,12 @@
 {
   "type": "data",
-  "genere_le": "2026-11-16T14:10:03.195Z",
+  "genere_le": "2026-11-23T16:25:05.020Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
   "reclasse": true,
   "finalistes": [
     "anthropics/skills/skills/xlsx",
-    "astronomer/agents/skills/airflow-state-store",
     "aws/agent-toolkit-for-aws/plugins/aws-data-analytics/skills/connecting-to-data-source",
     "awslabs/agent-plugins/plugins/databases-on-aws/skills/dsql",
     "cloudflare/skills/skills/basin",
@@ -16,8 +15,8 @@
     "data-goblin/power-bi-agentic-development/plugins/etl/skills/using-duckdb",
     "data-goblin/power-bi-agentic-development/plugins/fabric-cli/skills/fabric-cli",
     "datopian/portaljs/skills/portaljs-add-geo",
+    "duckdb/duckdb-skills/skills/install-duckdb",
     "duckdb/duckdb-skills/skills/query",
-    "duckdb/duckdb-skills/skills/spatial",
     "googlecloudplatform/data-agent-kit-plugin/skills/bigtable-basics",
     "huggingface/skills/skills/huggingface-trackio",
     "jeffallan/claude-skills/skills/pandas-pro",
@@ -26,71 +25,60 @@
     "microsoft/dataverse-skills/.github/plugins/dataverse/skills/dv-query",
     "monte-carlo-data/mc-agent-toolkit/skills/generate-validation-notebook",
     "nvidia/skills/skills/accelerated-computing-cudf",
+    "nvidia/skills/skills/kumo-graph-visualization",
     "supabase/agent-skills/skills/supabase-postgres-best-practices",
     "thinkinaixyz/deepchat/.agents/skills/deepchat-data-import",
     "timescale/pg-aiguide/skills/schema-exploration",
     "tronghieu/agent-skills/skills/data-scientist",
     "zebbern/claude-code-guide/skills/sql-insight"
   ],
-  "changements": [
-    {
-      "entrant": "data-scientist",
-      "sortant": "jimliu/baoyu-design/skills/dataviz",
-      "raison": "plus éligible pour ce type ou absent de la sélection",
-      "entrant_id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/data-scientist",
-      "sortant_id": "jimliu/baoyu-design/skills/dataviz"
-    }
-  ],
+  "changements": [],
   "ecartes": [
     {
       "nom": "using-duckdb",
-      "raison": "Cible Fabric/OneLake et Spark, absents de sa stack."
+      "raison": "Cible Fabric/OneLake et Spark, entrepôt cloud absent de la stack."
     },
     {
       "nom": "querying-fabric",
-      "raison": "Spécifique à Fabric/Power BI, hors stack."
+      "raison": "Spécifique à Microsoft Fabric et Power BI (DAX), hors stack."
     },
     {
       "nom": "fabric-cli",
-      "raison": "Outil Fabric cloud, hors stack."
+      "raison": "Outil cloud Fabric/Power BI, hors stack."
     },
     {
       "nom": "bigtable-basics",
-      "raison": "Bigtable, base cloud Google hors stack."
+      "raison": "Bigtable, base cloud Google, hors stack."
     },
     {
       "nom": "generate-validation-notebook",
-      "raison": "Modèles dbt et entrepôts cloud (Snowflake, BigQuery), hors stack."
+      "raison": "Dédié à dbt et aux entrepôts cloud (Snowflake, BigQuery), hors stack."
     },
     {
       "nom": "connecting-to-data-source",
-      "raison": "Glue et entrepôts cloud (Redshift, Snowflake, BigQuery), hors stack."
+      "raison": "Glue, Snowflake, BigQuery et Redshift : entrepôts cloud absents."
     },
     {
       "nom": "accelerated-computing-cudf",
-      "raison": "GPU NVIDIA et dask-cuDF, calcul distribué hors stack."
-    },
-    {
-      "nom": "basin",
-      "raison": "Iceberg et SQL distribué, data warehouse cloud hors stack."
-    },
-    {
-      "nom": "dv-query",
-      "raison": "Spécifique à Dataverse, hors stack."
+      "raison": "GPU NVIDIA et dask-cuDF : calcul distribué absent de la stack."
     },
     {
       "nom": "dsql",
-      "raison": "Aurora DSQL, base distribuée cloud hors stack."
+      "raison": "Aurora DSQL, base SQL distribuée cloud AWS, hors stack."
     },
     {
-      "nom": "airflow-state-store",
-      "raison": "Airflow avec Databricks/Snowflake/Spark, hors stack."
+      "nom": "basin",
+      "raison": "Iceberg et SQL distribué sur R2 : data warehouse cloud, hors stack."
+    },
+    {
+      "nom": "dv-query",
+      "raison": "Propre à Dataverse, produit Microsoft hors stack."
     }
   ],
   "stabilite": {
     "tirages": 2,
-    "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Les skills pandas, DuckDB, SQL et méthode d'analyse couvrent directement sa stack data, tandis que les skills cloud (Fabric, AWS, GCP, Spark) sont écartés."
+    "meme_composition_sans_tenants": true,
+    "raison_tirage_1": "Les skills pandas, DuckDB, SQL et visualisation matplotlib collent à sa stack, alors que les skills Fabric, AWS, GCP et GPU sont écartés."
   },
   "recommandes": [
     {
@@ -195,23 +183,10 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "eleve",
-      "raison": "Déclenchement précis et pièges réels (BigInt, API Polars 1.x, interdiction de pandas, heuristiques de placement). Scripts d'installation non fournis, donc non vérifiables ; défauts de qualité notables."
+      "raison": "Skill data ciblé, précis et à jour (API Polars 1.x, DuckDB, règles de placement mémoire, interdiction de pandas). Commandes et exemples vérifiables. Retrait pour les scripts non fournis et l'installation distante."
     }
   ],
   "ajouts": [
-    {
-      "id": "duckdb/duckdb-skills/skills/spatial",
-      "nom": "spatial",
-      "repo": "duckdb/duckdb-skills",
-      "resume_fr": "interroge données géographiques avec DuckDB, sans clé API → trouve lieux, distances et jointures spatiales",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et pièges réels bien documentés (POINT_2D, geometry_always_xy, bbox pushdown). Commandes concrètes. Retenue : release Overture figée à 2026-03-18.0 et annexes vues partiellement."
-    },
     {
       "id": "timescale/pg-aiguide/skills/schema-exploration",
       "nom": "schema-exploration",
@@ -226,6 +201,19 @@
       "raison": "Déclencheur précis et garde-fous solides (lecture seule, échantillonnage soumis à accord, PG18). Requêtes catalogue concrètes. Notée un cran plus bas : plusieurs annexes citées sont absentes ou tronquées."
     },
     {
+      "id": "duckdb/duckdb-skills/skills/install-duckdb",
+      "nom": "install-duckdb",
+      "repo": "duckdb/duckdb-skills",
+      "resume_fr": "installe et met à jour les extensions DuckDB → évite les erreurs de version et d'installation",
+      "note": 9,
+      "pertinence": 8,
+      "score_pack": 8.6,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Skill officiel DuckDB, déclenchement clair et commandes exactes. Bonus pour la gestion du CLI PyPI duckdb-cli. Note réduite par des incohérences (duckdb nu vs $DUCKDB) et eval.sh non décrit."
+    },
+    {
       "id": "anthropics/skills/skills/xlsx",
       "nom": "xlsx",
       "repo": "anthropics/skills",
@@ -236,20 +224,7 @@
       "note_juge": 10,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement précis, avec exclusions explicites. Pièges openpyxl réels (préfixe _xlfn, formules non recalculées, data_only destructif, graphiques), commandes exactes. Mainteneur officiel, bien structuré."
-    },
-    {
-      "id": "huggingface/skills/skills/huggingface-trackio",
-      "nom": "huggingface-trackio",
-      "repo": "huggingface/skills",
-      "resume_fr": "journalise les métriques d'entraînement et déclenche des alertes → repère vite les runs qui divergent",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Skill officiel Hugging Face, ciblé et déclencheur précis, avec API et commandes CLI exactes. Note amputée par des annexes tronquées et un exemple avec variable non définie."
+      "raison": "Skill officiel, ciblé et précis : déclencheurs explicites et exclusions, pièges openpyxl et fonctions _xlfn, recalcul via recalc.py. Non noté pour les scripts, non relus ici. Police et couleurs imposées par défaut."
     },
     {
       "id": "datopian/portaljs/skills/portaljs-add-geo",
@@ -265,17 +240,56 @@
       "raison": "Pipeline géo précis et vérifiable (commandes ogr2ogr, tippecanoe, duckdb, pièges RFC7946 et Hilbert, seuils de taille). Retiré : workflow principal externe non fourni, annexe tronquée, pipeline qui publie les données."
     },
     {
+      "id": "huggingface/skills/skills/huggingface-trackio",
+      "nom": "huggingface-trackio",
+      "repo": "huggingface/skills",
+      "resume_fr": "journalise les métriques d'entraînement et déclenche des alertes → repère vite les runs qui divergent",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Skill officiel Hugging Face, ciblé et déclencheur précis, avec API et commandes CLI exactes. Note amputée par des annexes tronquées et un exemple avec variable non définie."
+    },
+    {
       "id": "thinkinaixyz/deepchat/.agents/skills/deepchat-data-import",
       "nom": "deepchat-data-import",
       "repo": "ThinkInAIXYZ/deepchat",
-      "resume_fr": "guide l'import de tes données DeepChat en lecture seule → protège ton profil actif",
+      "resume_fr": "guide l'import des données DeepChat → évite de corrompre ou exposer clés et historiques",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Périmètre net et schéma détaillé issu du dépôt, requêtes et chemins précis. Note réduite par l'annexe schema-reference tronquée et une formulation destinée à Codex. Snippet au retour undefined/null incohérent."
+      "raison": "Déclenchement précis et savoir-faire spécifique (schéma, SQLCipher, bindings Dim, backups, garde-fous de lecture). Annexes tronquées et exemple Electron incohérent (undefined vs null), d'où qualité 1."
+    },
+    {
+      "id": "nvidia/skills/skills/kumo-graph-visualization",
+      "nom": "kumo-graph-visualization",
+      "repo": "NVIDIA/skills",
+      "resume_fr": "affiche le graphe de tes tables et relations dans les notebooks → repères visuels avant d'entraîner",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill officiel NVIDIA, ciblé sur Graph.visualize de Kumo, avec limites connues (30 tables, pas d'auto-relations) et code exact. Dépendances à des fichiers non fournis et build #134 non documenté : qualité réduite."
+    },
+    {
+      "id": "duckdb/duckdb-skills/skills/spatial",
+      "nom": "spatial",
+      "repo": "duckdb/duckdb-skills",
+      "resume_fr": "interroge données géographiques avec DuckDB, sans clé API → trouve lieux, distances et jointures spatiales",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et pièges réels bien documentés (POINT_2D, geometry_always_xy, bbox pushdown). Commandes concrètes. Retenue : release Overture figée à 2026-03-18.0 et annexes vues partiellement."
     },
     {
       "id": "astronomer/agents/skills/airflow",
@@ -291,17 +305,17 @@
       "raison": "Skill d'Astronomer, ciblé sur les opérations Airflow avec des commandes `af` exactes et des garde-fous (dry-run avant discover). Note amputée : routes vers des skills frères et un hook absents."
     },
     {
-      "id": "astronomer/agents/skills/analyzing-data",
-      "nom": "analyzing-data",
+      "id": "astronomer/agents/skills/airflow-state-store",
+      "nom": "airflow-state-store",
       "repo": "astronomer/agents",
-      "resume_fr": "interroge l'entrepôt en SQL → réponses chiffrées fiables, tables retrouvées et mémorisées",
+      "resume_fr": "garde l'état des tâches entre relances → évite de relancer un job depuis zéro",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Déclenchement précis et commandes exactes. Pièges réels (run_sql_many fail-fast, LIMIT inutile avec GROUP BY, exploration des valeurs). Exemples surtout Snowflake, scripts non lus : note 9."
+      "risque_max": null,
+      "raison": "Déclenchement précis et savoir-faire réel (AIP-103, pièges submit+poll, anti-patterns Variable/XCom). Exemples concrets et vérifiables. Note amputée : SKILL.md tronqué en fin de checklist."
     },
     {
       "id": "googlecloudplatform/data-agent-kit-plugin/skills/building-data-apps",
@@ -317,19 +331,6 @@
       "raison": "Déclenchement précis et périmètre net (dashboards GCP). Pièges BigQuery et streaming SSE utiles. Note bridée par un style visuel imposé, des MUST nombreux et des exemples absents."
     },
     {
-      "id": "mongodb/agent-skills/skills/mongodb-schema-design",
-      "nom": "mongodb-schema-design",
-      "repo": "mongodb/agent-skills",
-      "resume_fr": "revoit ton modèle de données MongoDB → évite les schémas qui ralentissent les requêtes",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclencheurs précis, pièges réels et commandes vérifiables (hideIndex, $indexStats, explain). Retranché : ton d'agent mal adapté (« je », outils MCP), annexe tronquée, 15 annexes non fournies."
-    },
-    {
       "id": "dynatrace/dynatrace-for-ai/skills/dt-app-notebooks",
       "nom": "dt-app-notebooks",
       "repo": "Dynatrace/dynatrace-for-ai",
@@ -341,19 +342,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Skill ciblé et précis : workflow dtctl en étapes, règles de mise à jour (relire avant d'écrire), types de visualisation et pièges réels. Note amputée par une annexe tronquée, un JSON commenté invalide et des assets absents."
-    },
-    {
-      "id": "dynatrace/dynatrace-for-ai/skills/dt-obs-analytics",
-      "nom": "dt-obs-analytics",
-      "repo": "Dynatrace/dynatrace-for-ai",
-      "resume_fr": "extrait les requêtes d'un dashboard Dynatrace → repère anomalies et corrélations sans tout lire",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill officiel Dynatrace, très ciblé. Commandes dtctl exactes, payloads, pièges réels (variables vfilter, timeframe absolu). Note amputée par une description très longue et des scripts non fournis."
     }
   ]
 }
