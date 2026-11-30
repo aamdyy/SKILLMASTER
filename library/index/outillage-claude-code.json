@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-23T16:25:59.304Z",
+  "genere_le": "2026-11-30T17:23:45.921Z",
   "type": "outillage-claude-code",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -253,6 +253,70 @@
   ],
   "ajouts": [
     {
+      "id": "nvidia/skillevaluator/skills/skillevaluator",
+      "nom": "skillevaluator",
+      "place": "ajout",
+      "repo": "NVIDIA/SkillEvaluator",
+      "chemin_skill": "skills/skillevaluator",
+      "skill_md": "skills/skillevaluator/SKILL.md",
+      "sha_epingle": "38cb609a36cb02360c2e737eb6ce2d982be860a5",
+      "empreinte": "ed6cb8444dd782c953754b1825fdc933220fe74a3f0c7f0441b4ccc8025940ab",
+      "licence": "Apache-2.0",
+      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
+      "note": 10,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Tier 3 avec --env-mode local exécute la CLI d'agent sur l'hôte (Seatbelt plus faible sous macOS, réseau activé par défaut) ; le skill ne doit être utilisé que pour des skills de confiance."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Téléchargement et installation de scanners épinglés (SkillSpector, Gitleaks) et de paquets via uvx/pipx/pip : risque de chaîne d'approvisionnement, atténué par la demande de permission."
+        }
+      ]
+    },
+    {
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
+      "nom": "building-python-mcp-servers",
+      "place": "ajout",
+      "repo": "kajisho5/ffmpeg-skill",
+      "chemin_skill": ".claude/skills/mcp-server-design",
+      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
+      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
+      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
+      "licence": "MIT",
+      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
+      "nom": "mcp-integration",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/plugin-dev/skills/mcp-integration",
+      "skill_md": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
+      "sha_epingle": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6",
+      "empreinte": "9019d325e27db1c6475ea3e7ebda6ed4408fdf1109d41dd795bfc5458df24fd3",
+      "licence": "Apache-2.0",
+      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
       "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
       "nom": "writing-hookify-rules",
       "place": "ajout",
@@ -277,64 +341,6 @@
           "gravite": "info",
           "source": "scan",
           "code": "exécution dynamique de code (dans un exemple de code, à vérifier)"
-        }
-      ]
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
-      "nom": "mcp-integration",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/plugin-dev/skills/mcp-integration",
-      "skill_md": "plugins/plugin-dev/skills/mcp-integration/SKILL.md",
-      "sha_epingle": "b5b01ac4f889fec0c4c6bb89f27ca7c8574473f6",
-      "empreinte": "9019d325e27db1c6475ea3e7ebda6ed4408fdf1109d41dd795bfc5458df24fd3",
-      "licence": "Apache-2.0",
-      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
-      "nom": "building-python-mcp-servers",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/mcp-server-design",
-      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
-      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
-      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
-      "licence": "MIT",
-      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
-      "note": 8,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
-      "nom": "build-mcp-app",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcp-app",
-      "skill_md": "plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "18728f64a4d4e5314cb846cc840b48f78889baa6073cfc091b732c383a4f73a6",
-      "licence": "Apache-2.0",
-      "resume_fr": "ajoute des formulaires et sélecteurs interactifs dans le chat → évite les saisies textuelles fastidieuses",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": "info",
-      "risque_max_projet": "info",
-      "risques": [
-        {
-          "gravite": "info",
-          "source": "juge",
-          "categorie": "autre",
-          "code": "Les exemples rendent des données de contacts via innerHTML sans échappement : risque de XSS si les données proviennent de tiers, et le skill sert ce motif de référence."
         }
       ]
     },
@@ -400,6 +406,30 @@
       ]
     },
     {
+      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
+      "nom": "build-mcp-app",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcp-app",
+      "skill_md": "plugins/mcp-server-dev/skills/build-mcp-app/SKILL.md",
+      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "empreinte": "18728f64a4d4e5314cb846cc840b48f78889baa6073cfc091b732c383a4f73a6",
+      "licence": "Apache-2.0",
+      "resume_fr": "ajoute des formulaires et sélecteurs interactifs dans le chat → évite les saisies textuelles fastidieuses",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": "info",
+      "risque_max_projet": "info",
+      "risques": [
+        {
+          "gravite": "info",
+          "source": "juge",
+          "categorie": "autre",
+          "code": "Les exemples rendent des données de contacts via innerHTML sans échappement : risque de XSS si les données proviennent de tiers, et le skill sert ce motif de référence."
+        }
+      ]
+    },
+    {
       "id": "juliusbrussee/caveman/skills/caveman-compress",
       "nom": "caveman-compress",
       "place": "ajout",
@@ -457,43 +487,6 @@
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
-    },
-    {
-      "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/coding-agent-sessions",
-      "nom": "coding-agent-sessions",
-      "place": "ajout",
-      "repo": "code-yeongyu/oh-my-openagent",
-      "chemin_skill": "packages/shared-skills/skills/coding-agent-sessions",
-      "skill_md": "packages/shared-skills/skills/coding-agent-sessions/SKILL.md",
-      "sha_epingle": "dba00eb69cc082572c495e90c6a04fd0eb4f2be6",
-      "empreinte": "7cf0fb16d3cb864cd37bd260713b9691ecd9a5208a0bdc2b036d6c0817c11c80",
-      "licence": "NOASSERTION",
-      "resume_fr": "retrouve les sessions passées de Codex, Claude, OpenCode → évite de répondre de mémoire",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/agent_sessions/aside_scanner.py, scripts/agent_sessions/cli.py, scripts/agent_sessions/file_scanners.py, script…"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "scripts/agent_sessions/__init__.py, scripts/agent_sessions/claude.py, scripts/agent_sessions/codex.py, scripts/agent_se…"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Les transcrits locaux peuvent contenir des secrets (clés, tokens, identifiants) qui seraient lus et renvoyés dans le contexte du modèle ou dans les sorties JSON"
-        }
-      ]
     },
     {
       "id": "nanocoai/nanoclaw/.claude/skills/add-codex",
@@ -600,48 +593,21 @@
       ]
     },
     {
-      "id": "kkkkhazix/khazix-skills/neat-freak",
-      "nom": "neat-freak",
+      "id": "nvidia/skillspector/skills/skill-inspector",
+      "nom": "skill-inspector",
       "place": "ajout",
-      "repo": "KKKKhazix/khazix-skills",
-      "chemin_skill": "neat-freak",
-      "skill_md": "neat-freak/SKILL.md",
-      "sha_epingle": "76fc0f8e8245b40a809d8eed89b27f04cbcf81bb",
-      "empreinte": "13964ee8f8988120f62e4e42d1ef5629901905a0c89799df2560f5fe77bb4c64",
-      "licence": "MIT",
-      "resume_fr": "aligne docs, CLAUDE.md et mémoire sur le code réel → plus de réponses contradictoires",
+      "repo": "NVIDIA/SkillSpector",
+      "chemin_skill": "skills/skill-inspector",
+      "skill_md": "skills/skill-inspector/SKILL.md",
+      "sha_epingle": "aadffa3c4284877924df1b63e559ec3e8318281c",
+      "empreinte": "9638c33349ddd0e5ea3bab6891711fbe2cdfe6caf7f09c6169b55f2450eef6d1",
+      "licence": "Apache-2.0",
+      "resume_fr": "te dit si un skill est sûr avant installation → évite les installations dangereuses",
       "note": 9,
       "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "scan",
-          "code": "lien symbolique",
-          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/taskflow/AGENTS.md"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "evals/fixtures/eval-10-vibe-project/project/server.js, evals/fixtures/eval-11-unknown-platform/project/main.py, evals/f…"
-        },
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "CLAUDE.md ou .claude/ embarqué : instructions lues par Claude Code une fois dans le projet",
-          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/CLAUDE.md"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "evals/fixtures/eval-1-routine-dev-sync/workspace/taskflow/src/router.ts, evals/fixtures/eval-1-routine-dev-sync/workspa…"
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     }
   ]
 }

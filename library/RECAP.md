@@ -1,10 +1,13 @@
-# Récapitulatif SKILLMASTER — 2026-11-23
+# Récapitulatif SKILLMASTER — 2026-11-30
 
-**1 pack(s) changent de tête.** 41 skill(s) nouveaux, 0 archivé(s), coût 1.87 $, 13 min.
+**1 pack(s) changent de tête.** 54 skill(s) nouveaux, 3 archivé(s), coût 1.69 $, 13 min.
 
-## video
-- sn-code-video → **remotion-interactivity** : Structure le markup Remotion pour l'édition dans Studio, directement dans sa stack. sn-code-video couvre aussi Manim et p5.js, qui n'en font pas partie.
+## data
+- pandas-pro → **pandas-pro** : version de l’éditeur d’origine à la place d’une copie
+- sql-pro → **sql-pro** : version de l’éditeur d’origine à la place d’une copie
 
-Écartés (hors stack) : cometchat-android-v6-compose-customization (android), preserving-state-across-reloads (android), understanding-hot-reload-limits (android), dt-setup-react-native (app-expo), fishjam (app-expo), using-duckdb (data), querying-fabric (data), fabric-cli (data), bigtable-basics (data), generate-validation-notebook (data), connecting-to-data-source (data), accelerated-computing-cudf (data)…
+Écartés (hors stack) : preserving-state-across-reloads (android), understanding-hot-reload-limits (android), codex-qa (methode), opencode-qa (methode), senpi-qa (methode), cherry-regression-test (methode), release-notes (methode), android-tombstone-symbolication (methode), cognee-custom-graph-models (methode), cognee-custom-pipelines (methode), cognee-recall (methode), playstore-rejection (methode)…
 
-Têtes inchangées : android, app-expo, data, ios, methode, outillage-claude-code, site-web.
+Archivés : pandas-pro, nextjs-developer, sql-pro
+
+Têtes inchangées : android, app-expo, ios, methode, outillage-claude-code, site-web, video.

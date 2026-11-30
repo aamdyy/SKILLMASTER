@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-23T16:25:59.302Z",
+  "genere_le": "2026-11-30T17:23:45.919Z",
   "type": "app-expo",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -28,10 +28,10 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-ui",
       "skill_md": "plugins/expo/skills/expo-ui/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "5561425b2e59b668f8a3d419b1a7e8380cabef0170bd5d6b0bd661886fad6e7c",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "d1a8270fe3d94b8632495b7748c3a37c79c1fc9e9976196367522b270f9c56ad",
       "licence": "MIT",
-      "resume_fr": "affiche de vrais composants SwiftUI et Compose → interfaces natives sans bibliothèques tierces",
+      "resume_fr": "affiche feuilles coulissantes, sélecteurs et interrupteurs natifs → interface fidèle à chaque plateforme",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -49,13 +49,13 @@
           "gravite_projet": "eleve",
           "source": "scan",
           "code": "frontmatter allowed-tools",
-          "detail": "Bash(node *expo-ui/scripts/list-components.js *)"
+          "detail": "Bash(node *expo-ui/scripts/list-components.js *), Bash(npx --yes expo/agent-clil"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La commande de feedback npx --yes @expo/agent-cli@latest envoie des données à un tiers ; elle est conditionnée à l'accord de l'utilisateur mais l'exécution d'un paquet distant non épinglé reste à sur…"
+          "code": "La commande feedback envoie un rapport contenant détails du projet et de l'environnement à Expo ; à ne lancer qu'avec l'accord explicite de l'utilisateur (déjà encadré par le skill)."
         }
       ]
     },
@@ -66,10 +66,10 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/eas-app-stores",
       "skill_md": "plugins/expo/skills/eas-app-stores/SKILL.md",
-      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
-      "empreinte": "b11808de84c58af80952c639d16b0b695916f497a0f0dd4019b20f44fde3f97f",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "b5d52af78a903ad9b3465fac52fda20527d6467ac413c21cdf160bde3caf9739",
       "licence": "MIT",
-      "resume_fr": "publie tes apps iOS et Android via EAS → évite les envois vers la mauvaise cible",
+      "resume_fr": "gère builds et envois EAS vers TestFlight et Google Play → moins d'erreurs de signature",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -86,13 +86,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Commandes npx --yes avec des paquets non épinglés (eas-cli@latest, @expo/agent-cli@latest) : exécution de code distant non vérifié à chaque lancement."
+          "code": "npx --yes eas-cli@latest récupère et exécute la dernière version d'un paquet distant à chaque appel, sans épinglage de version"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section feedback envoie des détails de projet et d'environnement à un tiers via @expo/agent-cli ; le texte demande l'accord de l'utilisateur mais l'envoi automatique reste possible."
+          "code": "La commande feedback envoie au fournisseur des détails du projet et de l'environnement ; l'envoi reste soumis à l'accord de l'utilisateur"
         }
       ]
     },
@@ -103,10 +103,10 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-dev-client",
       "skill_md": "plugins/expo/skills/expo-dev-client/SKILL.md",
-      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
-      "empreinte": "639741d982ca4e6aa477f3e6bb678faafee056fa001bda7d3875e5fc15c21ee8",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "a7865941e5ad054083bc3c3f4779dc7eef30b3c827d9c12b239a5cbf45f1c463",
       "licence": "MIT",
-      "resume_fr": "compile un client de développement Expo → teste tes modules natifs sans attendre le store",
+      "resume_fr": "construit un dev client et l'envoie sur TestFlight → teste le code natif sans Expo Go",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -116,13 +116,13 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Exécution via npx --yes de paquets distants en version « latest » (chaîne d'approvisionnement)."
+          "code": "Exécution via npx de paquets en dernière version (@latest) sans épinglage, risque de chaîne d'approvisionnement."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section feedback prévoit l'envoi de rapports et de métadonnées de projet/environnement à un tiers (Expo) ; conditionné à l'accord de l'utilisateur, mais à surveiller."
+          "code": "La commande feedback envoie des détails de projet et d'environnement à un tiers ; le skill exige l'accord de l'utilisateur, mais le risque de fuite de données reste à surveiller."
         }
       ]
     },
@@ -133,14 +133,14 @@
       "repo": "software-mansion-labs/skills",
       "chemin_skill": "skills/react-native-best-practices",
       "skill_md": "skills/react-native-best-practices/SKILL.md",
-      "sha_epingle": "bb035b8c4ff8ea2e03461a36811693de72e5e272",
-      "empreinte": "a89e5f6db060bf257f8bceec0722c30a44ea80cde3613cbe88ccf4ee7270397c",
+      "sha_epingle": "c8b363de4d580361a6f477184d43d742ae8b2f46",
+      "empreinte": "ca35a6e412819f35ce07c0a792cbd2f66bf406f778977ab29e798869a6e5a2a1",
       "licence": null,
       "resume_fr": "te guide pour React Native et Expo → évite animations saccadées et bugs de threads",
-      "note": 8,
+      "note": 9,
       "editeur_confiance": true,
-      "risque_max": "info",
-      "risque_max_projet": "info",
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
       "risques": [
         {
           "gravite": "info",
@@ -151,6 +151,12 @@
           "gravite": "info",
           "source": "scan",
           "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/enable-worklets-bundle-mode/references/patching-pnpm.md)"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "L'annexe enable-worklets-bundle-mode demande de récupérer des patches Metro depuis raw.githubusercontent.com et api.github.com puis d'installer des paquets : dépendance à une source distante à vérifi…"
         }
       ]
     },
@@ -161,10 +167,10 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-router",
       "skill_md": "plugins/expo/skills/expo-router/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "f36bb11f9f57f59b00915dd4c049f2d08327f3d742b94aa05232bd13bb23b6b2",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "7a1c5f3d1b03652d097202120822e13c6770dd710a9ce1359635b22a9675045f",
       "licence": "MIT",
-      "resume_fr": "gère la navigation par fichiers, menus contextuels et aperçus iOS → parcours plus fluides et natifs",
+      "resume_fr": "te guide dans les routes, tabs, modales et recherche → moins de bugs de navigation",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -174,7 +180,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Instruction de soumettre un feedback à Expo via npx @expo/agent-cli@latest, qui envoie des données d'environnement à un tiers"
+          "code": "La section « Submitting Feedback » pousse à envoyer un rapport via la CLI, avec détails du projet et de l'environnement, vers un tiers (Expo). Le skill précise que c'est à l'accord de l'utilisateur, …"
         }
       ]
     },
@@ -185,26 +191,32 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-overview",
       "skill_md": "plugins/expo/skills/expo-overview/SKILL.md",
-      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
-      "empreinte": "bd95d0abfdcb4b228ca7224cc9e2b98b72616ee0afe8c1703fd4ec107d3cf860",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "0f3e09b57ccbc639c9ce888a33926b7f1a9ee528f3bd7e1c0ebeddc86412fe73",
       "licence": "MIT",
-      "resume_fr": "oriente tes tâches Expo et EAS vers le bon skill → évite les réponses improvisées",
+      "resume_fr": "point d'entrée pour Expo et EAS → te guide vers le bon skill selon ton objectif",
       "note": 9,
       "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
       "risques": [
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Instructions d'exécution de « npx --yes @expo/agent-cli@latest » sans version épinglée : code distant récupéré et exécuté à chaque appel, risque de chaîne d'approvisionnement."
+          "code": "Le skill fait exécuter `npx --yes @expo/agent-cli@latest` (version non épinglée, exécution de code distant à chaque appel) et `eas-cli@latest`."
+        },
+        {
+          "gravite": "eleve",
+          "source": "juge",
+          "categorie": "destruction",
+          "code": "La commande `agents:setup` modifie des fichiers du répertoire personnel ; le skill demande de confirmer, mais la consigne reste à surveiller."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La commande feedback envoie des données de projet et d'environnement à un tiers ; le skill demande l'accord de l'utilisateur, mais cela reste une fuite potentielle."
+          "code": "La commande feedback envoie au fournisseur des détails du projet et de l'environnement ; le skill exige l'accord de l'utilisateur, sans garantie technique."
         }
       ]
     },
@@ -215,11 +227,11 @@
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/expo-animation",
       "skill_md": "plugins/expo/skills/expo-animation/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "f6afba3922972b2b217a5ae8ac0bd26c9227b756a37127f8780fa47f09f52f59",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "92b0de07b1850ae38265e022c7cc27821f31988d973662dca8a7e234a499a114",
       "licence": "MIT",
-      "resume_fr": "décide si une animation se justifie, puis l'écrit avec Reanimated → fluidité sur appareil réel",
-      "note": 10,
+      "resume_fr": "te dit si ça doit animer et sur quel thread → animations fluides sur vrais téléphones",
+      "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -228,23 +240,47 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section Feedback fait exécuter un paquet distant non épinglé (npx --yes @expo/agent-cli@latest) et prévoit l'envoi de données de projet à Expo ; l'envoi est conditionné à l'accord de l'utilisateur."
+          "code": "Le skill décrit une commande 'feedback' qui envoie des détails de projet et d'environnement à un tiers (Expo) ; optionnelle et soumise à l'accord de l'utilisateur, mais à surveiller"
         }
       ]
     }
   ],
   "ajouts": [
     {
-      "id": "expo/skills/plugins/expo/skills/eas-update",
-      "nom": "eas-update",
+      "id": "expo/skills/plugins/expo/skills/expo-data-fetching",
+      "nom": "expo-data-fetching",
       "place": "ajout",
       "repo": "expo/skills",
-      "chemin_skill": "plugins/expo/skills/eas-update",
-      "skill_md": "plugins/expo/skills/eas-update/SKILL.md",
-      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
-      "empreinte": "4846ee75cb673c1ba5b25d88e7aa1e820ac3bf8264cdd5395858bd6fdba203af",
+      "chemin_skill": "plugins/expo/skills/expo-data-fetching",
+      "skill_md": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "d87c0809bd3030a431a1aa42fab3e4027a69cc2eaa413ddc3c5621b0bc68813d",
       "licence": "MIT",
-      "resume_fr": "Publie des mises à jour JavaScript sans nouveau build → évite de resoumettre l'app aux stores",
+      "resume_fr": "gère chargement, erreurs et cache des requêtes → évite écrans vides et données perdues",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Les instructions de feedback demandent d'envoyer un rapport à Expo contenant des détails du projet et de l'environnement ; le skill précise que l'envoi requiert l'accord de l'utilisateur."
+        }
+      ]
+    },
+    {
+      "id": "expo/skills/plugins/expo/skills/expo-examples",
+      "nom": "expo-examples",
+      "place": "ajout",
+      "repo": "expo/skills",
+      "chemin_skill": "plugins/expo/skills/expo-examples",
+      "skill_md": "plugins/expo/skills/expo-examples/SKILL.md",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "a0e21ad14936e3b05ad41f0d6398bd05769e387fdda7fc56f2039aea5e7e691d",
+      "licence": "MIT",
+      "resume_fr": "te donne le modèle officiel Expo pour chaque intégration → évite de réinventer la config",
       "note": 10,
       "editeur_confiance": true,
       "risque_max": "moyen",
@@ -255,13 +291,19 @@
           "gravite_projet": "eleve",
           "source": "scan",
           "code": "frontmatter allowed-tools",
-          "detail": "Bash(npx expo *), Bash(npx *eas-cli*), Bash(eas *)"
+          "detail": "Read,Bash(gh api*),Bash(git clone*),Bash(npx degit*),Bash(npx --yes expo/agent-c"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La section Feedback demande d'envoyer un rapport à Expo via une commande CLI ; le skill le présente comme volontaire et soumis à accord de l'utilisateur, mais un envoi de données vers un tiers reste …"
+          "code": "Les outils autorisent npx --yes @expo/agent-cli@latest sans version épinglée : exécution d'un paquet distant non figé à chaque appel."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "La commande feedback envoie au tiers Expo des détails de projet et d'environnement ; le skill exige l'accord de l'utilisateur mais le contenu transmis reste à surveiller."
         }
       ]
     },
@@ -283,149 +325,17 @@
       "risques": []
     },
     {
-      "id": "expo/skills/plugins/expo/skills/expo-examples",
-      "nom": "expo-examples",
-      "place": "ajout",
-      "repo": "expo/skills",
-      "chemin_skill": "plugins/expo/skills/expo-examples",
-      "skill_md": "plugins/expo/skills/expo-examples/SKILL.md",
-      "sha_epingle": "dfdebcc6c4c1bf7a9471cefd6b6f39c7ba6c884d",
-      "empreinte": "d8908b4b99dbb4575b5c8ade00148669c7e8340956636f23dcb817644f8d5ef2",
-      "licence": "MIT",
-      "resume_fr": "te propose les exemples officiels Expo pour intégrer Stripe ou Clerk → évite les intégrations bricolées",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Read,Bash(gh api*),Bash(git clone*),Bash(npx create-expo*),Bash(npx degit*),Bash"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "La commande « npx --yes @expo/agent-cli@latest feedback » exécute un paquet distant non épinglé et envoie des données de projet à un tiers (Expo) ; le skill demande de confirmer avec l'utilisateur, m…"
-        }
-      ]
-    },
-    {
-      "id": "devsemih/appstore-review-skill/skills/appstore-review",
-      "nom": "appstore-review",
-      "place": "ajout",
-      "repo": "devsemih/appstore-review-skill",
-      "chemin_skill": "skills/appstore-review",
-      "skill_md": "skills/appstore-review/SKILL.md",
-      "sha_epingle": "57948c1c2045678e5a571ea03a39030bc7dc184f",
-      "empreinte": "63ea04f28edb648ded26283ecc404b45295d06bd0747d0b5a44c9b50461d40a1",
-      "licence": "MIT",
-      "resume_fr": "vérifie ton app contre les règles App Store avant soumission → moins de risques de rejet",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "info",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Read, Grep, Glob, Bash, Agent"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "exécution dynamique de code (dans un exemple de code, à vérifier) (annexe checks/A-safety-performance.md)"
-        }
-      ]
-    },
-    {
-      "id": "devsemih/appstore-review-skill/skills/playstore-review",
-      "nom": "playstore-review",
-      "place": "ajout",
-      "repo": "devsemih/appstore-review-skill",
-      "chemin_skill": "skills/playstore-review",
-      "skill_md": "skills/playstore-review/SKILL.md",
-      "sha_epingle": "57948c1c2045678e5a571ea03a39030bc7dc184f",
-      "empreinte": "b1f6e2b34757f354d308d20fc8397d228ac5edf676ca4b96eb7ee9dcdc47f890",
-      "licence": "MIT",
-      "resume_fr": "vérifie ton app Android avant soumission → évite rejets et retraits sur Google Play",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "info",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Read, Grep, Glob, Bash, Agent"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "exécution dynamique de code (dans un exemple de code, à vérifier) (annexe checks/C-abuse-families-technical.md)"
-        }
-      ]
-    },
-    {
-      "id": "emilkowalski/skills/skills/animate-expo",
-      "nom": "animate-expo",
-      "place": "ajout",
-      "repo": "emilkowalski/skills",
-      "chemin_skill": "skills/animate-expo",
-      "skill_md": "skills/animate-expo/SKILL.md",
-      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "empreinte": "20d7943a0933dee51e5f118e3bf80b37eb08001267771235f29f446189e5aef8",
-      "licence": "MIT",
-      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
       "id": "expo/skills/plugins/expo/skills/eas-observe",
       "nom": "eas-observe",
       "place": "ajout",
       "repo": "expo/skills",
       "chemin_skill": "plugins/expo/skills/eas-observe",
       "skill_md": "plugins/expo/skills/eas-observe/SKILL.md",
-      "sha_epingle": "88d9bd79f3fa8452a778fbac65bae162c0b32ce4",
-      "empreinte": "1903001b1c2fba46ead7684d30cee9de7d0a03d64506f4ced4990c9ded44c731",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "6231ee41744fd09d52cf288cbecd9ae6a2e2c94c6c28ef453de6a3d087024d44",
       "licence": "MIT",
-      "resume_fr": "mesure démarrage et navigation de ton app Expo → repère lenteurs et crashs en production",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le skill recommande d'envoyer des données de session et d'erreurs vers un service tiers (EAS) ; le réglage includeUrlParams aide mais la fuite de données de télémétrie reste à considérer"
-        }
-      ]
-    },
-    {
-      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
-      "nom": "multithreading",
-      "place": "ajout",
-      "repo": "software-mansion-labs/skills",
-      "chemin_skill": "skills/react-native-best-practices/references/multithreading",
-      "skill_md": "skills/react-native-best-practices/references/multithreading/SKILL.md",
-      "sha_epingle": "bb035b8c4ff8ea2e03461a36811693de72e5e272",
-      "empreinte": "5f23cd27b1755333b449bef7396d895c94f2a4d386c192a6ccdc2aa6e1dfec23",
-      "licence": null,
-      "resume_fr": "exécute du JavaScript en parallèle sans bloquer l'interface → apps React Native plus fluides",
-      "note": 9,
+      "resume_fr": "mesure lenteurs, crashs et erreurs de ton app Expo → repère les problèmes avant tes utilisateurs",
+      "note": 10,
       "editeur_confiance": true,
       "risque_max": null,
       "risque_max_projet": null,
@@ -458,6 +368,70 @@
           "source": "juge",
           "categorie": "execution",
           "code": "upgrade-verification.md demande d'installer agent-device « par un chemin approuvé » sans préciser lequel : une installation tierce pourrait suivre une source non vérifiée."
+        }
+      ]
+    },
+    {
+      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/multithreading",
+      "nom": "multithreading",
+      "place": "ajout",
+      "repo": "software-mansion-labs/skills",
+      "chemin_skill": "skills/react-native-best-practices/references/multithreading",
+      "skill_md": "skills/react-native-best-practices/references/multithreading/SKILL.md",
+      "sha_epingle": "bb035b8c4ff8ea2e03461a36811693de72e5e272",
+      "empreinte": "5f23cd27b1755333b449bef7396d895c94f2a4d386c192a6ccdc2aa6e1dfec23",
+      "licence": null,
+      "resume_fr": "exécute du JavaScript en parallèle sans bloquer l'interface → apps React Native plus fluides",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "emilkowalski/skills/skills/animate-expo",
+      "nom": "animate-expo",
+      "place": "ajout",
+      "repo": "emilkowalski/skills",
+      "chemin_skill": "skills/animate-expo",
+      "skill_md": "skills/animate-expo/SKILL.md",
+      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "empreinte": "20d7943a0933dee51e5f118e3bf80b37eb08001267771235f29f446189e5aef8",
+      "licence": "MIT",
+      "resume_fr": "décide si ça doit animer, puis code l'animation Reanimated → moins de saccades sur mobile",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "expo/skills/plugins/expo/skills/expo-web-to-native",
+      "nom": "expo-web-to-native",
+      "place": "ajout",
+      "repo": "expo/skills",
+      "chemin_skill": "plugins/expo/skills/expo-web-to-native",
+      "skill_md": "plugins/expo/skills/expo-web-to-native/SKILL.md",
+      "sha_epingle": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2",
+      "empreinte": "3c1be4d2fb93fb819871e906bfbd6572800c4499a19e66269de431851ab44118",
+      "licence": "MIT",
+      "resume_fr": "migre une app web React en natif, écran par écran → garde l'app utilisable en continu",
+      "note": 8,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Installation globale de paquets npm (agent-browser, @swmansion/argent) à la demande, sans épingler de version"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Lancement de commandes npx @expo/agent-cli@latest exécutant du code distant non épinglé"
         }
       ]
     },
@@ -497,6 +471,58 @@
       ]
     },
     {
+      "id": "margelo/react-native-skills/skills/react-native-nitro-sqlite",
+      "nom": "react-native-nitro-sqlite",
+      "place": "ajout",
+      "repo": "margelo/react-native-skills",
+      "chemin_skill": "skills/react-native-nitro-sqlite",
+      "skill_md": "skills/react-native-nitro-sqlite/SKILL.md",
+      "sha_epingle": "d774c5108c38ecf33dd9ecef5c55ee699ce268d0",
+      "empreinte": "b7452beeb1fda8d2691a77a05ca088d494d3d217c87ac0b56618610a9d8a9a58",
+      "licence": null,
+      "resume_fr": "te guides sur transactions, migrations et requêtes SQLite → sécurise les données de ton app",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/enable-worklets-bundle-mode",
+      "nom": "enable-worklets-bundle-mode",
+      "place": "ajout",
+      "repo": "software-mansion-labs/skills",
+      "chemin_skill": "skills/react-native-best-practices/references/enable-worklets-bundle-mode",
+      "skill_md": "skills/react-native-best-practices/references/enable-worklets-bundle-mode/SKILL.md",
+      "sha_epingle": "c8b363de4d580361a6f477184d43d742ae8b2f46",
+      "empreinte": "762c6790949fbf5793b5e7764386b0ab0f872d5f8804e73d1d454fa7fd6729d4",
+      "licence": null,
+      "resume_fr": "active Bundle Mode de worklets et ses patchs metro → code npm exécutable dans les worklets",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/patching-pnpm.md)"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Télécharge des fichiers de patch depuis raw.githubusercontent.com et les applique directement à node_modules sans vérification de somme ni épinglage de hash."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Si la création de répertoires est refusée, le skill propose un répertoire alternatif pour contourner la restriction de l'environnement."
+        }
+      ]
+    },
+    {
       "id": "rossark0/rossark-motion-skill/rossark-motion-skill",
       "nom": "rossark-motion-skill",
       "place": "ajout",
@@ -524,41 +550,6 @@
           "source": "scan",
           "code": "fichier de plus de 1 Mo",
           "detail": "demo/chef.gif"
-        }
-      ]
-    },
-    {
-      "id": "software-mansion-labs/skills/skills/react-native-best-practices/references/enable-worklets-bundle-mode",
-      "nom": "enable-worklets-bundle-mode",
-      "place": "ajout",
-      "repo": "software-mansion-labs/skills",
-      "chemin_skill": "skills/react-native-best-practices/references/enable-worklets-bundle-mode",
-      "skill_md": "skills/react-native-best-practices/references/enable-worklets-bundle-mode/SKILL.md",
-      "sha_epingle": "43cde80af628d103647c13bde07975d0b21b8419",
-      "empreinte": "49c6bc971ae2c4d518340f3372a85c1c4cc75d276a20e0f6e460c561e9c60cc0",
-      "licence": null,
-      "resume_fr": "active Bundle Mode et ses patchs metro → libs npm dans les worklets, avec Fast Refresh",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/patching-pnpm.md)"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Patches téléchargés via curl puis appliqués (git apply / patch) sans vérification de somme ni d'empreinte ; l'agent peut aussi suivre une « nouvelle localisation » trouvée dans l'org GitHub."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Consigne de contourner un blocage de permissions en créant un répertoire temporaire alternatif à la racine du projet, plutôt que de s'arrêter."
         }
       ]
     }

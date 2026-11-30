@@ -1,6 +1,6 @@
 {
   "type": "methode",
-  "genere_le": "2026-11-23T16:25:58.958Z",
+  "genere_le": "2026-11-30T17:23:45.441Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -13,22 +13,22 @@
     "alirezarezvani/claude-skills/engineering/skills/agent-regression-evals",
     "bjgreenberg/senior-engineering-partner/senior-engineering-partner",
     "cherryhq/cherry-studio/.agents/skills/cherry-regression-test",
+    "cherryhq/cherry-studio/.agents/skills/gh-create-pr",
     "code-yeongyu/oh-my-openagent/.agents/skills/codex-qa",
     "code-yeongyu/oh-my-openagent/.agents/skills/opencode-qa",
     "code-yeongyu/oh-my-openagent/.agents/skills/senpi-qa",
     "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/debugging",
+    "devsemih/appstore-review-skill/skills/playstore-rejection",
     "dotnet/skills/plugins/dotnet-diag/skills/android-tombstone-symbolication",
     "everyinc/compound-engineering-plugin/skills/ce-code-review",
     "everyinc/compound-engineering-plugin/skills/ce-debug",
     "everyinc/compound-engineering-plugin/skills/ce-dogfood",
     "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
-    "kajisho5/ffmpeg-skill/.claude/skills/code-review",
     "obra/superpowers/skills/finishing-a-development-branch",
     "obra/superpowers/skills/requesting-code-review",
     "obra/superpowers/skills/subagent-driven-development",
     "topoteretes/cognee/.agents/skills/cognee-custom-graph-models",
     "topoteretes/cognee/.agents/skills/cognee-custom-pipelines",
-    "topoteretes/cognee/.agents/skills/cognee-permissions",
     "topoteretes/cognee/.agents/skills/cognee-recall",
     "tw93/mole/.claude/skills/release-notes"
   ],
@@ -36,57 +36,53 @@
   "ecartes": [
     {
       "nom": "codex-qa",
-      "raison": "QA d'un plugin Codex précis, pas une méthode générale"
+      "raison": "Ne sert qu'à tester le plugin omo Codex, un outil précis."
     },
     {
       "nom": "opencode-qa",
-      "raison": "Ne vaut que pour l'outil opencode"
+      "raison": "Ne vaut que pour tester opencode, un outil précis."
     },
     {
       "nom": "senpi-qa",
-      "raison": "Ne vaut que pour l'adaptateur senpi"
-    },
-    {
-      "nom": "cognee-custom-graph-models",
-      "raison": "Spécifique à la bibliothèque Cognee"
-    },
-    {
-      "nom": "cognee-custom-pipelines",
-      "raison": "Spécifique à la bibliothèque Cognee"
-    },
-    {
-      "nom": "cognee-permissions",
-      "raison": "Spécifique à la bibliothèque Cognee"
-    },
-    {
-      "nom": "cognee-recall",
-      "raison": "Spécifique à la bibliothèque Cognee"
-    },
-    {
-      "nom": "android-tombstone-symbolication",
-      "raison": "Spécifique à .NET/MAUI, absent de sa stack"
-    },
-    {
-      "nom": "release-notes",
-      "raison": "Ne vaut que pour le dépôt Mole"
-    },
-    {
-      "nom": "reviewing-ffmpeg-skill-changes",
-      "raison": "Ne vaut que pour le dépôt ffmpeg-skill"
+      "raison": "Ne vaut que pour l'adaptateur senpi, un produit précis."
     },
     {
       "nom": "cherry-regression-test",
-      "raison": "Ne vaut que pour Cherry Studio"
+      "raison": "Spécifique à Cherry Studio."
     },
     {
-      "nom": "agent-regression-evals",
-      "raison": "Évaluation d'agents LLM, pas une méthode générale de code"
+      "nom": "release-notes",
+      "raison": "Spécifique aux releases du projet Mole."
+    },
+    {
+      "nom": "android-tombstone-symbolication",
+      "raison": "Techno .NET/MAUI absente de la stack."
+    },
+    {
+      "nom": "cognee-custom-graph-models",
+      "raison": "Ne vaut que pour la bibliothèque Cognee."
+    },
+    {
+      "nom": "cognee-custom-pipelines",
+      "raison": "Ne vaut que pour la bibliothèque Cognee."
+    },
+    {
+      "nom": "cognee-recall",
+      "raison": "Ne vaut que pour la bibliothèque Cognee."
+    },
+    {
+      "nom": "playstore-rejection",
+      "raison": "Ne vaut que pour les rejets Google Play, pas une méthode générale."
+    },
+    {
+      "nom": "gh-create-pr",
+      "raison": "Spécifique au workflow du dépôt Cherry Studio."
     }
   ],
   "stabilite": {
     "tirages": 3,
     "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Le débogage par cause racine et la relecture de code servent quelle que soit la techno, donc les tenants généralistes restent en tête, alors que les skills liés à un outil ou à un produit précis sont écartés."
+    "raison_tirage_1": "Le débogage par cause racine et la relecture de code valent quelle que soit la techno, donc ils mènent le pack, devant les skills liés à un outil précis."
   },
   "recommandes": [
     {
@@ -106,27 +102,27 @@
       "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/debugging",
       "nom": "debugging",
       "repo": "code-yeongyu/oh-my-openagent",
-      "resume_fr": "te fait tester des hypothèses sur l'exécution réelle → évite les corrections devinées",
-      "note": 8,
+      "resume_fr": "débogue par hypothèses vérifiées à l'exécution → corrections sûres, verrouillées par un test",
+      "note": 7,
       "pertinence": 4,
-      "score_pack": 6.4,
-      "note_juge": 8,
+      "score_pack": 5.8,
+      "note_juge": 7,
       "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Méthode solide : triage des tests flaky avec checklist de contention, Oracle Triple, journal d'artefacts, garde-fous clairs. Notes limitées par l'absence de plusieurs références citées, une annexe tronquée et un périmètre très large."
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et savoir-faire réel (pièges source-map tsx, binaires bundlés, flakes par contention). Mais index surtout procédural, périmètre très large (CTF, RE, QA navigateur), outils externes non documentés et annexes tronquées."
     },
     {
       "id": "everyinc/compound-engineering-plugin/skills/ce-code-review",
       "nom": "ce-code-review",
       "repo": "EveryInc/compound-engineering-plugin",
-      "resume_fr": "relit une PR pour bugs, régressions et tests → évite de merger du code défectueux",
+      "resume_fr": "relit un diff ou une PR pour bugs et régressions → évite les défauts avant fusion",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement précis et pipeline détaillé (sélection de reviewers, validation, rapport). Très dense et complexe pour un skill de revue ; annexes tronquées, donc jugement partiel."
+      "raison": "Déclenchement précis et périmètre net. Procédure très détaillée, commandes et schémas concrets, pièges réels. Pénalisé pour la longueur et la complexité (40 fichiers, plusieurs étapes), et des annexes lues partiellement."
     },
     {
       "id": "addyosmani/agent-skills/skills/constraint-driven-development",
@@ -139,7 +135,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill de mainteneur très précis : déclencheurs nets, commandes exactes, plancher et ratchets concrets, vérification des garde-fous. Qualité en retrait : annexe floor-guard tronquée, quality-gate.mjs non fourni, exemple daté personnel."
+      "raison": "Méthode précise et mûre : seuils chiffrés, commandes exactes, ratchets, garde-fou diff-scopé. Note amputée par le script quality-gate.mjs absent et l'annexe floor-guard tronquée."
     },
     {
       "id": "alibaba/open-code-review/skills/open-code-review-delegate",
@@ -209,30 +205,17 @@
       "raison": "Déclenchement précis et pas-à-pas testable (commandes git bisect, npm, tests de non-régression). Valeur surtout générique pour un agent, plus proche du débogage classique. Pas de défaut majeur."
     },
     {
-      "id": "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
-      "nom": "ce-resolve-pr-feedback",
-      "repo": "EveryInc/compound-engineering-plugin",
-      "resume_fr": "juge les retours de revue, applique les corrections valides → moins de va-et-vient en revue",
+      "id": "alibaba/open-code-review/skills/open-code-review",
+      "nom": "open-code-review",
+      "repo": "alibaba/open-code-review",
+      "resume_fr": "relit tes changements avec ton propre modèle → repère les bugs ligne par ligne",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement net, contraste avec ce-code-review. Procédures GitHub précises, modes pipeline et reprise bien définis. Note réduite : annexes très denses, scripts et agent fixeur non fournis."
-    },
-    {
-      "id": "obra/superpowers/skills/finishing-a-development-branch",
-      "nom": "finishing-a-development-branch",
-      "repo": "obra/superpowers",
-      "resume_fr": "te fait choisir merge, PR ou conservation après tests verts → évite les fusions hasardeuses",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et garde-fous réels (confirmation « discard » tapée, pas de --force sans accord, worktrees limités à .worktrees/). Commandes exactes. Qualité légèrement gênée par le mélange anglais et le ton propre à un agent."
+      "risque_max": "eleve",
+      "raison": "Déclenchement précis (mode natif vs délégué), options OCR concrètes, pièges réels (timeouts, budget, resume, OCR_HOME). Note freinée par un SKILL.md très long et dense, et par un script PR non fourni à l'audit."
     },
     {
       "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
@@ -248,30 +231,108 @@
       "raison": "Skill de mainteneur très structuré : périmètre net, phases, matrice, gabarit de rapport, pièges concrets (PR, trunk, worktree). Annexes clés tronquées à la lecture et script packs-resolve.py non vu."
     },
     {
-      "id": "alibaba/open-code-review/skills/open-code-review",
-      "nom": "open-code-review",
-      "repo": "alibaba/open-code-review",
-      "resume_fr": "revoit changements et commits avec ton fournisseur de modèle → repère les bugs ligne par ligne",
+      "id": "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
+      "nom": "ce-resolve-pr-feedback",
+      "repo": "EveryInc/compound-engineering-plugin",
+      "resume_fr": "juge les retours de revue, applique les corrections valides → moins de va-et-vient en revue",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement net et commandes OCR précises (flags, budgets, reprise, pièges). Qualité pénalisée par la longueur et des consignes de dépannage répétitives ; annexes absentes mais non requises."
+      "raison": "Déclenchement très net et workflow détaillé, avec garde-fous (texte de commentaire non fiable, pas de merge ni force-push). Note bridée : annexes tronquées, scripts non fournis à la lecture, procédure très longue."
     },
     {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/sibling-sweep",
-      "nom": "sweeping-defect-siblings",
-      "repo": "kajisho5/ffmpeg-skill",
-      "resume_fr": "cherche les voisins d'un bug signalé dans tous les outils → évite les corrections partielles",
+      "id": "obra/superpowers/skills/finishing-a-development-branch",
+      "nom": "finishing-a-development-branch",
+      "repo": "obra/superpowers",
+      "resume_fr": "te fait choisir merge, PR ou conservation après tests verts → évite les fusions hasardeuses",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Procédure précise et vérifiable, avec commandes, tableau des classes de défauts et pièges FFmpeg réels. Note réduite : dépend de tests/sweep.py et docs/design-decisions.md, non fournis, et reste liée à ce seul dépôt."
+      "raison": "Déclenchement précis et garde-fous réels (confirmation « discard » tapée, pas de --force sans accord, worktrees limités à .worktrees/). Commandes exactes. Qualité légèrement gênée par le mélange anglais et le ton propre à un agent."
+    },
+    {
+      "id": "alirezarezvani/claude-skills/engineering/skills/agent-regression-evals",
+      "nom": "agent-regression-evals",
+      "repo": "alirezarezvani/claude-skills",
+      "resume_fr": "compare chaque modification d'agent à la baseline par statistiques → évite les régressions invisibles",
+      "note": 10,
+      "pertinence": 4,
+      "score_pack": 7.6,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill précis et ciblé : statistiques appariées, McNemar, pass^k, politique de quarantaine avec expiration, codes de sortie bloquants. Annexes sourcées. Scripts non fournis, donc non vérifiés."
+    },
+    {
+      "id": "pascalorg/editor/.agents/skills/open-pr",
+      "nom": "open-pr",
+      "repo": "pascalorg/editor",
+      "resume_fr": "ouvre ou met à jour une PR sur pascalorg/editor → description fidèle à tes seuls commits",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "info",
+      "raison": "Procédure précise et vérifiable (merge-base, diff, gh pr create/edit), conventions propres au dépôt (préfixes de scope, changements irréversibles en PR séparée). Note limitée par la référence à un template et des annexes non fournis."
+    },
+    {
+      "id": "pascalorg/editor/.agents/skills/review-architecture",
+      "nom": "review-architecture",
+      "repo": "pascalorg/editor",
+      "resume_fr": "vérifie une PR selon les règles d'architecture Pascal → évite les dépendances interdites entre packages",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "info",
+      "raison": "Déclenchement précis et règles très spécifiques au dépôt Pascal, commandes exactes fournies. Note tempérée : SKILL.md tronqué, pages wiki référencées absentes, skill lié à un seul dépôt."
+    },
+    {
+      "id": "e2e-inc/e2e/.dev/skills/writing-pr",
+      "nom": "writing-pr",
+      "repo": "e2e-inc/e2e",
+      "resume_fr": "met à jour la PR après chaque push → évite les revues sur du code périmé",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis, règles concrètes sur le corps de PR et les preuves (bench, terminal, vidéo). Liens relatifs vers verify, unslop et AGENTS.md non fournis; quelques dépendances au dépôt."
+    },
+    {
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/sibling-sweep",
+      "nom": "sweeping-defect-siblings",
+      "repo": "kajisho5/ffmpeg-skill",
+      "resume_fr": "balaie les outils voisins d'un bug signalé → évite de corriger les défauts un par un",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclencheur net et savoir-faire de mainteneur (classes de défauts, sweep, décisions de conception). Commandes concrètes, mais tests/sweep.py et docs référencés absents ; références d'issues historiques. Note 9."
+    },
+    {
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
+      "nom": "reviewing-ffmpeg-skill-changes",
+      "repo": "kajisho5/ffmpeg-skill",
+      "resume_fr": "vérifie les affirmations des résultats JSON avant commit → évite les faux succès signalés à l'agent",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et contenu très spécifique au dépôt (champs status/verified, tests nommés, surfaces, checklist exécutable). Note réduite pour incohérence de budget (16 000 vs 30 000 octets) et annexes tronquées ou références absentes."
     },
     {
       "id": "evalstate/fast-agent/examples/hf-toad-cards/skills/session-investigator",
@@ -285,71 +346,6 @@
       "modele": "haiku",
       "risque_max": "eleve",
       "raison": "Déclenchement précis, formats et pièges propres à fast-agent, commandes jq testables. Défauts : correction par écrasement direct des fichiers sans sauvegarde, corrélation des traces peu fiable."
-    },
-    {
-      "id": "artokun/comfyui-mcp/plugin/skills/debug-render",
-      "nom": "debug-render",
-      "repo": "artokun/comfyui-mcp",
-      "resume_fr": "localise l'étape fautive d'un rendu imparfait → évite de relancer toute la chaîne au hasard",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement net, distinct du skill de dépannage des erreurs. Procédure concrète (taps de prévisualisation, bissection, table des types). Limité par la dépendance aux outils panel_* de comfyui-mcp non vérifiés ici."
-    },
-    {
-      "id": "zebbern/claude-code-guide/skills/secure-code-review",
-      "nom": "secure-code-review",
-      "repo": "zebbern/claude-code-guide",
-      "resume_fr": "audite le code contre l'OWASP Top 10 → repère les failles avant mise en production",
-      "note": 7,
-      "pertinence": 6,
-      "score_pack": 6.6,
-      "note_juge": 7,
-      "modele": "haiku",
-      "risque_max": "info",
-      "raison": "Description déclenchante précise et périmètre net. Checklist générique utile mais surtout connue ; exemples Python bien ciblés, mais quelques correctifs incomplets (SSRF sans protection DNS rebinding, pas d'annexes)."
-    },
-    {
-      "id": "obra/superpowers/skills/executing-plans",
-      "nom": "executing-plans",
-      "repo": "obra/superpowers",
-      "resume_fr": "exécute le plan toi-même, tâche par tâche → moins de coût, une seule revue finale",
-      "note": 8,
-      "pertinence": 4,
-      "score_pack": 6.4,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et workflow concret (registre, rulings, revue finale). Note réduite : scripts et annexes (code-reviewer.md, sdd-workspace, review-package) non fournis, texte très long et répétitif."
-    },
-    {
-      "id": "tw93/mole/.claude/skills/release-flow",
-      "nom": "release-flow",
-      "repo": "tw93/Mole",
-      "resume_fr": "déroule une release Mole avec contrôles pré-vol et vérification des assets → évite les publications cassées",
-      "note": 8,
-      "pertinence": 4,
-      "score_pack": 6.4,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Runbook très riche en pièges réels et vérifiables (tag V majuscule, [skip ci], checksums, Go minos). Périmètre net mais très long et dépendant de références externes ; ton parfois anecdotique."
-    },
-    {
-      "id": "cherryhq/cherry-studio/.agents/skills/gh-create-pr",
-      "nom": "gh-create-pr",
-      "repo": "CherryHQ/cherry-studio",
-      "resume_fr": "crée une PR selon le modèle du dépôt → descriptions complètes et conformes",
-      "note": 8,
-      "pertinence": 4,
-      "score_pack": 6.4,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et règles très spécifiques au dépôt (hotfix, backport, bases de branche, template). Périmètre un peu large et dépendances à des outils/annexes non fournis (gh-stack, pnpm scripts). Contenu dense mais quelques défauts."
     }
   ]
 }

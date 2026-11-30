@@ -1,6 +1,6 @@
 {
   "type": "outillage-claude-code",
-  "genere_le": "2026-11-23T16:25:30.652Z",
+  "genere_le": "2026-11-30T17:23:17.499Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -20,61 +20,61 @@
     "anthropics/skills/skills/skill-creator",
     "cherryhq/cherry-studio/.agents/skills/gh-pr-review",
     "chromedevtools/chrome-devtools-mcp/skills/troubleshooting",
-    "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/coding-agent-sessions",
     "eigenwise/atomic-agents/claude-plugin/atomic-agents/skills/troubleshoot",
     "epicgames/unreal-engine-skills-for-claude-code-plugin/skills/create-toolset",
+    "erkamyaman/rust-anything/skills/rust-anything",
     "github/awesome-copilot/skills/dotnet-mcp-builder",
-    "henkisdabro/wookstar-claude-plugins/plugins/google-analytics/skills/google-analytics",
     "juliusbrussee/caveman/skills/caveman-compress",
     "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
     "mattpocock/skills/skills/engineering/code-review",
     "mukul975/anthropic-cybersecurity-skills/skills/auditing-mcp-servers-for-tool-poisoning",
-    "nanocoai/nanoclaw/.claude/skills/add-atomic-chat-tool",
-    "openai/codex-plugin-cc/plugins/codex/skills/gpt-5-4-prompting"
+    "nvidia/skillevaluator/skills/skillevaluator",
+    "openai/codex-plugin-cc/plugins/codex/skills/gpt-5-4-prompting",
+    "virgiliojr94/book-to-skill/book-to-skill"
   ],
   "changements": [],
   "ecartes": [
     {
-      "nom": "google-analytics",
-      "raison": "Spécifique à GA4 et à l'export BigQuery, techno absente."
+      "nom": "gh-pr-review",
+      "raison": "Spécifique au dépôt Cherry Studio, inutilisable ailleurs."
     },
     {
-      "nom": "dotnet-mcp-builder",
-      "raison": "C#/.NET, absent de sa stack."
+      "nom": "rust-anything",
+      "raison": "Rust absent de la stack."
     },
     {
       "nom": "create-toolset",
-      "raison": "Spécifique à Unreal Engine, hors stack."
-    },
-    {
-      "nom": "gh-pr-review",
-      "raison": "Relecture propre aux conventions de Cherry Studio, un produit précis."
-    },
-    {
-      "nom": "cookbook-audit",
-      "raison": "Réservé aux notebooks du Cookbook Anthropic, un produit précis."
+      "raison": "Spécifique à Unreal Engine, absent de la stack."
     },
     {
       "nom": "troubleshoot",
       "raison": "Ne vaut que pour le framework Atomic Agents."
     },
     {
-      "nom": "add-atomic-chat-tool",
-      "raison": "Ne vaut que pour NanoClaw et Atomic Chat."
+      "nom": "dotnet-mcp-builder",
+      "raison": ".NET/C# absent de la stack."
     },
     {
-      "nom": "gpt-5-4-prompting",
-      "raison": "Ne vaut que pour Codex et GPT-5.4, outil précis."
+      "nom": "cookbook-audit",
+      "raison": "Ne vaut que pour les notebooks du Cookbook Anthropic."
     },
     {
       "nom": "troubleshooting",
       "raison": "Ne vaut que pour Chrome DevTools MCP."
+    },
+    {
+      "nom": "gpt-5-4-prompting",
+      "raison": "Ne vaut que pour Codex/GPT-5.4."
+    },
+    {
+      "nom": "book-to-skill",
+      "raison": "Conversion de livres en skills, hors méthode générale"
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Les skills de méthode qui valent quelle que soit la techno, comme créer et tester des skills ou relire du code, passent devant les guides MCP, plugin ou produit précis."
+    "meme_composition_sans_tenants": true,
+    "raison_tirage_1": "Le code-review et le skill-creator servent quelle que soit la techno (relecture, tests de skills), alors que les skills MCP et plugins sont plus ciblés."
   },
   "recommandes": [
     {
@@ -184,30 +184,17 @@
   ],
   "ajouts": [
     {
-      "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
-      "nom": "writing-hookify-rules",
-      "repo": "anthropics/claude-plugins-official",
-      "resume_fr": "t'aide à écrire des règles hookify → évite les motifs regex trop larges et bruyants",
-      "note": 9,
+      "id": "nvidia/skillevaluator/skills/skillevaluator",
+      "nom": "skillevaluator",
+      "repo": "NVIDIA/SkillEvaluator",
+      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
+      "note": 10,
       "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
+      "score_pack": 7.6,
+      "note_juge": 10,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement précis et syntaxe spécifique à hookify, avec pièges réels et commandes de test. Note réduite par les annexes citées absentes et quelques imprécisions (champs par événement, action par défaut)."
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
-      "nom": "mcp-integration",
-      "repo": "anthropics/claude-plugins-official",
-      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Skill officiel ciblé sur les plugins Claude Code, avec conventions précises (nommage mcp__plugin_…, allowed-tools) et exemples JSON. Note tirée vers le bas par des contradictions (démarrage auto vs lazy loading) et des conseils génériques."
+      "raison": "Déclencheurs précis, commandes et codes de sortie exacts, pièges réels (publication_status, NO SCORE, INCONCLUSIVE). Annexes présentes et cohérentes. Plusieurs références citées ne sont pas fournies."
     },
     {
       "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
@@ -223,17 +210,30 @@
       "raison": "Pièges réels et concrets (stdout ignoré sur code non nul, collision server.py/server/, blocage de l'event loop, sampling). Périmètre un peu large et exemples incomplets (imports manquants, _validate non défini)."
     },
     {
-      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
-      "nom": "build-mcp-app",
+      "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
+      "nom": "mcp-integration",
       "repo": "anthropics/claude-plugins-official",
-      "resume_fr": "ajoute des formulaires et sélecteurs interactifs dans le chat → évite les saisies textuelles fastidieuses",
+      "resume_fr": "connecte des services externes via MCP → outils structurés disponibles directement dans Claude Code",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "info",
-      "raison": "Skill officiel ciblé, déclenchement précis, pièges réels (CSP, bundle inliné, plafond de payload). Note réduite pour exemples innerHTML non échappés, affirmations non vérifiables et annexes tronquées."
+      "risque_max": null,
+      "raison": "Skill officiel ciblé sur les plugins Claude Code, avec conventions précises (nommage mcp__plugin_…, allowed-tools) et exemples JSON. Note tirée vers le bas par des contradictions (démarrage auto vs lazy loading) et des conseils génériques."
+    },
+    {
+      "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
+      "nom": "writing-hookify-rules",
+      "repo": "anthropics/claude-plugins-official",
+      "resume_fr": "t'aide à écrire des règles hookify → évite les motifs regex trop larges et bruyants",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et syntaxe spécifique à hookify, avec pièges réels et commandes de test. Note réduite par les annexes citées absentes et quelques imprécisions (champs par événement, action par défaut)."
     },
     {
       "id": "mukul975/anthropic-cybersecurity-skills/skills/auditing-mcp-servers-for-tool-poisoning",
@@ -247,6 +247,19 @@
       "modele": "haiku",
       "risque_max": "eleve",
       "raison": "Sujet net et déclenchement précis. Commandes concrètes et détails utiles (hash pinning, MCP03, ATLAS). Qualité réduite : outil non épinglé (@latest), scripts/agent.py non fourni et non vérifiable."
+    },
+    {
+      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
+      "nom": "build-mcp-app",
+      "repo": "anthropics/claude-plugins-official",
+      "resume_fr": "ajoute des formulaires et sélecteurs interactifs dans le chat → évite les saisies textuelles fastidieuses",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "info",
+      "raison": "Skill officiel ciblé, déclenchement précis, pièges réels (CSP, bundle inliné, plafond de payload). Note réduite pour exemples innerHTML non échappés, affirmations non vérifiables et annexes tronquées."
     },
     {
       "id": "juliusbrussee/caveman/skills/caveman-compress",
@@ -273,19 +286,6 @@
       "modele": "haiku",
       "risque_max": null,
       "raison": "Déclenchement et garde-fous précis (sorties, pas d'écriture, connecteurs limités). Flux guidé long et répétitif, renvoie à une commande /champion-kit:maturity absente du dépôt fourni. Notation sur 10 : 9."
-    },
-    {
-      "id": "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/coding-agent-sessions",
-      "nom": "coding-agent-sessions",
-      "repo": "code-yeongyu/oh-my-openagent",
-      "resume_fr": "retrouve les sessions passées de Codex, Claude, OpenCode → évite de répondre de mémoire",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et commandes exactes. Chemins de stockage par plateforme très spécifiques, savoir-faire réel. Annexe all-platforms tronquée et scripts non fournis : qualité ramenée à 1."
     },
     {
       "id": "nanocoai/nanoclaw/.claude/skills/add-codex",
@@ -327,17 +327,17 @@
       "raison": "Déclenchement précis et savoir-faire réel (cinq classes de pannes OAuth, pièges de refresh, rotation). Commandes et codes de sortie concrets. Léger défaut : incohérences d'exemples et annexe tronquée."
     },
     {
-      "id": "kkkkhazix/khazix-skills/neat-freak",
-      "nom": "neat-freak",
-      "repo": "KKKKhazix/khazix-skills",
-      "resume_fr": "aligne docs, CLAUDE.md et mémoire sur le code réel → plus de réponses contradictoires",
+      "id": "nvidia/skillspector/skills/skill-inspector",
+      "nom": "skill-inspector",
+      "repo": "NVIDIA/SkillSpector",
+      "resume_fr": "te dit si un skill est sûr avant installation → évite les installations dangereuses",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis avec exclusions claires, et savoir-faire réel sur les limites de CLAUDE.md, les mémoires automatiques et les chemins par plateforme. Note pénalisée par un script annoncé absent et une longueur un peu excessive."
+      "risque_max": null,
+      "raison": "Déclenchement précis et procédure de revue très concrète (épinglage de tag/commit, pièges PowerShell, règles de verdict). Note réduite par la longueur et les répétitions, et par des dépendances non fournies."
     }
   ]
 }

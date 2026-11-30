@@ -1,6 +1,6 @@
 {
   "type": "ios",
-  "genere_le": "2026-11-23T16:23:19.719Z",
+  "genere_le": "2026-11-30T17:21:33.818Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -175,14 +175,14 @@
       "id": "mintuz/skills/src/app/skills/swiftui-architecture",
       "nom": "swiftui-architecture",
       "repo": "mintuz/skills",
-      "resume_fr": "guide l'état SwiftUI sans ViewModel, tâches async annulées → flux de données clair et sûr",
+      "resume_fr": "te fait gérer l'état SwiftUI sans ViewModel → évite les invalidations inutiles et le code superflu",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Consignes ciblées et vérifiables : propriétaire unique de chaque état, cycle de vie des Task, pièges @StateObject et @Observable, exemples de code. Défauts : exemples avec symboles non définis, annexes absentes ou tronquées."
+      "raison": "Déclenchement précis et périmètre net. Règles concrètes et pièges réels (@Entry, invalidation, unary rows, annulation de tâches). Note réduite : plusieurs références citées et annexes tronquées ou absentes."
     },
     {
       "id": "charleswiltgen/axiom/axiom-codex/skills/axiom-audit-swiftui-layout",

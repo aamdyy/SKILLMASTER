@@ -1,10 +1,10 @@
 {
   "type": "data",
-  "genere_le": "2026-11-23T16:25:05.020Z",
+  "genere_le": "2026-11-30T17:22:29.422Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
-  "reclasse": true,
+  "reclasse": false,
   "finalistes": [
     "anthropics/skills/skills/xlsx",
     "aws/agent-toolkit-for-aws/plugins/aws-data-analytics/skills/connecting-to-data-source",
@@ -19,8 +19,8 @@
     "duckdb/duckdb-skills/skills/query",
     "googlecloudplatform/data-agent-kit-plugin/skills/bigtable-basics",
     "huggingface/skills/skills/huggingface-trackio",
-    "jeffallan/claude-skills/skills/pandas-pro",
-    "jeffallan/claude-skills/skills/sql-pro",
+    "jeffallan/claude-skills/plugin/skills/pandas-pro",
+    "jeffallan/claude-skills/plugin/skills/sql-pro",
     "k-dense-ai/scientific-agent-skills/skills/scientific-visualization",
     "microsoft/dataverse-skills/.github/plugins/dataverse/skills/dv-query",
     "monte-carlo-data/mc-agent-toolkit/skills/generate-validation-notebook",
@@ -33,56 +33,14 @@
     "zebbern/claude-code-guide/skills/sql-insight"
   ],
   "changements": [],
-  "ecartes": [
-    {
-      "nom": "using-duckdb",
-      "raison": "Cible Fabric/OneLake et Spark, entrepôt cloud absent de la stack."
-    },
-    {
-      "nom": "querying-fabric",
-      "raison": "Spécifique à Microsoft Fabric et Power BI (DAX), hors stack."
-    },
-    {
-      "nom": "fabric-cli",
-      "raison": "Outil cloud Fabric/Power BI, hors stack."
-    },
-    {
-      "nom": "bigtable-basics",
-      "raison": "Bigtable, base cloud Google, hors stack."
-    },
-    {
-      "nom": "generate-validation-notebook",
-      "raison": "Dédié à dbt et aux entrepôts cloud (Snowflake, BigQuery), hors stack."
-    },
-    {
-      "nom": "connecting-to-data-source",
-      "raison": "Glue, Snowflake, BigQuery et Redshift : entrepôts cloud absents."
-    },
-    {
-      "nom": "accelerated-computing-cudf",
-      "raison": "GPU NVIDIA et dask-cuDF : calcul distribué absent de la stack."
-    },
-    {
-      "nom": "dsql",
-      "raison": "Aurora DSQL, base SQL distribuée cloud AWS, hors stack."
-    },
-    {
-      "nom": "basin",
-      "raison": "Iceberg et SQL distribué sur R2 : data warehouse cloud, hors stack."
-    },
-    {
-      "nom": "dv-query",
-      "raison": "Propre à Dataverse, produit Microsoft hors stack."
-    }
-  ],
+  "ecartes": [],
   "stabilite": {
-    "tirages": 2,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "Les skills pandas, DuckDB, SQL et visualisation matplotlib collent à sa stack, alors que les skills Fabric, AWS, GCP et GPU sont écartés."
+    "tirages": 0,
+    "note": "classement Sonnet indisponible pour ce pack"
   },
   "recommandes": [
     {
-      "id": "jeffallan/claude-skills/skills/pandas-pro",
+      "id": "jeffallan/claude-skills/plugin/skills/pandas-pro",
       "nom": "pandas-pro",
       "repo": "Jeffallan/claude-skills",
       "resume_fr": "règles pandas pour nettoyer, joindre et agréger → évite les boucles lentes et les erreurs silencieuses",
@@ -95,7 +53,7 @@
       "raison": "Déclenchement précis et code concret, mais contenu en grande partie connu de Claude. Quelques usages dépréciés (errors=ignore) et annexes tronquées. Pas de risque de sécurité nouveau."
     },
     {
-      "id": "jeffallan/claude-skills/skills/sql-pro",
+      "id": "jeffallan/claude-skills/plugin/skills/sql-pro",
       "nom": "sql-pro",
       "repo": "Jeffallan/claude-skills",
       "resume_fr": "optimise tes requêtes SQL et lit les EXPLAIN → requêtes plus rapides, index mieux placés",
@@ -137,14 +95,14 @@
       "id": "tronghieu/agent-skills/skills/data-scientist",
       "nom": "data-scientist",
       "repo": "tronghieu/agent-skills",
-      "resume_fr": "guide toute analyse de données → conclusions vérifiées, moins de faux résultats",
+      "resume_fr": "analyse tes données et vérifie chaque chiffre → conclusions fiables et décisions mieux étayées",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Discipline solide et précise : profilage obligatoire, baseline avant complexité, checklists de fuites et de revue rouge, commandes exactes. Périmètre large mais cohérent. Plusieurs références absentes."
+      "raison": "Déclenchement précis et multilingue, garde-fous concrets (baseline, contrôle de fuites, intervalles, revue adversariale). Note limitée par plusieurs références citées absentes et deux annexes tronquées en fin de texte."
     },
     {
       "id": "supabase/agent-skills/skills/supabase-postgres-best-practices",
