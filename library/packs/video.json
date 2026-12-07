@@ -1,6 +1,6 @@
 {
   "type": "video",
-  "genere_le": "2026-11-30T17:22:29.416Z",
+  "genere_le": "2026-12-07T17:27:21.050Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -19,6 +19,7 @@
     "remotion-dev/skills/skills/remotion-docs",
     "remotion-dev/skills/skills/remotion-elements",
     "remotion-dev/skills/skills/remotion-interactivity",
+    "remotion-dev/skills/skills/remotion-license",
     "remotion-dev/skills/skills/remotion-maps",
     "remotion-dev/skills/skills/remotion-markup",
     "remotion-dev/skills/skills/remotion-multimedia",
@@ -26,130 +27,130 @@
     "remotion-dev/skills/skills/remotion-saas",
     "remotion-dev/skills/skills/remotion-studio",
     "remotion-dev/skills/skills/remotion-upgrade",
-    "trunghaiy/appshot/skills/appshot-videos",
+    "vincentwei1021/anything2explainer/anything2explainer",
     "vincentwei1021/video-shotcraft/video-shotcraft",
     "vincentwei1021/video-talkcraft/video-talkcraft"
   ],
   "changements": [],
   "ecartes": [
     {
-      "nom": "remotion-saas",
-      "raison": "Couvre aussi Vue, Angular et Svelte, absents de sa stack."
+      "nom": "remotion-to-hyperframes",
+      "raison": "Sert à migrer vers HyperFrames, un outil absent de sa stack."
     },
     {
-      "nom": "remotion-to-hyperframes",
-      "raison": "Sert à migrer vers HyperFrames, outil absent de sa stack."
+      "nom": "onetake",
+      "raison": "Vidéos en HTML pur, sans Remotion, avec licence non commerciale."
     }
   ],
   "stabilite": {
     "tirages": 3,
     "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "Remotion est dans sa stack : le rendu, les bonnes pratiques et l'édition dans Studio mènent le pack, avec ffmpeg en appui."
+    "raison_tirage_1": "La tête du pack est le cœur Remotion, c'est-à-dire le routeur, la création de projet, les bonnes pratiques de markup et le rendu. FFmpeg suit comme outil local polyvalent."
   },
   "recommandes": [
     {
       "id": "remotion-dev/skills/skills/remotion-best-practices",
       "nom": "remotion-best-practices",
       "repo": "remotion-dev/skills",
-      "resume_fr": "oriente vers le bon guide Remotion selon ta tâche → évite de chercher la doc",
-      "note": 7,
+      "resume_fr": "route Claude vers la bonne doc Remotion selon ta tâche → évite les erreurs d'API",
+      "note": 6,
       "pertinence": 6,
-      "score_pack": 6.6,
-      "note_juge": 7,
+      "score_pack": 6,
+      "note_juge": 6,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Routeur officiel Remotion, déclenchement précis et conventions spécifiques (Studio, Elements, sous-titres). Mais beaucoup de sous-skills cités sont absents, et certaines annexes sont tronquées. Score 8/10."
+      "raison": "Routeur clair et utile pour Remotion, avec procédures Studio et Elements précises. Annexes référencées mais plusieurs absentes (markup, studio, render, saas) ; description générique du routeur."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-captions",
       "nom": "remotion-captions",
       "repo": "remotion-dev/skills",
-      "resume_fr": "transcrit, affiche et anime les sous-titres en JSON → rend tes vidéos accessibles et plus soignées",
+      "resume_fr": "transcrit, affiche et anime tes sous-titres Remotion → gagne du temps sur chaque vidéo sous-titrée",
       "note": 8,
       "pertinence": 6,
       "score_pack": 7.2,
       "note_juge": 8,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill officiel Remotion, API précises et commandes exactes sur les sous-titres. Description générique, annexe transcription tronquée (5000/6646 car.), dépendance non fournie à remotion-best-practices."
+      "raison": "Skill officiel Remotion, ciblé sur les sous-titres, avec API précises (type Caption, parseSrt, Interactive.create, commandes CLI). Description trop courte, annexe de transcription tronquée et références externes absentes."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-create",
       "nom": "remotion-create",
       "repo": "remotion-dev/skills",
-      "resume_fr": "crée un projet Remotion et ouvre Studio → aperçu immédiat et modifications visibles pendant le travail",
-      "note": 7,
+      "resume_fr": "crée un projet Remotion et ouvre Studio en direct → évite d'écrire à l'aveugle",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 6.6,
-      "note_juge": 7,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Commandes de scaffold exactes et gestion prudente du dossier courant. Mais surtout un aiguillage vers des skills absents, et peu de savoir-faire propre. Description courte et générique."
+      "raison": "Commandes exactes et précautions utiles (dossier vide, fichiers .env et .git conservés, Studio ouvert avant de coder). Renvois vers des skills et annexes absents du dépôt fourni ; version non épinglée."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-docs",
       "nom": "remotion-docs",
       "repo": "remotion-dev/skills",
-      "resume_fr": "cherche la doc Remotion à jour → évite d'implémenter avec une API périmée",
+      "resume_fr": "cherche la doc Remotion à jour → évite les API périmées de ta mémoire",
       "note": 8,
       "pertinence": 6,
       "score_pack": 7.2,
       "note_juge": 8,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill officiel, court et concret : requête Algolia exacte et astuce .md. Déclenchement vague (« Search Remotion documentation »), savoir-faire limité, pas d'annexe. Bon périmètre et version indiquée."
+      "raison": "Skill officiel Remotion, court et précis : requête Algolia exacte et méthode de lecture en .md. La description est très sommaire et le workflow reste générique, d'où une note moyenne."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-markup",
       "nom": "remotion-markup",
       "repo": "remotion-dev/skills",
-      "resume_fr": "guide les animations Remotion avec interpolate → évite les transitions CSS qui ne rendent pas",
-      "note": 7,
+      "resume_fr": "impose les animations pilotées par frame et interpolate() → évite les rendus CSS cassés",
+      "note": 8,
       "pertinence": 6,
-      "score_pack": 6.6,
-      "note_juge": 7,
+      "score_pack": 7.2,
+      "note_juge": 8,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Guide Remotion officiel très précis (code, règles testables, pièges de rendu CSS, RTL arabe). Déclenchement vague (« best practices ») et périmètre large, car c'est un index de nombreux sous-sujets. Annexes largement absentes."
+      "raison": "Guide Remotion très spécifique : interpolate inline, useCurrentFrame ciblé, fps depuis useVideoConfig, effets natifs, pièges CSS/Tailwind. Déclenchement large (« si non pertinent, charger autre skill »), index de sous-guides incomplet."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-render",
       "nom": "remotion-render",
       "repo": "remotion-dev/skills",
-      "resume_fr": "exporte vidéos, images et timelines éditables Remotion → rendus prêts pour montage",
+      "resume_fr": "te guide pour exporter vidéos, images et timelines Remotion → livrables prêts au montage",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill officiel Remotion, commandes exactes et pièges réels (navigateur, --frames, nommage des fichiers). Note amputée par une incohérence vp8/vp9 et une annexe OTIO tronquée."
+      "raison": "Skill officiel Remotion, ciblé et précis : commandes exactes, pièges réels (padding des frames, ID obligatoire, navigateur intégré). Note retirée pour une incohérence codec vp9/vp8 et une annexe OTIO tronquée."
     },
     {
       "id": "remotion-dev/skills/skills/remotion-interactivity",
       "nom": "remotion-interactivity",
       "repo": "remotion-dev/skills",
-      "resume_fr": "structure ton markup Remotion en calques éditables dans Studio → ajustements sans recoder",
+      "resume_fr": "rends calques, timing et styles éditables dans Studio → ajustements visuels sans toucher au code",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Règles Remotion Studio très précises et vérifiables (Interactive.create, schémas, interpolate inline, composition metadata). Note réduite : annexe timeline-structure tronquée et plusieurs fichiers référencés absents."
+      "raison": "API Remotion précise et récente (Interactive.create, schémas, interpolatePaths), règles testables et exemples négatifs. Note amputée par des renvois à des fichiers absents et une annexe tronquée."
     },
     {
       "id": "kajisho5/ffmpeg-skill/ffmpeg-skill",
       "nom": "ffmpeg-skill",
       "repo": "kajisho5/ffmpeg-skill",
-      "resume_fr": "coupe, reformate, sous-titre vidéo et audio en local → exports prêts pour YouTube et TikTok",
-      "note": 9,
+      "resume_fr": "coupe, assemble et exporte vidéo et audio en local → exports prêts pour YouTube et TikTok",
+      "note": 10,
       "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
+      "score_pack": 8.4,
+      "note_juge": 10,
       "modele": "haiku",
       "risque_max": "eleve",
-      "raison": "Déclencheurs précis, commandes exactes, pièges réels (HDR, VFR, keyframes, zones de sécurité) et garde-fous de vérification. Retranché par les références et scripts absents et un corpus très dense."
+      "raison": "Périmètre net, déclenchement précis, commandes et flags exacts, pièges réels (HDR, VFR, keyframes, zones de sécurité). Références externes absentes du dépôt fourni, d'où une confiance moyenne."
     }
   ],
   "ajouts": [
@@ -157,14 +158,14 @@
       "id": "remotion-dev/skills/skills/remotion-elements",
       "nom": "remotion-elements",
       "repo": "remotion-dev/skills",
-      "resume_fr": "installe des titres, fonds et graphiques prêts à l'emploi → gagne du temps dans Remotion",
-      "note": 9,
+      "resume_fr": "installe des composants vidéo réutilisables dans Remotion → évite de tout coder à la main",
+      "note": 10,
       "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
+      "score_pack": 8.4,
+      "note_juge": 10,
       "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Skill officiel Remotion, ciblé et précis : commandes exactes, dry-run, étapes de vérification. Retenu d'un point pour sa dépendance à des index Markdown distants et à d'autres skills non fournis."
+      "risque_max": "moyen",
+      "raison": "Skill officiel Remotion, déclencheur précis (URL d'Element ou bibliothèque), commandes exactes, pièges de dry-run et d'écrasement bien documentés. Renvois vers d'autres skills et à un fichier de référence externe."
     },
     {
       "id": "opensensenova/sensenova-skills/skills/sn-code-video",
@@ -180,6 +181,32 @@
       "raison": "Description précise avec exclusions claires, méthode robuste (time-as-input, capture déterministe, vérification). Périmètre un peu large (plusieurs moteurs, son, promos). Annexes tronquées mais guides utiles et pratiques."
     },
     {
+      "id": "remotion-dev/skills/skills/remotion-studio",
+      "nom": "remotion-studio",
+      "repo": "remotion-dev/skills",
+      "resume_fr": "ouvre Studio dès que la vidéo tourne → voir et orienter chaque modification en direct",
+      "note": 5,
+      "pertinence": 6,
+      "score_pack": 5.4,
+      "note_juge": 5,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Description courte, « Preview a Remotion video », déclenche de façon assez claire. Commandes exactes et tableau de drapeaux, mais contenu très mince, une seule action. Version 4.0.549 et annexe citée absente non vérifiables."
+    },
+    {
+      "id": "remotion-dev/skills/skills/remotion-multimedia",
+      "nom": "remotion-multimedia",
+      "repo": "remotion-dev/skills",
+      "resume_fr": "lit durées et dimensions média dans le navigateur → évite le parsing manuel",
+      "note": 7,
+      "pertinence": 6,
+      "score_pack": 6.6,
+      "note_juge": 7,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Exemples de code concrets et exacts (computeDuration, displayWidth, FilePathSource, dispose) sur un sujet net. Description « Interacting with Mediabunny » trop vague, et valeur limitée pour un usage Claude."
+    },
+    {
       "id": "vincentwei1021/video-shotcraft/video-shotcraft",
       "nom": "video-shotcraft",
       "repo": "Vincentwei1021/video-shotcraft",
@@ -190,72 +217,7 @@
       "note_juge": 8,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement très précis et commandes vérifiables, savoir-faire Remotion riche. Note réduite par la largeur du périmètre (trois modes,音效, publication) et des appels promotionnels répétés dans le SKILL.md, plus des références absentes."
-    },
-    {
-      "id": "trunghaiy/appshot/skills/appshot-videos",
-      "nom": "appshot-videos",
-      "repo": "trunghaiy/appshot",
-      "resume_fr": "crée des vidéos d'aperçu App Store et Play Store → scènes sur mesure, sans gabarit générique",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Sujet net et déclencheur précis. Savoir-faire réel (886×1920, règles Apple sur l'app visible dès la frame 0, pas de badge dans le CTA). Annexes et fichiers de base absents, longue structure à phases."
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-upgrade",
-      "nom": "remotion-upgrade",
-      "repo": "remotion-dev/skills",
-      "resume_fr": "met à jour Remotion et ses paquets liés → évite les versions incompatibles entre packages",
-      "note": 8,
-      "pertinence": 6,
-      "score_pack": 7.2,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Commandes exactes et étapes vérifiables, alignement des paquets auxiliaires utile. Déclenchement peu précis (« related packages ») et savoir-faire limité, surtout des étapes générales de mise à jour npm."
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-studio",
-      "nom": "remotion-studio",
-      "repo": "remotion-dev/skills",
-      "resume_fr": "ouvre un aperçu live de ta vidéo Remotion → tu valides chaque modification en direct",
-      "note": 5,
-      "pertinence": 6,
-      "score_pack": 5.4,
-      "note_juge": 5,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Description trop courte et vague (\"Preview a Remotion video\"), mais commandes exactes et drapeaux documentés. Apport limité : une seule commande utile, peu de pièges. Pas de version ni d'annexes."
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-multimedia",
-      "nom": "remotion-multimedia",
-      "repo": "remotion-dev/skills",
-      "resume_fr": "lit durée et dimensions audio vidéo dans le navigateur → évite tout envoi au serveur",
-      "note": 7,
-      "pertinence": 6,
-      "score_pack": 6.6,
-      "note_juge": 7,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Périmètre net et exemples de code exacts (UrlSource, BlobSource, FilePathSource). Description SKILL.md trop vague (« Interacting with Mediabunny »), contenu court et peu de savoir-faire au-delà de la doc de la bibliothèque."
-    },
-    {
-      "id": "remotion-dev/skills/skills/remotion-maps",
-      "nom": "remotion-maps",
-      "repo": "remotion-dev/skills",
-      "resume_fr": "te guide vers une technique de carte animée Remotion → évite de charger des documentations inutiles",
-      "note": 6,
-      "pertinence": 6,
-      "score_pack": 6,
-      "note_juge": 6,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Pièges Remotion réels (filter undefined, jumpTo par frame, tuiles 3D) et conventions précises. Mais description vague, plusieurs références et assets absents, annexes Mapbox/MapLibre tronquées."
+      "raison": "Déclenchement très précis et savoir-faire réel (captures 2x, cartes de plans, synchro BPM, pièges documentés). Note limitée par un périmètre large (SFX, publication, export Jianying) et du marketing dans le SKILL.md."
     },
     {
       "id": "vincentwei1021/video-talkcraft/video-talkcraft",
@@ -268,7 +230,46 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill mature et très précis : commandes exactes, schémas JSON, gardes-fous machine, pièges réels. Déclenchement net. Notes amputées par la troncature (24000/34835) et les références absentes. Impose un style dérivé sans demander."
+      "raison": "Déclenchement précis, savoir-faire détaillé et commandes exactes, périmètre net. Note amputée : SKILL.md tronqué (~70 %), annexes partielles. Le skill impose lui-même des choix esthétiques."
+    },
+    {
+      "id": "vincentwei1021/anything2explainer/anything2explainer",
+      "nom": "anything2explainer",
+      "repo": "Vincentwei1021/anything2explainer",
+      "resume_fr": "transforme un sujet en vidéo explicative narrée → évite tournage et montage manuels",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis et workflow très détaillé (étapes, seuils, critères QC, pièges réels issus de retours d'expérience). Note amputée par les annexes citées absentes et un SKILL.md très long."
+    },
+    {
+      "id": "remotion-dev/skills/skills/remotion-upgrade",
+      "nom": "remotion-upgrade",
+      "repo": "remotion-dev/skills",
+      "resume_fr": "met à jour Remotion et ses paquets liés → évite les conflits de versions",
+      "note": 6,
+      "pertinence": 6,
+      "score_pack": 6,
+      "note_juge": 6,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Procédure claire et ciblée sur la mise à jour Remotion, avec commandes exactes. Description très courte, peu de pièges réels détaillés, annexes absentes, version figée non vérifiable."
+    },
+    {
+      "id": "remotion-dev/skills/skills/remotion-maps",
+      "nom": "remotion-maps",
+      "repo": "remotion-dev/skills",
+      "resume_fr": "guide l'animation de cartes Remotion selon le plan → évite de deviner la bonne technique",
+      "note": 7,
+      "pertinence": 6,
+      "score_pack": 6.6,
+      "note_juge": 7,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Routeur vers plusieurs techniques cartographiques Remotion, avec pièges réels (stabilité du rendu, filtres undefined, Cesium). Déclenchement large, annexes Mapbox tronquée, Maplibre tronquée, et un tiers de skill hors Claude Code."
     },
     {
       "id": "mromidev/claude-animated-shorts/cartoon-3d-short",
@@ -284,19 +285,6 @@
       "raison": "Déclenchement précis et valeurs de rendu, pièges réels et commandes exactes très utiles. Note bridée par les templates, scripts et annexes absents, des chemins personnels et des frames tierces redistribuées."
     },
     {
-      "id": "feitangyuan/onetake/onetake",
-      "nom": "onetake",
-      "repo": "feitangyuan/onetake",
-      "resume_fr": "transforme tes captures d'écran en vidéo de lancement animée → rythme cinématique au lieu d'un diaporama",
-      "note": 8,
-      "pertinence": 6,
-      "score_pack": 7.2,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et savoir-faire réel (mesures, pièges, oracle de rythme). Pipeline lourd et dépendances (scripts, lib, templates) absents du dépôt fourni ; annexes tronquées ; ton promotionnel en fin de README."
-    },
-    {
       "id": "andyhuo520/digital-human-koubo/skills/finance-explainer",
       "nom": "finance-explainer",
       "repo": "andyhuo520/digital-human-koubo",
@@ -308,6 +296,19 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclencheurs et exclusions très précis, commandes exactes, pièges réels et prix datés. Bon périmètre. Note freinée par le scripts non lus, la dépendance à des services payants et un lien externe."
+    },
+    {
+      "id": "andyhuo520/digital-human-koubo/skills/digital-human-koubo",
+      "nom": "digital-human-koubo",
+      "repo": "andyhuo520/digital-human-koubo",
+      "resume_fr": "fait parler ton avatar fixe avec des habillages viraux → vidéos plus rythmées et reconnaissables",
+      "note": 8,
+      "pertinence": 6,
+      "score_pack": 7.2,
+      "note_juge": 8,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Déclencheurs très précis et pratiques réels (pièges Grok, CDN lent, alignement audio). Périmètre large et dépendances privées (scripts, persona.json, guides de style) non fournies. Note 8/10."
     }
   ]
 }

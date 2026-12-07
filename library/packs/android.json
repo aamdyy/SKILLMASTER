@@ -1,10 +1,10 @@
 {
   "type": "android",
-  "genere_le": "2026-11-30T17:22:12.455Z",
+  "genere_le": "2026-12-07T17:26:49.624Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
-  "reclasse": true,
+  "reclasse": false,
   "finalistes": [
     "aldefy/compose-skill/skills/compose-expert",
     "athevon/genjutsu/skills/_jutsu/compose-graphics",
@@ -33,20 +33,10 @@
     "skydoves/compose-performance-skills/modifiers/migrating-to-modifier-node"
   ],
   "changements": [],
-  "ecartes": [
-    {
-      "nom": "preserving-state-across-reloads",
-      "raison": "Ne vaut que pour l'outil HotSwan, produit précis."
-    },
-    {
-      "nom": "understanding-hot-reload-limits",
-      "raison": "Ne vaut que pour l'outil HotSwan, produit précis."
-    }
-  ],
+  "ecartes": [],
   "stabilite": {
-    "tirages": 3,
-    "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Les tenants Compose génériques (état/effets, performance, coroutines, débogage) restent en tête, sans challenger nettement meilleur."
+    "tirages": 0,
+    "note": "classement Sonnet indisponible pour ce pack"
   },
   "recommandes": [
     {

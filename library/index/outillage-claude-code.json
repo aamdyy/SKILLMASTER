@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-30T17:23:45.921Z",
+  "genere_le": "2026-12-07T17:29:09.292Z",
   "type": "outillage-claude-code",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -84,11 +84,11 @@
       "repo": "anthropics/skills",
       "chemin_skill": "skills/claude-api",
       "skill_md": "skills/claude-api/SKILL.md",
-      "sha_epingle": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
-      "empreinte": "5e8ff6a13b5e2a55cd93277012b890f092841c7f60f67dc70b452d1a8cebbe76",
+      "sha_epingle": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "empreinte": "953f9f48e532f6f9b296a444fa339671ca0f3c7130c6af19c73e9d7810ddcb14",
       "licence": null,
-      "resume_fr": "te donne les bons modèles et paramètres de l'API Claude → évite le code daté",
-      "note": 8,
+      "resume_fr": "te donne modèles, tarifs et SDK Anthropic à jour → évite le code inventé de mémoire",
+      "note": 9,
       "editeur_confiance": true,
       "risque_max": "moyen",
       "risque_max_projet": "eleve",
@@ -108,7 +108,7 @@
           "gravite_projet": "eleve",
           "source": "scan",
           "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "shared/evals/report/build-report-lite.mjs, shared/preserved-thinking-migration/drop_block_probe.py, shared/preserved-th…"
+          "detail": "shared/evals/report/build-report-lite.mjs, shared/latency-optimization/latency_probe.py, shared/preserved-thinking-migr…"
         },
         {
           "gravite": "info",
@@ -135,52 +135,36 @@
           "source": "scan",
           "code": "scripts embarqués, que rien ne lance",
           "detail": "shared/evals/report/runner-scaffold.mjs"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "donnees",
-          "code": "Les exemples curl de Managed Agents passent un authorization_token GitHub en clair dans la commande, ce qui encourage à mettre des secrets dans l'historique shell et les payloads."
         }
       ]
     },
     {
-      "id": "mattpocock/skills/skills/engineering/code-review",
-      "nom": "code-review",
+      "id": "nvidia/skillevaluator/skills/skillevaluator",
+      "nom": "skillevaluator",
       "place": "recommande",
-      "repo": "mattpocock/skills",
-      "chemin_skill": "skills/engineering/code-review",
-      "skill_md": "skills/engineering/code-review/SKILL.md",
-      "sha_epingle": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "empreinte": "11a78205ca3eb09848cc41c123337be7c3b0b89088e5e877badea7c6321222a6",
-      "licence": "MIT",
-      "resume_fr": "revoit les changements contre les standards du repo et la spec → repère écarts et hors-périmètre",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
-      "nom": "build-mcpb",
-      "place": "recommande",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcpb",
-      "skill_md": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "17edac3754e5427e26eeb979f3e866ac12648e65bf2baa42e9347e9ff1ddde05",
+      "repo": "NVIDIA/SkillEvaluator",
+      "chemin_skill": "skills/skillevaluator",
+      "skill_md": "skills/skillevaluator/SKILL.md",
+      "sha_epingle": "825647039840960650e41a3aaa560b1b788d2d0c",
+      "empreinte": "1d88516aa275db5191e942dcf6f65828dfa4ec71850187944af4d8707dfe515e",
       "licence": "Apache-2.0",
-      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
+      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
       "note": 10,
-      "editeur_confiance": true,
-      "risque_max": "info",
-      "risque_max_projet": "info",
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
       "risques": [
         {
-          "gravite": "info",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/local-security.md)"
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Tier 3 avec --env-mode local exécute le CLI de l'agent sur l'hôte avec accès réseau activé par défaut ; risque si le skill évalué n'est pas de confiance"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Les données du skill et des prompts sont envoyées à un fournisseur LLM tiers lors des étapes LLM et Tier 3"
         }
       ]
     },
@@ -249,36 +233,58 @@
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
-    }
-  ],
-  "ajouts": [
+    },
     {
-      "id": "nvidia/skillevaluator/skills/skillevaluator",
-      "nom": "skillevaluator",
-      "place": "ajout",
-      "repo": "NVIDIA/SkillEvaluator",
-      "chemin_skill": "skills/skillevaluator",
-      "skill_md": "skills/skillevaluator/SKILL.md",
-      "sha_epingle": "38cb609a36cb02360c2e737eb6ce2d982be860a5",
-      "empreinte": "ed6cb8444dd782c953754b1825fdc933220fe74a3f0c7f0441b4ccc8025940ab",
-      "licence": "Apache-2.0",
-      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
-      "note": 10,
+      "id": "erkamyaman/safe-anything/skills/safe-anything",
+      "nom": "safe-anything",
+      "place": "recommande",
+      "repo": "erkamyaman/safe-anything",
+      "chemin_skill": "skills/safe-anything",
+      "skill_md": "skills/safe-anything/SKILL.md",
+      "sha_epingle": "5e65ce396af8f29ba64b3345475d87c2291189a8",
+      "empreinte": "80e995358dccd60a393a694ad6b15119400d3410f9f08baa299a44b4ba0e724f",
+      "licence": "MIT",
+      "resume_fr": "audite ton dépôt pour failles, secrets, agents IA → repère les risques avant release",
+      "note": 9,
       "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
       "risques": [
         {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Tier 3 avec --env-mode local exécute la CLI d'agent sur l'hôte (Seatbelt plus faible sous macOS, réseau activé par défaut) ; le skill ne doit être utilisé que pour des skills de confiance."
+          "gravite": "eleve",
+          "source": "scan",
+          "code": "télécharge et exécute un script (curl | sh) (dans un exemple de code, à vérifier)"
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Téléchargement et installation de scanners épinglés (SkillSpector, Gitleaks) et de paquets via uvx/pipx/pip : risque de chaîne d'approvisionnement, atténué par la demande de permission."
+          "code": "Les instructions d'installation (cargo install / npx) installent du code tiers sans vérification d'empreinte : à faire avec prudence."
+        }
+      ]
+    }
+  ],
+  "ajouts": [
+    {
+      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
+      "nom": "build-mcpb",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcpb",
+      "skill_md": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "empreinte": "17edac3754e5427e26eeb979f3e866ac12648e65bf2baa42e9347e9ff1ddde05",
+      "licence": "Apache-2.0",
+      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
+      "note": 10,
+      "editeur_confiance": true,
+      "risque_max": "info",
+      "risque_max_projet": "info",
+      "risques": [
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/local-security.md)"
         }
       ]
     },
@@ -298,6 +304,58 @@
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
+    },
+    {
+      "id": "amelnagdy/delegate-skills/skills/claude-delegate",
+      "nom": "claude-delegate",
+      "place": "ajout",
+      "repo": "amElnagdy/delegate-skills",
+      "chemin_skill": "skills/claude-delegate",
+      "skill_md": "skills/claude-delegate/SKILL.md",
+      "sha_epingle": "5c04175f4e067da5f0985837ef2dd540e09c8ba4",
+      "empreinte": "15ff1c598cf425dec5e327485b25d9b6b6eff4854c175e61d4ec2ed7c32e7b17",
+      "licence": "MIT",
+      "resume_fr": "délègue l'implémentation à Claude Code puis relit le diff → code vérifié avant commit",
+      "note": 10,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "eleve",
+          "source": "scan",
+          "code": "contourne les permissions (dans un exemple de code, à vérifier)"
+        },
+        {
+          "gravite": "eleve",
+          "source": "scan",
+          "code": "contourne les permissions (script scripts/relay.mjs)"
+        },
+        {
+          "gravite": "moyen",
+          "source": "scan",
+          "code": "contourne les permissions (dans un exemple de code, à vérifier) (annexe references/dispatch-and-poll.md)"
+        },
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/relay.mjs"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Le skill fournit un mode --dangerously-skip-permissions (bypassPermissions) ; le garde-fou repose sur l'acceptation humaine explicite, non sur le code."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Les règles deny par chaînes de caractères sont contournables (alias, scripts) ; la frontière réelle est la relecture de l'orchestrateur, ce qui suppose que celle-ci soit faite."
+        }
+      ]
     },
     {
       "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
@@ -489,6 +547,72 @@
       "risques": []
     },
     {
+      "id": "virgiliojr94/book-to-skill/book-to-skill",
+      "nom": "book-to-skill",
+      "place": "ajout",
+      "repo": "virgiliojr94/book-to-skill",
+      "chemin_skill": "",
+      "skill_md": "SKILL.md",
+      "sha_epingle": "7675fe1c59cd0999953a0935c5617185370724e9",
+      "empreinte": "8d74e74a51a2dc3da4b3226a0c68145d7181ada86e22a567aba78364113b2de0",
+      "licence": "MIT",
+      "resume_fr": "transforme un livre en skill réutilisable → applique les cadres de l'auteur à tes projets",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "eleve",
+          "source": "scan",
+          "code": "caractères invisibles ou bidirectionnels (annexe CHANGELOG.md)"
+        },
+        {
+          "gravite": "moyen",
+          "source": "scan",
+          "code": "suppression récursive (rm -rf) (annexe GENERATION.md)"
+        },
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "book_to_skill/__init__.py, book_to_skill/cli.py, book_to_skill/config.py, book_to_skill/dependencies.py, book_to_skill/…"
+        },
+        {
+          "gravite": "info",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "CLAUDE.md ou .claude/ embarqué : instructions lues par Claude Code une fois dans le projet",
+          "detail": "CLAUDE.md"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "book_to_skill/__main__.py, book_to_skill/parsers/calibre.py, book_to_skill/parsers/epub.py, book_to_skill/parsers/html.…"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Ordre de recherche du script : une copie de extract.py dans la racine projet (.claude/skills, skills/) est testée avant les racines personnelles, donc un dépôt cloné peut fournir le script exécuté."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le mode MCP envoie des requêtes de recherche de livres à un fournisseur tiers (libgen-mcp), avec mise en cache temporaire signalée par le skill lui-même."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "La configuration MCP propose npx -y (installation et exécution de paquet distant sans version figée) et la modification de fichiers de config des hôtes, après confirmation."
+        }
+      ]
+    },
+    {
       "id": "nanocoai/nanoclaw/.claude/skills/add-codex",
       "nom": "add-codex",
       "place": "ajout",
@@ -566,48 +690,6 @@
           "code": "Manipule une clé API Cursor et un fichier de transfert en mode 0600 ; la clé transite par une passerelle d'identifiants dont la sécurité n'est pas détaillée dans le skill."
         }
       ]
-    },
-    {
-      "id": "alirezarezvani/claude-skills/engineering/skills/mcp-oauth-triage",
-      "nom": "mcp-oauth-triage",
-      "place": "ajout",
-      "repo": "alirezarezvani/claude-skills",
-      "chemin_skill": "engineering/skills/mcp-oauth-triage",
-      "skill_md": "engineering/skills/mcp-oauth-triage/SKILL.md",
-      "sha_epingle": "8f082544116fc0d014188e521ca40304cdfc86b0",
-      "empreinte": "f18c029f28b07137ad63e729a57486b9a73ae7dfd5ee6cf70693cc45a6186de2",
-      "licence": "MIT",
-      "resume_fr": "classe la panne d'un connecteur OAuth MCP → évite de corriger le mauvais défaut",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/oauth_triage.py, scripts/run_fixtures.py"
-        }
-      ]
-    },
-    {
-      "id": "nvidia/skillspector/skills/skill-inspector",
-      "nom": "skill-inspector",
-      "place": "ajout",
-      "repo": "NVIDIA/SkillSpector",
-      "chemin_skill": "skills/skill-inspector",
-      "skill_md": "skills/skill-inspector/SKILL.md",
-      "sha_epingle": "aadffa3c4284877924df1b63e559ec3e8318281c",
-      "empreinte": "9638c33349ddd0e5ea3bab6891711fbe2cdfe6caf7f09c6169b55f2450eef6d1",
-      "licence": "Apache-2.0",
-      "resume_fr": "te dit si un skill est sûr avant installation → évite les installations dangereuses",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
     }
   ]
 }

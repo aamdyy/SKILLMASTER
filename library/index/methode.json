@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-30T17:23:45.920Z",
+  "genere_le": "2026-12-07T17:29:09.291Z",
   "type": "methode",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -11,11 +11,11 @@
       "repo": "EveryInc/compound-engineering-plugin",
       "chemin_skill": "skills/ce-debug",
       "skill_md": "skills/ce-debug/SKILL.md",
-      "sha_epingle": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
-      "empreinte": "46bac94cbd5e921632bfe85fecf73269a0049fa9f13d1d071764c7982343c0ca",
+      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+      "empreinte": "422e97503421da3c5a4aee22dfbbac56a5bdfa21bbced34e94b5cc3cb0349b61",
       "licence": "MIT",
       "resume_fr": "trouve la cause racine d'un bug avant correction → évite les correctifs qui masquent le problème",
-      "note": 8,
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
       "risque_max_projet": "eleve",
@@ -30,14 +30,8 @@
         {
           "gravite": "moyen",
           "source": "juge",
-          "categorie": "execution",
-          "code": "En mode pipeline, le skill pousse automatiquement le correctif sur la branche courante et peut ouvrir une PR sans confirmation humaine"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Le handoff interactif invoque ce-commit-push-pr qui pousse toute la branche dès que trois conditions sont jugées remplies, appréciation laissée à l'agent"
+          "categorie": "consigne",
+          "code": "Des règles de packs déclarées dans le dépôt (compound.yaml) sont lues et doivent façonner le correctif : un contenu de pack malveillant peut orienter l'agent, même si le texte demande de ne pas obéir…"
         }
       ]
     },
@@ -90,8 +84,8 @@
       "repo": "EveryInc/compound-engineering-plugin",
       "chemin_skill": "skills/ce-code-review",
       "skill_md": "skills/ce-code-review/SKILL.md",
-      "sha_epingle": "bea80fcea450cae35de947d0e35494c80a62d81d",
-      "empreinte": "ace417b84d2cd3beaceb6308047dc52ef842c2cc2856ea291e07cfd7b1ff6387",
+      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+      "empreinte": "302a683cd0e3e7b02608acff092df4b52d7046012650f7bb1a325f2f940e1c3b",
       "licence": "MIT",
       "resume_fr": "relit un diff ou une PR pour bugs et régressions → évite les défauts avant fusion",
       "note": 9,
@@ -110,7 +104,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le SKILL.md présente l'invocation comme autorisation suffisante pour envoyer le code relu à un pair externe, sans nouvelle confirmation de l'utilisateur, ce qui transmet du code à un tiers."
+          "code": "Envoi du diff et des fichiers relus à un modèle pair externe via une route CLI (acpx) : des données de code quittent la machine, décidé par la seule invocation du skill."
         }
       ]
     },
@@ -185,11 +179,11 @@
       "repo": "bjgreenberg/senior-engineering-partner",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "ede4bc0a9b216c5d3e680b874e859fbcf21a6a7e",
-      "empreinte": "f4ce5769ffa0333ba0e9f3343d474cb42718b6de6a3c42e37676047a44a5aeab",
+      "sha_epingle": "e5903d303c46ff28db83ae3f54a7409cb1f5be2d",
+      "empreinte": "0fd4407099597caa777c7001c3e00e9526d61542913b6516295d01e9e78f6506",
       "licence": "Apache-2.0",
       "resume_fr": "relit, débogue et sécurise ton code en mode senior → moins de bugs et de failles",
-      "note": 8,
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "eleve",
       "risque_max_projet": "eleve",
@@ -313,10 +307,10 @@
       "repo": "addyosmani/agent-skills",
       "chemin_skill": "skills/debugging-and-error-recovery",
       "skill_md": "skills/debugging-and-error-recovery/SKILL.md",
-      "sha_epingle": "39b723ceebf81474d0557c1fecd01eddab585563",
-      "empreinte": "17007cc896fa895f3f51beb586100dfeb15f476cfbff2b1062547e4b3c547fe6",
+      "sha_epingle": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "empreinte": "14d5f75c61bf34cf2181ca0abffc2770b82842316c02b8005d1fca67d8c1d04c",
       "licence": "MIT",
-      "resume_fr": "te guide vers la cause racine avant toute correction → évite les bugs qui reviennent",
+      "resume_fr": "cherche la cause racine avant de corriger → évite de masquer un bug par un pansement",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
@@ -324,72 +318,38 @@
       "risques": []
     },
     {
-      "id": "alibaba/open-code-review/skills/open-code-review",
-      "nom": "open-code-review",
+      "id": "mattpocock/skills/skills/engineering/code-review",
+      "nom": "code-review",
       "place": "ajout",
-      "repo": "alibaba/open-code-review",
-      "chemin_skill": "skills/open-code-review",
-      "skill_md": "skills/open-code-review/SKILL.md",
-      "sha_epingle": "de86a3b8461833376ede9c1ad03cf267d9056432",
-      "empreinte": "b25b8e7a1a0b5533a1fa34e06c84b465ba742bf7545a7ed9c04bca4f519de6bd",
-      "licence": "Apache-2.0",
-      "resume_fr": "relit tes changements avec ton propre modèle → repère les bugs ligne par ligne",
+      "repo": "mattpocock/skills",
+      "chemin_skill": "skills/engineering/code-review",
+      "skill_md": "skills/engineering/code-review/SKILL.md",
+      "sha_epingle": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "empreinte": "4e26ce5c96ef2453171a7b6c04dc4daceb80588158dde2836d6d02651e4a0470",
+      "licence": "MIT",
+      "resume_fr": "revoit tes changements aux standards et à la spec → moins d'oublis avant fusion",
       "note": 9,
       "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/review_pr.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le mode natif envoie le diff et le contexte métier à un fournisseur LLM tiers configuré par l'utilisateur ; le skill ne le signale pas clairement comme une fuite de code potentielle."
-        },
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "destruction",
-          "code": "Le nettoyage du snapshot PR peut supprimer des modifications locales non poussées ; il dépend d'un consentement explicite, mais le risque reste élevé."
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
-      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
-      "nom": "ce-dogfood",
+      "id": "addyosmani/agent-skills/skills/browser-testing-with-devtools",
+      "nom": "browser-testing-with-devtools",
       "place": "ajout",
-      "repo": "EveryInc/compound-engineering-plugin",
-      "chemin_skill": "skills/ce-dogfood",
-      "skill_md": "skills/ce-dogfood/SKILL.md",
-      "sha_epingle": "8e5d1c87613f484a5bdfeacedf86a7aaaccfa264",
-      "empreinte": "c7368ede08c508fc8a6f74dcff48a398e10cbabad692f482a9041353a9eb0bad",
+      "repo": "addyosmani/agent-skills",
+      "chemin_skill": "skills/browser-testing-with-devtools",
+      "skill_md": "skills/browser-testing-with-devtools/SKILL.md",
+      "sha_epingle": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "empreinte": "51b944c541ee9e1fe6a2a299b113a29c68f6cd237dc80259799e7f0d280d2c31",
       "licence": "MIT",
-      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
+      "resume_fr": "teste ton app dans un vrai navigateur → repère erreurs console et lenteurs réseau",
       "note": 10,
       "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/packs-resolve.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Commits autonomes et corrections de code sur la branche active sans validation humaine intermédiaire ; à surveiller à l'exécution."
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
@@ -447,32 +407,70 @@
       "risques": []
     },
     {
-      "id": "alirezarezvani/claude-skills/engineering/skills/agent-regression-evals",
-      "nom": "agent-regression-evals",
+      "id": "alibaba/open-code-review/skills/open-code-review",
+      "nom": "open-code-review",
       "place": "ajout",
-      "repo": "alirezarezvani/claude-skills",
-      "chemin_skill": "engineering/skills/agent-regression-evals",
-      "skill_md": "engineering/skills/agent-regression-evals/SKILL.md",
-      "sha_epingle": "8f082544116fc0d014188e521ca40304cdfc86b0",
-      "empreinte": "5e56522eb121c6008fd2e9367c4ae9828058e4673a97f83ca71b0b33e17c4453",
+      "repo": "alibaba/open-code-review",
+      "chemin_skill": "skills/open-code-review",
+      "skill_md": "skills/open-code-review/SKILL.md",
+      "sha_epingle": "de86a3b8461833376ede9c1ad03cf267d9056432",
+      "empreinte": "b25b8e7a1a0b5533a1fa34e06c84b465ba742bf7545a7ed9c04bca4f519de6bd",
+      "licence": "Apache-2.0",
+      "resume_fr": "relit tes changements avec ton propre modèle → repère les bugs ligne par ligne",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/review_pr.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le mode natif envoie le diff et le contexte métier à un fournisseur LLM tiers configuré par l'utilisateur ; le skill ne le signale pas clairement comme une fuite de code potentielle."
+        },
+        {
+          "gravite": "eleve",
+          "source": "juge",
+          "categorie": "destruction",
+          "code": "Le nettoyage du snapshot PR peut supprimer des modifications locales non poussées ; il dépend d'un consentement explicite, mais le risque reste élevé."
+        }
+      ]
+    },
+    {
+      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
+      "nom": "ce-dogfood",
+      "place": "ajout",
+      "repo": "EveryInc/compound-engineering-plugin",
+      "chemin_skill": "skills/ce-dogfood",
+      "skill_md": "skills/ce-dogfood/SKILL.md",
+      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+      "empreinte": "26fa2b40ef5ee5c6f3b2a16e1f0395a725a72156fc7ae10f4b37d75a70188f93",
       "licence": "MIT",
-      "resume_fr": "compare chaque modification d'agent à la baseline par statistiques → évite les régressions invisibles",
-      "note": 10,
+      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
       "risque_max_projet": "eleve",
       "risques": [
         {
           "gravite": "moyen",
-          "source": "scan",
-          "code": "exécution dynamique de code"
-        },
-        {
-          "gravite": "moyen",
           "gravite_projet": "eleve",
           "source": "scan",
           "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/flake_detector.py, scripts/regression_gate.py, scripts/trajectory_checker.py"
+          "detail": "scripts/packs-resolve.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Commits et corrections automatiques sur la branche active sans validation humaine, y compris sur un checkout de l'utilisateur pour les branches non PR."
         }
       ]
     },
@@ -527,16 +525,16 @@
       ]
     },
     {
-      "id": "e2e-inc/e2e/.dev/skills/writing-pr",
-      "nom": "writing-pr",
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
+      "nom": "reviewing-ffmpeg-skill-changes",
       "place": "ajout",
-      "repo": "e2e-inc/e2e",
-      "chemin_skill": ".dev/skills/writing-pr",
-      "skill_md": ".dev/skills/writing-pr/SKILL.md",
-      "sha_epingle": "a071cfe91816486021083d34a173f517a007c558",
-      "empreinte": "af2650b164d76b8a4cf76021c365fe072963faf55f620cdd4ac5920c9216633c",
-      "licence": "Apache-2.0",
-      "resume_fr": "met à jour la PR après chaque push → évite les revues sur du code périmé",
+      "repo": "kajisho5/ffmpeg-skill",
+      "chemin_skill": ".claude/skills/code-review",
+      "skill_md": ".claude/skills/code-review/SKILL.md",
+      "sha_epingle": "6337b6e05274b99398f1fc12e6775323bbd527cf",
+      "empreinte": "50fc6f544e0b0b7011263fe92d94c90ed4a1827ceb02fd75d5c5f22e9790d571",
+      "licence": "MIT",
+      "resume_fr": "vérifie les affirmations des résultats JSON avant commit → évite les faux succès signalés à l'agent",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
@@ -561,45 +559,21 @@
       "risques": []
     },
     {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
-      "nom": "reviewing-ffmpeg-skill-changes",
+      "id": "e2e-inc/e2e/.dev/skills/writing-pr",
+      "nom": "writing-pr",
       "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/code-review",
-      "skill_md": ".claude/skills/code-review/SKILL.md",
-      "sha_epingle": "6337b6e05274b99398f1fc12e6775323bbd527cf",
-      "empreinte": "50fc6f544e0b0b7011263fe92d94c90ed4a1827ceb02fd75d5c5f22e9790d571",
-      "licence": "MIT",
-      "resume_fr": "vérifie les affirmations des résultats JSON avant commit → évite les faux succès signalés à l'agent",
+      "repo": "e2e-inc/e2e",
+      "chemin_skill": ".dev/skills/writing-pr",
+      "skill_md": ".dev/skills/writing-pr/SKILL.md",
+      "sha_epingle": "aaeca6b42d3f16538215088a89ae5aff3f334332",
+      "empreinte": "3655590dddb8ccccbe6a40a2f3ed47b700f22b3c290e8d847cec06c5d1176c79",
+      "licence": "Apache-2.0",
+      "resume_fr": "réécrit la description de PR après chaque push → évite un corps périmé",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
-    },
-    {
-      "id": "evalstate/fast-agent/examples/hf-toad-cards/skills/session-investigator",
-      "nom": "session-investigator",
-      "place": "ajout",
-      "repo": "evalstate/fast-agent",
-      "chemin_skill": "examples/hf-toad-cards/skills/session-investigator",
-      "skill_md": "examples/hf-toad-cards/skills/session-investigator/SKILL.md",
-      "sha_epingle": "d89956d84c2e04adbea6e480df33d41aad38b242",
-      "empreinte": "c108525b32f5d2389b23d118516d0c70486c0cd14ebd8886e57a59e459cd86d0",
-      "licence": "Apache-2.0",
-      "resume_fr": "diagnostique les sessions fast-agent interrompues et les boucles d'outils → repère vite la cause d'un plantage",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "destruction",
-          "code": "La procédure de troncature écrase history_dev.json via mv sans copie de sauvegarde ni avertissement, risque de perte de données de session"
-        }
-      ]
     }
   ]
 }

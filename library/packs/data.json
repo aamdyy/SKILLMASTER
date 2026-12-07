@@ -1,19 +1,18 @@
 {
   "type": "data",
-  "genere_le": "2026-11-30T17:22:29.422Z",
+  "genere_le": "2026-12-07T17:28:03.345Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
-  "reclasse": false,
+  "reclasse": true,
   "finalistes": [
+    "agents365-ai/drawio-skill/skills/drawio-skill",
     "anthropics/skills/skills/xlsx",
     "aws/agent-toolkit-for-aws/plugins/aws-data-analytics/skills/connecting-to-data-source",
-    "awslabs/agent-plugins/plugins/databases-on-aws/skills/dsql",
+    "c2g-dev/city2graph/skills/city2graph",
     "cloudflare/skills/skills/basin",
     "code-yeongyu/oh-my-openagent/packages/shared-skills/skills/data-scientist",
-    "data-goblin/power-bi-agentic-development/plugins/dashboards/skills/querying-fabric",
     "data-goblin/power-bi-agentic-development/plugins/etl/skills/using-duckdb",
-    "data-goblin/power-bi-agentic-development/plugins/fabric-cli/skills/fabric-cli",
     "datopian/portaljs/skills/portaljs-add-geo",
     "duckdb/duckdb-skills/skills/install-duckdb",
     "duckdb/duckdb-skills/skills/query",
@@ -22,6 +21,7 @@
     "jeffallan/claude-skills/plugin/skills/pandas-pro",
     "jeffallan/claude-skills/plugin/skills/sql-pro",
     "k-dense-ai/scientific-agent-skills/skills/scientific-visualization",
+    "mahanaicoach/google-maps-scraper-kit/.claude/skills/google-maps-scraper",
     "microsoft/dataverse-skills/.github/plugins/dataverse/skills/dv-query",
     "monte-carlo-data/mc-agent-toolkit/skills/generate-validation-notebook",
     "nvidia/skills/skills/accelerated-computing-cudf",
@@ -33,24 +33,62 @@
     "zebbern/claude-code-guide/skills/sql-insight"
   ],
   "changements": [],
-  "ecartes": [],
+  "ecartes": [
+    {
+      "nom": "using-duckdb",
+      "raison": "Spécifique à Fabric/OneLake et Azure, data warehouse cloud absent de sa stack."
+    },
+    {
+      "nom": "accelerated-computing-cudf",
+      "raison": "Exige GPU NVIDIA et dask-cuDF, calcul distribué absent de sa stack."
+    },
+    {
+      "nom": "basin",
+      "raison": "Iceberg et SQL distribué sur R2, data warehouse cloud absent de sa stack."
+    },
+    {
+      "nom": "bigtable-basics",
+      "raison": "Bigtable est une base cloud Google hors de sa stack."
+    },
+    {
+      "nom": "generate-validation-notebook",
+      "raison": "Cible dbt et entrepôts cloud (Snowflake, BigQuery), hors stack."
+    },
+    {
+      "nom": "connecting-to-data-source",
+      "raison": "Connexions AWS Glue vers Snowflake, BigQuery, Redshift : entrepôts cloud absents."
+    },
+    {
+      "nom": "dv-query",
+      "raison": "Spécifique à Dataverse de Microsoft, hors stack."
+    },
+    {
+      "nom": "deepchat-data-import",
+      "raison": "Ne vaut que pour les données du produit DeepChat."
+    },
+    {
+      "nom": "google-maps-scraper",
+      "raison": "Scraping de prospects Google Maps, sans rapport avec sa stack data."
+    }
+  ],
   "stabilite": {
-    "tirages": 0,
-    "note": "classement Sonnet indisponible pour ce pack"
+    "tirages": 2,
+    "meme_composition_sans_tenants": true,
+    "raison_tirage_1": "La tête du pack reste pandas, DuckDB, matplotlib et l'analyse de données, qui correspondent directement à sa stack Python et SQL local."
   },
   "recommandes": [
     {
       "id": "jeffallan/claude-skills/plugin/skills/pandas-pro",
       "nom": "pandas-pro",
       "repo": "Jeffallan/claude-skills",
-      "resume_fr": "règles pandas pour nettoyer, joindre et agréger → évite les boucles lentes et les erreurs silencieuses",
+      "resume_fr": "manipule, nettoie et agrège tes DataFrames pandas → traitements plus rapides, moins de mémoire",
       "note": 8,
       "pertinence": 6,
       "score_pack": 7.2,
       "note_juge": 8,
       "modele": "haiku",
       "risque_max": "info",
-      "raison": "Déclenchement précis et code concret, mais contenu en grande partie connu de Claude. Quelques usages dépréciés (errors=ignore) et annexes tronquées. Pas de risque de sécurité nouveau."
+      "raison": "Déclenchement précis et périmètre net. Exemples concrets et vérifiables, mais contenu largement connu de Claude. Quelques défauts (errors='ignore' déprécié, transform('rank') douteux). Note : 8/10."
     },
     {
       "id": "jeffallan/claude-skills/plugin/skills/sql-pro",
@@ -185,19 +223,6 @@
       "raison": "Skill officiel, ciblé et précis : déclencheurs explicites et exclusions, pièges openpyxl et fonctions _xlfn, recalcul via recalc.py. Non noté pour les scripts, non relus ici. Police et couleurs imposées par défaut."
     },
     {
-      "id": "datopian/portaljs/skills/portaljs-add-geo",
-      "nom": "portaljs-add-geo",
-      "repo": "datopian/portaljs",
-      "resume_fr": "convertit un fichier géo en carte et requêtes spatiales → portail prêt sans serveur",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Pipeline géo précis et vérifiable (commandes ogr2ogr, tippecanoe, duckdb, pièges RFC7946 et Hilbert, seuils de taille). Retiré : workflow principal externe non fourni, annexe tronquée, pipeline qui publie les données."
-    },
-    {
       "id": "huggingface/skills/skills/huggingface-trackio",
       "nom": "huggingface-trackio",
       "repo": "huggingface/skills",
@@ -211,17 +236,43 @@
       "raison": "Skill officiel Hugging Face, ciblé et déclencheur précis, avec API et commandes CLI exactes. Note amputée par des annexes tronquées et un exemple avec variable non définie."
     },
     {
-      "id": "thinkinaixyz/deepchat/.agents/skills/deepchat-data-import",
-      "nom": "deepchat-data-import",
-      "repo": "ThinkInAIXYZ/deepchat",
-      "resume_fr": "guide l'import des données DeepChat → évite de corrompre ou exposer clés et historiques",
+      "id": "datopian/portaljs/skills/portaljs-add-geo",
+      "nom": "portaljs-add-geo",
+      "repo": "datopian/portaljs",
+      "resume_fr": "convertit un fichier géo en carte et requêtes spatiales → portail prêt sans serveur",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Pipeline géo précis et vérifiable (commandes ogr2ogr, tippecanoe, duckdb, pièges RFC7946 et Hilbert, seuils de taille). Retiré : workflow principal externe non fourni, annexe tronquée, pipeline qui publie les données."
+    },
+    {
+      "id": "c2g-dev/city2graph/skills/city2graph",
+      "nom": "city2graph",
+      "repo": "c2g-dev/city2graph",
+      "resume_fr": "calcule isochrones et accès aux équipements sur réseaux urbains → analyses d'accessibilité reproductibles",
+      "note": 10,
+      "pertinence": 6,
+      "score_pack": 8.4,
+      "note_juge": 10,
+      "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et savoir-faire spécifique (schéma, SQLCipher, bindings Dim, backups, garde-fous de lecture). Annexes tronquées et exemple Electron incohérent (undefined vs null), d'où qualité 1."
+      "raison": "Déclenchement précis, périmètre net (graphes spatiaux urbains). Pièges réels listés, API versionnée, exemples exécutables. Annexes manquantes ou tronquées : confiance moyenne."
+    },
+    {
+      "id": "agents365-ai/drawio-skill/skills/drawio-skill",
+      "nom": "drawio-skill",
+      "repo": "Agents365-ai/drawio-skill",
+      "resume_fr": "crée des diagrammes draw.io éditables depuis du code → évite les images figées à refaire",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill très riche et précis, avec commandes exactes, pièges d'export et annexes détaillées. Périmètre large (plusieurs workflows), scripts lancés localement. Annexe tronquée et scripts non fournis."
     },
     {
       "id": "nvidia/skills/skills/kumo-graph-visualization",
@@ -237,6 +288,45 @@
       "raison": "Skill officiel NVIDIA, ciblé sur Graph.visualize de Kumo, avec limites connues (30 tables, pas d'auto-relations) et code exact. Dépendances à des fichiers non fournis et build #134 non documenté : qualité réduite."
     },
     {
+      "id": "data-goblin/power-bi-agentic-development/plugins/dashboards/skills/querying-fabric",
+      "nom": "querying-fabric",
+      "repo": "data-goblin/power-bi-agentic-development",
+      "resume_fr": "réutilise les mesures du modèle sémantique → chiffres identiques à tes rapports Power BI",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill ciblé, précis et concret : règles de réutilisation des mesures, contrat KPI, patterns DAX testables et lint. Note limitée par des annexes tronquées et deux références non fournies, et quelques incohérences de règles."
+    },
+    {
+      "id": "data-goblin/power-bi-agentic-development/plugins/fabric-cli/skills/fabric-cli",
+      "nom": "fabric-cli",
+      "repo": "data-goblin/power-bi-agentic-development",
+      "resume_fr": "estime le coût en CU avant chaque opération Fabric → évite de saturer ta capacité",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill ciblé Fabric, déclenchement précis, commandes exactes et garde-fous de coût en CU. Note réduite : SKILL.md tronqué (24 000 sur 39 804 caractères) et plusieurs annexes ou scripts absents."
+    },
+    {
+      "id": "awslabs/agent-plugins/plugins/databases-on-aws/skills/dsql",
+      "nom": "dsql",
+      "repo": "awslabs/agent-plugins",
+      "resume_fr": "connaît les limites et codes d'erreur DSQL cachés → évite les surprises de quotas",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "moyen",
+      "raison": "Skill officiel AWS, ciblé sur un seul produit, avec déclencheurs précis, limites et codes SQLSTATE spécifiques et commandes concrètes. Note amputée par la troncature de SKILL.md et des annexes."
+    },
+    {
       "id": "duckdb/duckdb-skills/skills/spatial",
       "nom": "spatial",
       "repo": "duckdb/duckdb-skills",
@@ -248,58 +338,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis et pièges réels bien documentés (POINT_2D, geometry_always_xy, bbox pushdown). Commandes concrètes. Retenue : release Overture figée à 2026-03-18.0 et annexes vues partiellement."
-    },
-    {
-      "id": "astronomer/agents/skills/airflow",
-      "nom": "airflow",
-      "repo": "astronomer/agents",
-      "resume_fr": "lance, relance et diagnostique tes DAG Airflow → moins de temps perdu sur les échecs",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill d'Astronomer, ciblé sur les opérations Airflow avec des commandes `af` exactes et des garde-fous (dry-run avant discover). Note amputée : routes vers des skills frères et un hook absents."
-    },
-    {
-      "id": "astronomer/agents/skills/airflow-state-store",
-      "nom": "airflow-state-store",
-      "repo": "astronomer/agents",
-      "resume_fr": "garde l'état des tâches entre relances → évite de relancer un job depuis zéro",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et savoir-faire réel (AIP-103, pièges submit+poll, anti-patterns Variable/XCom). Exemples concrets et vérifiables. Note amputée : SKILL.md tronqué en fin de checklist."
-    },
-    {
-      "id": "googlecloudplatform/data-agent-kit-plugin/skills/building-data-apps",
-      "nom": "building-data-apps",
-      "repo": "GoogleCloudPlatform/data-agent-kit-plugin",
-      "resume_fr": "crée dashboards data GCP en React ou Streamlit → évite les choix visuels inventés",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et périmètre net (dashboards GCP). Pièges BigQuery et streaming SSE utiles. Note bridée par un style visuel imposé, des MUST nombreux et des exemples absents."
-    },
-    {
-      "id": "dynatrace/dynatrace-for-ai/skills/dt-app-notebooks",
-      "nom": "dt-app-notebooks",
-      "repo": "Dynatrace/dynatrace-for-ai",
-      "resume_fr": "crée et modifie tes notebooks Dynatrace, requêtes DQL validées → évite les requêtes inventées",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill ciblé et précis : workflow dtctl en étapes, règles de mise à jour (relire avant d'écrire), types de visualisation et pièges réels. Note amputée par une annexe tronquée, un JSON commenté invalide et des assets absents."
     }
   ]
 }

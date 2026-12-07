@@ -1,11 +1,12 @@
 {
   "type": "outillage-claude-code",
-  "genere_le": "2026-11-30T17:23:17.499Z",
+  "genere_le": "2026-12-07T17:28:41.912Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
   "reclasse": true,
   "finalistes": [
+    "amelnagdy/delegate-skills/skills/claude-delegate",
     "anthropics/claude-cookbooks/.claude/skills/cookbook-audit",
     "anthropics/claude-plugins-official/plugins/champion-kit/skills/routines",
     "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
@@ -22,59 +23,65 @@
     "chromedevtools/chrome-devtools-mcp/skills/troubleshooting",
     "eigenwise/atomic-agents/claude-plugin/atomic-agents/skills/troubleshoot",
     "epicgames/unreal-engine-skills-for-claude-code-plugin/skills/create-toolset",
-    "erkamyaman/rust-anything/skills/rust-anything",
+    "erkamyaman/safe-anything/skills/safe-anything",
     "github/awesome-copilot/skills/dotnet-mcp-builder",
     "juliusbrussee/caveman/skills/caveman-compress",
     "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
-    "mattpocock/skills/skills/engineering/code-review",
     "mukul975/anthropic-cybersecurity-skills/skills/auditing-mcp-servers-for-tool-poisoning",
     "nvidia/skillevaluator/skills/skillevaluator",
     "openai/codex-plugin-cc/plugins/codex/skills/gpt-5-4-prompting",
     "virgiliojr94/book-to-skill/book-to-skill"
   ],
-  "changements": [],
-  "ecartes": [
+  "changements": [
     {
-      "nom": "gh-pr-review",
-      "raison": "Spécifique au dépôt Cherry Studio, inutilisable ailleurs."
+      "entrant": "skillevaluator",
+      "sortant": "build-mcpb",
+      "raison": "SkillEvaluator valide et mesure n'importe quel SKILL.md (validation, evals, CI), quelle que soit la techno. build-mcpb ne sert que pour empaqueter un serveur MCP local.",
+      "entrant_id": "nvidia/skillevaluator/skills/skillevaluator",
+      "sortant_id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb"
     },
     {
-      "nom": "rust-anything",
-      "raison": "Rust absent de la stack."
+      "entrant": "safe-anything",
+      "sortant": "code-review",
+      "raison": "plus éligible pour ce type ou absent de la sélection",
+      "entrant_id": "erkamyaman/safe-anything/skills/safe-anything",
+      "sortant_id": "mattpocock/skills/skills/engineering/code-review"
+    }
+  ],
+  "ecartes": [
+    {
+      "nom": "dotnet-mcp-builder",
+      "raison": "Serveurs MCP en C#/.NET, hors de sa stack."
     },
     {
       "nom": "create-toolset",
-      "raison": "Spécifique à Unreal Engine, absent de la stack."
+      "raison": "Spécifique à Unreal Engine, absent de sa stack."
     },
     {
       "nom": "troubleshoot",
       "raison": "Ne vaut que pour le framework Atomic Agents."
     },
     {
-      "nom": "dotnet-mcp-builder",
-      "raison": ".NET/C# absent de la stack."
-    },
-    {
-      "nom": "cookbook-audit",
-      "raison": "Ne vaut que pour les notebooks du Cookbook Anthropic."
+      "nom": "gh-pr-review",
+      "raison": "Règles propres au dépôt Cherry Studio."
     },
     {
       "nom": "troubleshooting",
       "raison": "Ne vaut que pour Chrome DevTools MCP."
     },
     {
-      "nom": "gpt-5-4-prompting",
-      "raison": "Ne vaut que pour Codex/GPT-5.4."
+      "nom": "cookbook-audit",
+      "raison": "Réservé aux notebooks du Cookbook Anthropic."
     },
     {
-      "nom": "book-to-skill",
-      "raison": "Conversion de livres en skills, hors méthode générale"
+      "nom": "gpt-5-4-prompting",
+      "raison": "Ne vaut que pour Codex/GPT-5.4."
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "Le code-review et le skill-creator servent quelle que soit la techno (relecture, tests de skills), alors que les skills MCP et plugins sont plus ciblés."
+    "meme_composition_sans_tenants": false,
+    "raison_tirage_1": "Le pack est mené par ce qui sert à créer, tester et évaluer des skills et des serveurs MCP, quelle que soit la techno, et non par les outils liés à un produit précis."
   },
   "recommandes": [
     {
@@ -107,40 +114,27 @@
       "id": "anthropics/skills/skills/claude-api",
       "nom": "claude-api",
       "repo": "anthropics/skills",
-      "resume_fr": "te donne les bons modèles et paramètres de l'API Claude → évite le code daté",
-      "note": 8,
-      "pertinence": 4,
-      "score_pack": 6.4,
-      "note_juge": 8,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Skill officiel d'Anthropic, très précis : exemples concrets, pièges de dérive d'API bien signalés. Déclenchement trop large et périmètre fourre-tout. Seuls 23 % du SKILL.md sont lus : confiance basse."
-    },
-    {
-      "id": "mattpocock/skills/skills/engineering/code-review",
-      "nom": "code-review",
-      "repo": "mattpocock/skills",
-      "resume_fr": "revoit les changements contre les standards du repo et la spec → repère écarts et hors-périmètre",
+      "resume_fr": "te donne modèles, tarifs et SDK Anthropic à jour → évite le code inventé de mémoire",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et processus concret (vérification du ref, diff à trois points). Baseline de code smells de Fowler bien intégrée, avec règles de priorité. Note réduite par la dépendance à /setup-matt-pocock-skills et une annexe absente."
+      "risque_max": "moyen",
+      "raison": "Déclenchement très précis et savoir-faire récent (dérives d'API 2026, thinking adaptatif, versions d'outils, exemples cURL vérifiables). Note amputée : SKILL.md tronqué à 24 000 car. sur 114 951, annexes manquantes, texte très long."
     },
     {
-      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
-      "nom": "build-mcpb",
-      "repo": "anthropics/claude-plugins-official",
-      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
+      "id": "nvidia/skillevaluator/skills/skillevaluator",
+      "nom": "skillevaluator",
+      "repo": "NVIDIA/SkillEvaluator",
+      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
       "note": 10,
-      "pertinence": 6,
-      "score_pack": 8.4,
+      "pertinence": 4,
+      "score_pack": 7.6,
       "note_juge": 10,
       "modele": "haiku",
-      "risque_max": "info",
-      "raison": "Skill officiel, ciblé sur MCPB, avec pièges réels (pas d'auto-préfixe d'env, pas de sandbox, validation de chemins), commandes exactes et déclencheurs clairs. Annexes tronquées à la fin."
+      "risque_max": "moyen",
+      "raison": "Déclenchement précis, commandes, flags, seuils et codes de sortie concrets, périmètre net sur l'évaluation de skills. Dense mais cohérent. Annexes Tier 3 manquantes pour la note maximale."
     },
     {
       "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server",
@@ -180,21 +174,34 @@
       "modele": "haiku",
       "risque_max": null,
       "raison": "Skill officiel ciblé sur les plugins Claude Code, avec règles concrètes (emplacement du manifeste, chemins relatifs, ${CLAUDE_PLUGIN_ROOT}). Défauts : contradiction redémarrage, name « Skill Name », annexe manifest-reference tronquée."
+    },
+    {
+      "id": "erkamyaman/safe-anything/skills/safe-anything",
+      "nom": "safe-anything",
+      "repo": "erkamyaman/safe-anything",
+      "resume_fr": "audite ton dépôt pour failles, secrets, agents IA → repère les risques avant release",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Déclenchement précis et procédure claire (codes de sortie, faux positifs, rotation des secrets). Valeur surtout liée à l'outil lui-même ; le reste est une méthode de revue standard. Pas de contenu pour un autre agent."
     }
   ],
   "ajouts": [
     {
-      "id": "nvidia/skillevaluator/skills/skillevaluator",
-      "nom": "skillevaluator",
-      "repo": "NVIDIA/SkillEvaluator",
-      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
+      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
+      "nom": "build-mcpb",
+      "repo": "anthropics/claude-plugins-official",
+      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
       "note": 10,
-      "pertinence": 4,
-      "score_pack": 7.6,
+      "pertinence": 6,
+      "score_pack": 8.4,
       "note_juge": 10,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclencheurs précis, commandes et codes de sortie exacts, pièges réels (publication_status, NO SCORE, INCONCLUSIVE). Annexes présentes et cohérentes. Plusieurs références citées ne sont pas fournies."
+      "risque_max": "info",
+      "raison": "Skill officiel, ciblé sur MCPB, avec pièges réels (pas d'auto-préfixe d'env, pas de sandbox, validation de chemins), commandes exactes et déclencheurs clairs. Annexes tronquées à la fin."
     },
     {
       "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
@@ -208,6 +215,19 @@
       "modele": "haiku",
       "risque_max": null,
       "raison": "Pièges réels et concrets (stdout ignoré sur code non nul, collision server.py/server/, blocage de l'event loop, sampling). Périmètre un peu large et exemples incomplets (imports manquants, _validate non défini)."
+    },
+    {
+      "id": "amelnagdy/delegate-skills/skills/claude-delegate",
+      "nom": "claude-delegate",
+      "repo": "amElnagdy/delegate-skills",
+      "resume_fr": "délègue l'implémentation à Claude Code puis relit le diff → code vérifié avant commit",
+      "note": 10,
+      "pertinence": 4,
+      "score_pack": 7.6,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Déclenchement très précis (délégation explicite seulement), flags, profils de permission et pièges réels documentés. Script relay.mjs et annexes tronquées non vérifiables entièrement; note limitée à ces parties."
     },
     {
       "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
@@ -288,6 +308,19 @@
       "raison": "Déclenchement et garde-fous précis (sorties, pas d'écriture, connecteurs limités). Flux guidé long et répétitif, renvoie à une commande /champion-kit:maturity absente du dépôt fourni. Notation sur 10 : 9."
     },
     {
+      "id": "virgiliojr94/book-to-skill/book-to-skill",
+      "nom": "book-to-skill",
+      "repo": "virgiliojr94/book-to-skill",
+      "resume_fr": "transforme un livre en skill réutilisable → applique les cadres de l'auteur à tes projets",
+      "note": 9,
+      "pertinence": 4,
+      "score_pack": 7,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "eleve",
+      "raison": "Déclenchement et étapes précis, scripts et garde-fous concrets (sanitisation, fingerprints). Note freinée par la troncature de SKILL.md (24000/31646) et des annexes, et par une liste de racines dupliquée."
+    },
+    {
       "id": "nanocoai/nanoclaw/.claude/skills/add-codex",
       "nom": "add-codex",
       "repo": "nanocoai/nanoclaw",
@@ -312,32 +345,6 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Procédure d'installation très précise et vérifiable (commandes, tests, contrats, versions de seam), spécifique à NanoClaw. Note limitée par les fichiers payload non fournis à la revue et une densité élevée."
-    },
-    {
-      "id": "alirezarezvani/claude-skills/engineering/skills/mcp-oauth-triage",
-      "nom": "mcp-oauth-triage",
-      "repo": "alirezarezvani/claude-skills",
-      "resume_fr": "classe la panne d'un connecteur OAuth MCP → évite de corriger le mauvais défaut",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et savoir-faire réel (cinq classes de pannes OAuth, pièges de refresh, rotation). Commandes et codes de sortie concrets. Léger défaut : incohérences d'exemples et annexe tronquée."
-    },
-    {
-      "id": "nvidia/skillspector/skills/skill-inspector",
-      "nom": "skill-inspector",
-      "repo": "NVIDIA/SkillSpector",
-      "resume_fr": "te dit si un skill est sûr avant installation → évite les installations dangereuses",
-      "note": 9,
-      "pertinence": 4,
-      "score_pack": 7,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et procédure de revue très concrète (épinglage de tag/commit, pièges PowerShell, règles de verdict). Note réduite par la longueur et les répétitions, et par des dépendances non fournies."
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "type": "app-expo",
-  "genere_le": "2026-11-30T17:21:54.671Z",
+  "genere_le": "2026-12-07T17:26:49.622Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
-  "reclasse": true,
+  "reclasse": false,
   "finalistes": [
     "callstackincubator/agent-skills/skills/react-native-tv-best-practices",
     "callstackincubator/agent-skills/skills/upgrading-react-native",
@@ -35,9 +35,8 @@
   "changements": [],
   "ecartes": [],
   "stabilite": {
-    "tirages": 3,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "La tête du pack reste formée des skills génériques Expo et React Native (performance, navigation, UI native, animation, livraison EAS), et aucun challenger n'est nettement meilleur qu'un tenant."
+    "tirages": 0,
+    "note": "classement Sonnet indisponible pour ce pack"
   },
   "recommandes": [
     {
@@ -122,14 +121,14 @@
       "id": "expo/skills/plugins/expo/skills/expo-overview",
       "nom": "expo-overview",
       "repo": "expo/skills",
-      "resume_fr": "point d'entrée pour Expo et EAS → te guide vers le bon skill selon ton objectif",
-      "note": 9,
+      "resume_fr": "route tes tâches Expo et EAS → évite de deviner la mauvaise procédure",
+      "note": 10,
       "pertinence": 8,
-      "score_pack": 8.6,
-      "note_juge": 9,
+      "score_pack": 9.2,
+      "note_juge": 10,
       "modele": "haiku",
-      "risque_max": "eleve",
-      "raison": "Déclenchement très précis et carte des skills complète, règles SDK et CLI concrètes. Note amputée par la dépendance à un agent CLI expérimental lancé via npx @latest non épinglé et par les leaf skills non fournis."
+      "risque_max": null,
+      "raison": "Routeur officiel et précis : déclenchement net, commandes exactes (agent-cli, eas-cli), règles SDK et carte des skills bien structurées. Pas de style imposé. Note limitée par les skills feuilles absents."
     },
     {
       "id": "expo/skills/plugins/expo/skills/expo-animation",
@@ -163,14 +162,14 @@
       "id": "expo/skills/plugins/expo/skills/expo-examples",
       "nom": "expo-examples",
       "repo": "expo/skills",
-      "resume_fr": "te donne le modèle officiel Expo pour chaque intégration → évite de réinventer la config",
-      "note": 10,
+      "resume_fr": "te donne le pattern officiel Expo pour une intégration → évite de bricoler, versions à jour",
+      "note": 9,
       "pertinence": 10,
-      "score_pack": 10,
-      "note_juge": 10,
+      "score_pack": 9.4,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill officiel ciblé : déclenchement précis, vérification meta.json (alias, dépréciés), commandes exactes, alignement de versions via le CLI. Léger bémol : catalogue instantané et commande npx non épinglée."
+      "raison": "Skill officiel Expo, déclenchement précis, workflow vérifiable (gh api, meta.json pour alias et dépréciations, merge non destructif). Note qualité réduite par le catalogue annexe qui dérive et l'absence de openai.yaml relu."
     },
     {
       "id": "suleimanodetoro/skills/skills/engineer-react-native",

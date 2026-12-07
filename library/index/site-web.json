@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-11-30T17:23:45.921Z",
+  "genere_le": "2026-12-07T17:29:09.292Z",
   "type": "site-web",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -28,11 +28,11 @@
       "repo": "GoogleChrome/modern-web-guidance",
       "chemin_skill": "skills/modern-web-guidance",
       "skill_md": "skills/modern-web-guidance/SKILL.md",
-      "sha_epingle": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
-      "empreinte": "d97b13cee4915ee82868e1be889dbb7221b553dd3b7832c42108e104d182ed87",
+      "sha_epingle": "583b65a74d801452949eee62242c1e432b804b1e",
+      "empreinte": "67a36dfd1128ae5f4f778df7da4dc6a118d2b5f8eb541b9a76e448f888c6098d",
       "licence": "Apache-2.0",
-      "resume_fr": "consulte les bonnes pratiques web avant ton HTML, CSS ou JS → évite les API obsolètes",
-      "note": 8,
+      "resume_fr": "consulte les bonnes pratiques web actuelles avant ton code front → évite les API obsolètes",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
       "risque_max_projet": "moyen",
@@ -41,13 +41,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Exécution via « npx -y modern-web-guidance@latest » : paquet npm distant non épinglé, qui peut changer à tout moment"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Demande d'autorisation réseau proactive et allowlisting large de npx, à élargir avec prudence"
+          "code": "Exécution au runtime de paquets npm distants via « npx -y modern-web-guidance@latest » (version non épinglée), donc exécution de code non vérifié à chaque appel."
         }
       ]
     },
@@ -126,10 +120,10 @@
       "repo": "AgriciDaniel/claude-seo",
       "chemin_skill": "skills/seo-drift",
       "skill_md": "skills/seo-drift/SKILL.md",
-      "sha_epingle": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
-      "empreinte": "a2ae8ad397ce79be08dff600a928e5d35f2cd87a1b09e7426f4b97262a37fa15",
+      "sha_epingle": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "empreinte": "8c73bbc287c1840577601f76f0ed2c93896ae7d5744dfa5d3b6e1a09287bf16d",
       "licence": "MIT",
-      "resume_fr": "compare tes balises SEO à une référence → repère les régressions après chaque déploiement",
+      "resume_fr": "compare tes pages SEO après chaque déploiement → évite de perdre du trafic sans le savoir",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
@@ -139,7 +133,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "La mesure CWV envoie l'URL surveillée à un service tiers (API PageSpeed) sans avertissement explicite dans le skill."
+          "code": "L'URL surveillée est transmise à l'API PageSpeed (service tiers) lors de la capture CWV, sauf si --skip-cwv est utilisé."
         }
       ]
     },
@@ -200,45 +194,22 @@
       "repo": "Jeffallan/claude-skills",
       "chemin_skill": "plugin/skills/nextjs-developer",
       "skill_md": "plugin/skills/nextjs-developer/SKILL.md",
-      "sha_epingle": "1a775596d759afe95f8da46408972bc551af38b5",
-      "empreinte": "294277ea52fe43acf1856b115bb7794f35e6342c5ff62b18c9803d601fa5c132",
+      "sha_epingle": "a18b83dc75227e1900e1cdd450d5834dd6cf7e9f",
+      "empreinte": "e3ec0a305113a88ff8f53bc9d3d79181a4d5e05dc61e0db57d97b75b089fec66",
       "licence": "MIT",
-      "resume_fr": "configure le App Router Next.js avec loading et error → évite les écrans blancs",
-      "note": 7,
+      "resume_fr": "te guide sur App Router et Server Components → moins de JavaScript client, pages plus rapides",
+      "note": 8,
       "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
+      "risque_max": "info",
+      "risque_max_projet": "info",
       "risques": [
         {
-          "gravite": "eleve",
+          "gravite": "info",
           "source": "juge",
-          "categorie": "destruction",
-          "code": "Exemple de route /api/revalidate sans authentification : n'importe qui peut purger le cache"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "vercel.json avec Access-Control-Allow-Origin en wildcard '*' présenté comme modèle, pouvant exposer des API authentifiées"
+          "categorie": "autre",
+          "code": "Exemple vercel.json qui place Access-Control-Allow-Origin: * sur /api/* : un modèle copié tel quel expose l'API à toute origine."
         }
       ]
-    },
-    {
-      "id": "vercel-labs/agent-skills/skills/react-view-transitions",
-      "nom": "vercel-react-view-transitions",
-      "place": "ajout",
-      "repo": "vercel-labs/agent-skills",
-      "chemin_skill": "skills/react-view-transitions",
-      "skill_md": "skills/react-view-transitions/SKILL.md",
-      "sha_epingle": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
-      "empreinte": "db29b9129cbcfed942aa1154b723064242ee959d1689836a72c73fc7325b6ef2",
-      "licence": null,
-      "resume_fr": "implémente les transitions natives entre pages et états React → animations fluides sans bibliothèque tierce",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
     },
     {
       "id": "emilkowalski/skills/skills/mobile-native",
@@ -253,6 +224,23 @@
       "resume_fr": "corrige les défauts mobiles (survol collant, zoom, encoche) → l'app paraît installée, pas embarquée",
       "note": 9,
       "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "vercel-labs/agent-skills/skills/react-view-transitions",
+      "nom": "vercel-react-view-transitions",
+      "place": "ajout",
+      "repo": "vercel-labs/agent-skills",
+      "chemin_skill": "skills/react-view-transitions",
+      "skill_md": "skills/react-view-transitions/SKILL.md",
+      "sha_epingle": "1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62",
+      "empreinte": "db29b9129cbcfed942aa1154b723064242ee959d1689836a72c73fc7325b6ef2",
+      "licence": null,
+      "resume_fr": "implémente les transitions natives entre pages et états React → animations fluides sans bibliothèque tierce",
+      "note": 9,
+      "editeur_confiance": true,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
@@ -292,23 +280,6 @@
       "risques": []
     },
     {
-      "id": "emilkowalski/skills/skills/ask-sonner",
-      "nom": "ask-sonner",
-      "place": "ajout",
-      "repo": "emilkowalski/skills",
-      "chemin_skill": "skills/ask-sonner",
-      "skill_md": "skills/ask-sonner/SKILL.md",
-      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
-      "empreinte": "c377d25188f4c27a811fc6379674736522dac5f5295d02d622e1d5f41f37f0f3",
-      "licence": "MIT",
-      "resume_fr": "guide Sonner, de l'installation au dépannage → évite les toasts invisibles, doublons et styles perdus",
-      "note": 10,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
       "id": "supabase/agent-skills/skills/supabase",
       "nom": "supabase",
       "place": "ajout",
@@ -320,6 +291,47 @@
       "licence": "MIT",
       "resume_fr": "vérifie RLS, auth et migrations Supabase → évite failles de sécurité et erreurs de données",
       "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "cloudflare/skills/skills/frameworks-on-cloudflare",
+      "nom": "frameworks-on-cloudflare",
+      "place": "ajout",
+      "repo": "cloudflare/skills",
+      "chemin_skill": "skills/frameworks-on-cloudflare",
+      "skill_md": "skills/frameworks-on-cloudflare/SKILL.md",
+      "sha_epingle": "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "empreinte": "f7f6419550039bb96fdb346d35852233d94cdf3fa0e044db67b43b6effb8d8f2",
+      "licence": "Apache-2.0",
+      "resume_fr": "guide le déploiement de ton framework sur Workers → évite les erreurs de configuration Pages",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le retour d'expérience crée une issue publique via gh ; le garde-fou d'approbation utilisateur et la liste de données sensibles sont présents mais dépendent de l'agent."
+        }
+      ]
+    },
+    {
+      "id": "emilkowalski/skills/skills/ask-sonner",
+      "nom": "ask-sonner",
+      "place": "ajout",
+      "repo": "emilkowalski/skills",
+      "chemin_skill": "skills/ask-sonner",
+      "skill_md": "skills/ask-sonner/SKILL.md",
+      "sha_epingle": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "empreinte": "c377d25188f4c27a811fc6379674736522dac5f5295d02d622e1d5f41f37f0f3",
+      "licence": "MIT",
+      "resume_fr": "guide Sonner, de l'installation au dépannage → évite les toasts invisibles, doublons et styles perdus",
+      "note": 10,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
@@ -363,81 +375,45 @@
       ]
     },
     {
-      "id": "cloudai-x/threejs-skills/skills/threejs-react-three-fiber",
-      "nom": "threejs-react-three-fiber",
+      "id": "elementalsouls/claude-bughunter/skills/hunt-nextjs",
+      "nom": "hunt-nextjs",
       "place": "ajout",
-      "repo": "CloudAI-X/threejs-skills",
-      "chemin_skill": "skills/threejs-react-three-fiber",
-      "skill_md": "skills/threejs-react-three-fiber/SKILL.md",
-      "sha_epingle": "0e181866f095b5f06d005133876e926515390d95",
-      "empreinte": "26b3048cec76a6ebbee2aab674cfa5feb3da6faeb3341ebc29d03610672e849d",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "chemin_skill": "skills/hunt-nextjs",
+      "skill_md": "skills/hunt-nextjs/SKILL.md",
+      "sha_epingle": "a7e73914e6e7eba98f39721df53d76629b9bed23",
+      "empreinte": "799f71fa4e78dbc278f59e4f147d7bf47854e1522734186f793bc1c84571ce56",
       "licence": "MIT",
-      "resume_fr": "construit des scènes three.js en JSX React → scènes 3D React plus simples à maintenir",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "cloudai-x/threejs-skills/skills/threejs-asset-pipeline",
-      "nom": "threejs-asset-pipeline",
-      "place": "ajout",
-      "repo": "CloudAI-X/threejs-skills",
-      "chemin_skill": "skills/threejs-asset-pipeline",
-      "skill_md": "skills/threejs-asset-pipeline/SKILL.md",
-      "sha_epingle": "0e181866f095b5f06d005133876e926515390d95",
-      "empreinte": "5d62679d8055c59632758f8598104d0555e74cb3a35504446b6212e78576fe9b",
-      "licence": "MIT",
-      "resume_fr": "compresse les modèles 3D glTF pour three.js → chargement web plus léger et rapide",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "cloudflare/skills/skills/turnstile-spin",
-      "nom": "turnstile-spin",
-      "place": "ajout",
-      "repo": "cloudflare/skills",
-      "chemin_skill": "skills/turnstile-spin",
-      "skill_md": "skills/turnstile-spin/SKILL.md",
-      "sha_epingle": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
-      "empreinte": "6e0abf94729eef61d0eb1742d9a8c8cc60986e3ce0e761dc7dd4a78d03b051f7",
-      "licence": "Apache-2.0",
-      "resume_fr": "installe Turnstile côté front et back, avec vérification serveur → moins de bots sur tes formulaires",
-      "note": 9,
+      "resume_fr": "traque les failles Next.js (Server Actions, middleware, SSRF) → sécurise ton app avant les attaquants",
+      "note": 8,
       "editeur_confiance": false,
       "risque_max": "moyen",
-      "risque_max_projet": "eleve",
+      "risque_max_projet": "moyen",
       "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/auth-probe.sh, scripts/persist-skill.sh, scripts/validate.sh, scripts/widget-create.sh"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "tests/test_persist_skill.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "donnees",
-          "code": "Le wizard demande à l'utilisateur de stocker son token API Cloudflare dans un fichier en clair (~/.cf-turnstile-token), ce qui expose un identifiant à large portée sur disque."
-        },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "execution",
-          "code": "Le skill fait exécuter à l'agent un binaire Wrangler approuvé par chemin absolu avec des identifiants de compte, ce qui donne une forte capacité d'action sur le compte Cloudflare."
+          "code": "Commandes d'exploitation active (SSRF, appels Server Action directs, accès aux endpoints debug) sans rappel d'autorisation ni de périmètre de cible"
         }
       ]
+    },
+    {
+      "id": "software-mansion-labs/skills/skills/typegpu",
+      "nom": "typegpu",
+      "place": "ajout",
+      "repo": "software-mansion-labs/skills",
+      "chemin_skill": "skills/typegpu",
+      "skill_md": "skills/typegpu/SKILL.md",
+      "sha_epingle": "43cde80af628d103647c13bde07975d0b21b8419",
+      "empreinte": "8cbded2142ccfe8ef0c101778e269f281a4895371b6a2f8882b13d2e812b8dcd",
+      "licence": null,
+      "resume_fr": "écrit shaders et buffers WebGPU en TypeScript typé → évite les erreurs CPU/GPU",
+      "note": 10,
+      "editeur_confiance": true,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     }
   ]
 }
