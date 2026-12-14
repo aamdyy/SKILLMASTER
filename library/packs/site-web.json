@@ -1,6 +1,6 @@
 {
   "type": "site-web",
-  "genere_le": "2026-12-07T17:26:29.562Z",
+  "genere_le": "2026-12-14T23:05:07.390Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -13,10 +13,10 @@
     "chromedevtools/chrome-devtools-mcp/skills/a11y-debugging",
     "cloudflare/skills/skills/frameworks-on-cloudflare",
     "dotnet/skills/plugins/dotnet-blazor/skills/collect-user-input",
+    "elementalsouls/claude-bughunter/skills/hunt-dom",
     "elementalsouls/claude-bughunter/skills/hunt-nextjs",
     "emilkowalski/skills/skills/ask-sonner",
     "emilkowalski/skills/skills/mobile-native",
-    "googlechrome/modern-web-guidance/skills/chrome-extensions",
     "googlechrome/modern-web-guidance/skills/modern-web-guidance",
     "greensock/gsap-skills/skills/gsap-react",
     "henkisdabro/wookstar-claude-plugins/plugins/react-best-practices/skills/react-best-practices",
@@ -40,29 +40,37 @@
     },
     {
       "nom": "collect-user-input",
-      "raison": "Blazor/.NET n'est pas dans sa stack."
+      "raison": "Blazor/.NET absent de sa stack."
     },
     {
       "nom": "elastic-beanstalk",
-      "raison": "AWS Elastic Beanstalk n'est pas dans sa stack (Cloudflare)."
+      "raison": "AWS Elastic Beanstalk hors stack (Cloudflare)."
+    },
+    {
+      "nom": "typegpu",
+      "raison": "WebGPU/TypeGPU hors stack."
     },
     {
       "nom": "base44-platform-frontend",
-      "raison": "Spécifique à la plateforme Base44, absente de sa stack."
+      "raison": "Spécifique à la plateforme Base44."
     },
     {
       "nom": "vercel-optimize",
-      "raison": "Optimisation spécifique à la plateforme Vercel, hors de sa stack (Cloudflare)."
+      "raison": "Spécifique à Vercel, hébergeur absent de sa stack."
     },
     {
-      "nom": "chrome-extensions",
-      "raison": "Extensions Chrome : hors sujet pour un site web."
+      "nom": "frameworks-on-cloudflare",
+      "raison": "Centré sur Astro, SvelteKit, Nuxt, Vue : frameworks absents."
+    },
+    {
+      "nom": "svg-character-animator",
+      "raison": "Niche : animation de personnages SVG, peu utile pour un site général."
     }
   ],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": false,
-    "raison_tirage_1": "Les bonnes pratiques web modernes et la performance React/Next.js, utiles à tout site, dominent la tête du pack, devant l'accessibilité."
+    "meme_composition_sans_tenants": true,
+    "raison_tirage_1": "Les bonnes pratiques web modernes et les règles de performance React/Next.js couvrent tout site de sa stack, suivies de l'accessibilité."
   },
   "recommandes": [
     {
@@ -90,20 +98,20 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Guide officiel Google Chrome, à jour, avec API récentes, règles Baseline et fallbacks, commandes exactes. Périmètre large (« etc. ») et ton impératif (« MANDATORY »). Annexes tronquées."
+      "raison": "Guides officiels Google, précis et à jour (ARIA, :user-invalid, text-scale, fallbacks Baseline) avec exemples de code testables. Déclenchement bien borné. Périmètre large, parfois fourre-tout."
     },
     {
       "id": "vercel-labs/agent-skills/skills/react-best-practices",
       "nom": "vercel-react-best-practices",
       "repo": "vercel-labs/agent-skills",
-      "resume_fr": "applique 70 règles de performance React et Next.js → pages plus rapides, moins de re-rendus",
+      "resume_fr": "applique 70 règles React et Next.js classées par impact → pages plus rapides, moins de re-rendus",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill Vercel ciblé, déclenchement clair, règles avec exemples incorrect/correct. Note retenue pour des défauts de cohérence : catégorie server- référencée mais absente, nombre de règles incohérent, AGENTS.md tronqué."
+      "raison": "Skill ciblé et précis (exemples incorrect/correct, API Next.js récentes comme optimizePackageImports, after()). Note limitée par des incohérences : 70 règles annoncées contre 40+ dans REFERENCE, fichiers server-* absents, licence contradictoire."
     },
     {
       "id": "chromedevtools/chrome-devtools-mcp/skills/a11y-debugging",
@@ -135,14 +143,14 @@
       "id": "vercel-labs/agent-skills/skills/composition-patterns",
       "nom": "vercel-composition-patterns",
       "repo": "vercel-labs/agent-skills",
-      "resume_fr": "te fait préférer la composition aux props booléennes → composants plus lisibles et évolutifs",
+      "resume_fr": "remplace les props booléennes par la composition → composants React plus flexibles et maintenables",
       "note": 8,
       "pertinence": 6,
       "score_pack": 7.2,
       "note_juge": 8,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et sujet net en React. Exemples de code concrets, mais les principes sont largement connus de Claude. Doublons et incohérences de priorités entre README et _sections, licence contradictoire."
+      "raison": "Déclenchement précis, exemples de code incorrect/correct clairs et sujet net. Valeur partiellement connue de Claude ; incohérences de priorités (README vs SKILL) et règles non fournies."
     },
     {
       "id": "agricidaniel/claude-seo/skills/seo-drift",
@@ -202,27 +210,27 @@
       "id": "emilkowalski/skills/skills/mobile-native",
       "nom": "mobile-native",
       "repo": "emilkowalski/skills",
-      "resume_fr": "corrige les défauts mobiles (survol collant, zoom, encoche) → l'app paraît installée, pas embarquée",
+      "resume_fr": "supprime hover collant, flash au tap et zoom des champs → une app qui paraît installée",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et techniques exactes (dvh/svh, hover/pointer, safe-area, touch-action). Règles vérifiables avec justification. Léger défaut : réponse initiale imposée et renvois vers des skills absents."
+      "raison": "Pratiques ciblées et vérifiables (dvh/svh, hover gaté, safe-area, theme-color, touch-action), avec pièges réels. Pénalisé pour renvois à des skills absents (animate, review-animations) et pied de page promotionnel."
     },
     {
       "id": "vercel-labs/agent-skills/skills/react-view-transitions",
       "nom": "vercel-react-view-transitions",
       "repo": "vercel-labs/agent-skills",
-      "resume_fr": "implémente les transitions natives entre pages et états React → animations fluides sans bibliothèque tierce",
+      "resume_fr": "anime les changements de page React nativement → interfaces plus fluides, sans bibliothèque tierce",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement très précis et savoir-faire réel (pièges enter/exit, default=\"none\", transitionTypes, placement des VT). Note limitée par une forte prescriptivité, des répétitions et des annexes tronquées."
+      "raison": "Skill officiel Vercel, ciblé, avec API récentes (React 19.3, Next 16.2), pièges précis et recettes CSS. Note réduite: longueur dense, annexes tronquées à la lecture, incohérence de licence."
     },
     {
       "id": "sangrokjung/claude-forge/skills/cache-components",
@@ -238,19 +246,6 @@
       "raison": "Skill précis et bien ciblé sur les API récentes de Cache Components, avec exemples et messages d'erreur. Note amputée : application « proactive » trop large, annexes tronquées, dépôt tiers non officiel."
     },
     {
-      "id": "henkisdabro/wookstar-claude-plugins/plugins/react-best-practices/skills/react-best-practices",
-      "nom": "react-best-practices",
-      "repo": "henkisdabro/wookstar-claude-plugins",
-      "resume_fr": "classe les règles React et Next.js par impact → pages plus rapides, moins de re-rendus",
-      "note": 9,
-      "pertinence": 8,
-      "score_pack": 8.6,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis avec exclusions explicites. Overrides utiles (React Compiler, Cache Components Next 16) et exemples de code. Qualité amoindrie : plusieurs règles de l'index (famille server-*, quelques rerender-*) n'ont pas de fichier fourni."
-    },
-    {
       "id": "supabase/agent-skills/skills/supabase",
       "nom": "supabase",
       "repo": "supabase/agent-skills",
@@ -264,43 +259,43 @@
       "raison": "Skill officiel ciblé, avec pièges de sécurité Supabase précis, exemples SQL et gotchas CLI. Note bridée par la version incohérente (metadata 0.1.2 vs changelog 0.1.9) et les renvois vers des docs externes."
     },
     {
-      "id": "cloudflare/skills/skills/frameworks-on-cloudflare",
-      "nom": "frameworks-on-cloudflare",
-      "repo": "cloudflare/skills",
-      "resume_fr": "guide le déploiement de ton framework sur Workers → évite les erreurs de configuration Pages",
+      "id": "henkisdabro/wookstar-claude-plugins/plugins/react-best-practices/skills/react-best-practices",
+      "nom": "react-best-practices",
+      "repo": "henkisdabro/wookstar-claude-plugins",
+      "resume_fr": "classe les règles React et Next.js par impact → pages plus rapides, moins de re-rendus",
       "note": 9,
       "pertinence": 8,
       "score_pack": 8.6,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement et routage très précis (Workers vs Pages, cf vs wrangler, adaptateurs par framework). Bonne valeur ajoutée, mais beaucoup de contenu délégué à des guides externes non fournis."
+      "risque_max": null,
+      "raison": "Déclenchement précis avec exclusions explicites. Overrides utiles (React Compiler, Cache Components Next 16) et exemples de code. Qualité amoindrie : plusieurs règles de l'index (famille server-*, quelques rerender-*) n'ont pas de fichier fourni."
     },
     {
       "id": "emilkowalski/skills/skills/ask-sonner",
       "nom": "ask-sonner",
       "repo": "emilkowalski/skills",
-      "resume_fr": "guide Sonner, de l'installation au dépannage → évite les toasts invisibles, doublons et styles perdus",
-      "note": 10,
+      "resume_fr": "te guide sur Sonner, toasts et styles React → évite toasts invisibles, doublons et styles perdus",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis avec symptômes, pièges réels (Toaster unique, StrictMode, Shadow DOM, z-index), API fidèle à l'annexe, commandes et exemples testables. Léger défaut : réponse d'accueil imposée et sortie stylée."
+      "raison": "Déclenchement précis et pièges réels (StrictMode, server actions, Shadow DOM, z-index). Annexe API.md fournie et cohérente. Note réduite pour un lien marketing final et une phrase d'introduction de persona."
     },
     {
-      "id": "molauu/svg-character-animator/svg-character-animator",
-      "nom": "svg-character-animator",
-      "repo": "molauu/svg-character-animator",
-      "resume_fr": "anime un personnage SVG entre plusieurs poses → transitions fluides et mouvements de repos",
-      "note": 10,
+      "id": "elementalsouls/claude-bughunter/skills/hunt-dom",
+      "nom": "hunt-dom",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "resume_fr": "traque les failles DOM côté navigateur → repère des vulnérabilités que le WAF ne voit pas",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Déclenchement précis et savoir-faire réel : stratégie TRANSFORM/MORPH par chemin, normalisation, gestion des orphelins et de l'interruption. Lecture partielle seulement (SKILL.md tronqué), d'où confiance moyenne."
+      "raison": "Sujet net et technique précis : commandes, PoC HTML/JS, règles de validation OOB et CSP. Défauts : référence « reports/381356 » non sourcée, sévérités et affirmations de recherche non vérifiables, cadrage offensif sans garde-fou explicite."
     },
     {
       "id": "elementalsouls/claude-bughunter/skills/hunt-nextjs",
@@ -316,17 +311,30 @@
       "raison": "Cibles et CVE précis (CVE-2025-29927, CVE-2024-34351) et garde-fous de faux positifs utiles. Commandes partiellement cassées ou dubitatives (traversée /_next/static, payload Server Action), section ajoutée en fin de document."
     },
     {
-      "id": "software-mansion-labs/skills/skills/typegpu",
-      "nom": "typegpu",
-      "repo": "software-mansion-labs/skills",
-      "resume_fr": "écrit shaders et buffers WebGPU en TypeScript typé → évite les erreurs CPU/GPU",
-      "note": 10,
+      "id": "googlechrome/modern-web-guidance/skills/chrome-extensions",
+      "nom": "chrome-extensions",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "resume_fr": "règles Manifest V3 pour créer et publier des extensions Chrome → évite les builds cassés",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": "info",
+      "raison": "Règles MV3 précises, pièges réels testables (side panel, activeTab, offscreen, desktopCapture, userScripts). Note bridée par la troncature du SKILL.md et l'absence de 17 annexes sur 23."
+    },
+    {
+      "id": "cloudai-x/threejs-skills/skills/threejs-react-three-fiber",
+      "nom": "threejs-react-three-fiber",
+      "repo": "CloudAI-X/threejs-skills",
+      "resume_fr": "construit des scènes three.js en JSX React → scènes 3D React plus simples à maintenir",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill de Software Mansion, mainteneur de TypeGPU, ciblé sur la version 0.12. Déclenchement net avec exclusions, règles et pièges précis (types, encodeurs, slots). Plusieurs annexes absentes ou tronquées."
+      "raison": "Déclenchement précis et contenu très spécifique (pièges de fiber 9.8, drei 10.7, disposal, dpr adaptatif, Html). Note amputée par la troncature à 24 000 caractères sur 29 928 ; confiance basse."
     }
   ]
 }

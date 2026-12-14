@@ -1,6 +1,6 @@
 {
   "type": "ios",
-  "genere_le": "2026-12-07T17:26:49.619Z",
+  "genere_le": "2026-12-14T23:05:27.165Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -18,13 +18,13 @@
     "daveebbelaar/bama/skills/design/layout-grid",
     "dembsky/propmotion/scenekit-product-stages",
     "dpearson2699/swift-ios-skills/skills/avkit",
+    "dpearson2699/swift-ios-skills/skills/ios-accessibility",
+    "dpearson2699/swift-ios-skills/skills/ios-ettrace-performance",
     "everyinc/compound-engineering-plugin/skills/ce-test-xcode",
-    "figma/mcp-server-guide/skills-figquery/figma-swiftui",
+    "figma/mcp-server-guide/skills/figma-swiftui",
     "flowritescode/fwc-swiftui-skills/skills/swiftui-iphone-duo",
     "flowritescode/fwc-swiftui-skills/skills/swiftui-liquid-glass",
     "kimeur/duology/plugins/duology-design/skills/duo-design-system",
-    "kimeur/duology/plugins/duology-design/skills/duo-patterns",
-    "kimeur/duology/plugins/duology-design/skills/duo-transitions",
     "prisma-labs-dev/apple-skills/disabled-skills/guide-swiftui-animations",
     "rshankras/claude-code-apple-skills/skills/ios",
     "rshankras/claude-code-apple-skills/skills/performance",
@@ -36,12 +36,12 @@
   "ecartes": [],
   "stabilite": {
     "tirages": 3,
-    "meme_composition_sans_tenants": true,
-    "raison_tirage_1": "La tête du pack est le passage de Figma à SwiftUI, suivi de la relecture SwiftUI et de la concurrence Swift, qui servent sur tout projet iOS quelle que soit la techno."
+    "meme_composition_sans_tenants": false,
+    "raison_tirage_1": "La tête du pack reste le pont Figma↔SwiftUI, suivi des skills de revue SwiftUI moderne (états, performance, API), car ils servent chaque écran codé depuis une maquette."
   },
   "recommandes": [
     {
-      "id": "figma/mcp-server-guide/skills-figquery/figma-swiftui",
+      "id": "figma/mcp-server-guide/skills/figma-swiftui",
       "nom": "figma-swiftui",
       "repo": "figma/mcp-server-guide",
       "resume_fr": "traduit Figma en SwiftUI dans les deux sens → moins d'écarts entre design et code iOS",
@@ -57,14 +57,14 @@
       "id": "avdlee/swiftui-agent-skill/skills/swiftui-expert-skill",
       "nom": "swiftui-expert-skill",
       "repo": "AvdLee/SwiftUI-Agent-Skill",
-      "resume_fr": "revoit ton code SwiftUI, états et migrations d'API → moins de re-rendus, moins d'APIs obsolètes",
+      "resume_fr": "revoit ton code SwiftUI, états et listes → moins de re-rendus, API modernes",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": "moyen",
-      "raison": "Skill de mainteneur, ciblé SwiftUI, avec API récentes (iOS 17/26), règles testables et table de routage. Périmètre élargi (foldables, Instruments) et annexes partiellement visibles."
+      "raison": "Déclenchement précis et savoir-faire réel (pièges, API récentes, checklist testable). Retiré pour la promotion RocketTrace imposée et les références citées non fournies."
     },
     {
       "id": "twostraws/swiftui-agent-skill/swiftui-pro",
@@ -83,14 +83,14 @@
       "id": "avdlee/swift-concurrency-agent-skill/skills/swift-concurrency",
       "nom": "swift-concurrency",
       "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
-      "resume_fr": "diagnostique les erreurs de concurrence Swift avant toute correction → évite les @MainActor posés au hasard",
+      "resume_fr": "diagnostique les problèmes de concurrence Swift et migre vers async/await → moins de data races",
       "note": 9,
       "pertinence": 4,
       "score_pack": 7,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et contenu technique récent (Swift 6.2, isolation, @concurrent, Xcode 26), avec diagnostics et règles concrètes. Qualité amputée par les liens promotionnels vers un cours et par des annexes partielles."
+      "raison": "Déclenchement précis et savoir-faire de mainteneur (règles de Task entry isolation, Xcode 26, diagnostics). Points retirés pour les promotions répétées (cours, RocketTrace) et annexes tronquées."
     },
     {
       "id": "conorluddy/ios-simulator-skill/ios-simulator-skill/skills/ios-simulator-skill",
@@ -147,17 +147,69 @@
   ],
   "ajouts": [
     {
-      "id": "charleswiltgen/axiom/axiom-codex/skills/axiom-analyze-swiftui-performance",
-      "nom": "axiom-analyze-swiftui-performance",
-      "repo": "CharlesWiltgen/Axiom",
-      "resume_fr": "repère les anti-patterns SwiftUI qui saccadent le scroll → défilement plus fluide, moins de re-rendus",
+      "id": "dpearson2699/swift-ios-skills/skills/ios-accessibility",
+      "nom": "ios-accessibility",
+      "repo": "dpearson2699/swift-ios-skills",
+      "resume_fr": "audite l'accessibilité SwiftUI, UIKit et AppKit → écrans utilisables avec VoiceOver et clavier",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclenchement précis et pièges SwiftUI réels, avec motifs de recherche et règles de faux positifs. Pénalisé pour les mesures chiffrées non vérifiables (versions iOS 27, µs) et la longueur excessive."
+      "raison": "Skill ciblé et précis (focus VoiceOver, Voice Control, nutrition labels iOS 26, pièges de traits, Reduce Motion). Renvoie à un skill focus-engine absent ; annexes tronquées à l'affichage ; qualité légèrement diminuée."
+    },
+    {
+      "id": "charleswiltgen/axiom/axiom-codex/skills/axiom-analyze-swiftui-performance",
+      "nom": "axiom-analyze-swiftui-performance",
+      "repo": "CharlesWiltgen/Axiom",
+      "resume_fr": "scanne ton SwiftUI pour bodies coûteux et listes non paresseuses → défilement plus fluide",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis (jank, scroll, updates), pièges SwiftUI réels et greps concrets. Note retenue pour la longueur excessive, des mesures chiffrées invérifiables et une annexe axiom-swiftui citée mais absente."
+    },
+    {
+      "id": "flowritescode/fwc-swiftui-skills/skills/swiftui-iphone-duo",
+      "nom": "swiftui-iphone-duo",
+      "repo": "FloWritesCode/fwc-swiftui-skills",
+      "resume_fr": "adapte SwiftUI à l'iPhone Duo sans branches d'appareil → une interface qui tient à toute taille",
+      "note": 10,
+      "pertinence": 6,
+      "score_pack": 8.4,
+      "note_juge": 10,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et règles concrètes (API Duo, pièges UIScreen/size classes, checklist). Annexe reference.md tronquée à 5000 caractères sur 36000 ; API 27.1 non vérifiables ici."
+    },
+    {
+      "id": "charleswiltgen/axiom/axiom-codex/skills/axiom-audit-swiftui-layout",
+      "nom": "axiom-audit-swiftui-layout",
+      "repo": "CharlesWiltgen/Axiom",
+      "resume_fr": "audite les layouts SwiftUI multi-appareils → repère les tailles fixes qui cassent l'adaptation",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et détections concrètes (greps, contrôles de contexte, pièges GeometryReader en ScrollView, identité des stacks). Pénalisé pour les références à des annexes absentes et des affirmations iOS 27 non vérifiables."
+    },
+    {
+      "id": "kimeur/duology/plugins/duology-design/skills/duo-design-system",
+      "nom": "duo-design-system",
+      "repo": "Kimeur/duology",
+      "resume_fr": "tokens d'espacement, grille et couleurs par classe de taille → interface cohérente sur les deux écrans",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Déclenchement précis et code SwiftUI vérifiable avec pièges réels. Qualité réduite par des renvois à des skills et annexes absents, des annexes tronquées et des mesures non reproductibles hors simulateur."
     },
     {
       "id": "rshankras/claude-code-apple-skills/skills/ios",
@@ -171,19 +223,6 @@
       "modele": "haiku",
       "risque_max": "info",
       "raison": "Déclencheurs précis, contenu iOS récent (iOS 27, AssistiveAccess, performAccessibilityAudit) avec exemples de code. Défauts : module listé absent de l'index, référence à release-review non fournie, annexes tronquées."
-    },
-    {
-      "id": "charleswiltgen/axiom/axiom-codex/skills/axiom-audit-swiftui-layout",
-      "nom": "axiom-audit-swiftui-layout",
-      "repo": "CharlesWiltgen/Axiom",
-      "resume_fr": "repère les anti-patterns SwiftUI de mise en page → interfaces qui tiennent sur tous les écrans",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et grep concrets avec correctifs, bonne connaissance (GeometryReader 10×10, API d'écran dépréciées). Pénalisé pour références non fournies, faits iOS 27/Duo non vérifiables et sortie très longue."
     },
     {
       "id": "rshankras/claude-code-apple-skills/skills/performance",
@@ -215,79 +254,27 @@
       "id": "dpearson2699/swift-ios-skills/skills/avkit",
       "nom": "avkit",
       "repo": "dpearson2699/swift-ios-skills",
-      "resume_fr": "ajoute des lecteurs vidéo natifs, PiP et AirPlay → lecture fiable, sans réinventer les contrôles",
-      "note": 10,
+      "resume_fr": "intègre un lecteur vidéo iOS avec PiP et AirPlay → moins de code, comportement système",
+      "note": 9,
       "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
+      "score_pack": 7.8,
+      "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Déclencheurs précis, pièges iOS réels (sous-classement interdit, PiP et session audio, distinction tvOS/iOS). Instructions concrètes et cohérentes. Annexe partiellement lue."
-    },
-    {
-      "id": "flowritescode/fwc-swiftui-skills/skills/swiftui-iphone-duo",
-      "nom": "swiftui-iphone-duo",
-      "repo": "FloWritesCode/fwc-swiftui-skills",
-      "resume_fr": "adapte SwiftUI à l'iPhone Duo sans branches d'appareil → une interface qui tient à toute taille",
-      "note": 10,
-      "pertinence": 6,
-      "score_pack": 8.4,
-      "note_juge": 10,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et règles concrètes (API Duo, pièges UIScreen/size classes, checklist). Annexe reference.md tronquée à 5000 caractères sur 36000 ; API 27.1 non vérifiables ici."
+      "raison": "Description précise et sujet net. Contenu riche en pièges (sous-classement, restauration PiP, AVPlayer en SwiftUI) et API récentes. Défauts : annexe tronquée, quelques affirmations peu vérifiables sur iOS 27."
     },
     {
       "id": "terryc21/workflow-audit/skills/workflow-audit",
       "nom": "workflow-audit",
       "repo": "Terryc21/workflow-audit",
-      "resume_fr": "trouve les impasses et boutons morts SwiftUI → évite les écrans sans sortie",
+      "resume_fr": "audite les parcours SwiftUI, détecte impasses et fausses promesses → évite les écrans sans issue",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
-      "risque_max": "moyen",
-      "raison": "Déclenchement précis et méthodologie spécifique à SwiftUI, avec greps et taxonomie d'erreurs utiles. Note amputée par la troncature du SKILL.md et du fichier hérité, et par la longueur."
-    },
-    {
-      "id": "kimeur/duology/plugins/duology-design/skills/duo-design-system",
-      "nom": "duo-design-system",
-      "repo": "Kimeur/duology",
-      "resume_fr": "tokens d'espacement, grille et couleurs par classe de taille → interface cohérente sur les deux écrans",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Déclenchement précis et code SwiftUI vérifiable avec pièges réels. Qualité réduite par des renvois à des skills et annexes absents, des annexes tronquées et des mesures non reproductibles hors simulateur."
-    },
-    {
-      "id": "kimeur/duology/plugins/duology-design/skills/duo-patterns",
-      "nom": "duo-patterns",
-      "repo": "Kimeur/duology",
-      "resume_fr": "construit des mises en page iPhone Duo adaptées → évite les contenus coupés par le pli",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Skill de mainteneur, très ciblé sur iPhone Duo. Déclencheur précis, recettes SwiftUI et mesures simulateur concrètes. Note amputée par annexes absentes ou tronquées et renvois à d'autres skills non fournis."
-    },
-    {
-      "id": "dembsky/propmotion/scenekit-product-stages",
-      "nom": "scenekit-product-stages",
-      "repo": "dembsky/PropMotion",
-      "resume_fr": "fait évoluer un objet 3D dans SwiftUI → ombres réelles, animations fluides, retours haptiques",
-      "note": 9,
-      "pertinence": 6,
-      "score_pack": 7.8,
-      "note_juge": 9,
-      "modele": "haiku",
-      "risque_max": null,
-      "raison": "Skill iOS très précis, avec pièges réels et code Swift vérifiable (v1.9.0). Périmètre large pour un seul sujet, et SceneKit est en maintenance. Jugement limité : SKILL.md et annexes tronqués, confiance basse."
+      "risque_max": "eleve",
+      "raison": "Skill SwiftUI ciblé, avec commandes grep concrètes et taxonomie de pièges réels (dismiss trap, promise-scope). Note freinée par la troncature (24000/28057), des annexes tronquées et des renvois à radar-suite-core non fourni en entier."
     },
     {
       "id": "apollographql/skills/skills/apollo-ios",
@@ -301,6 +288,19 @@
       "modele": "haiku",
       "risque_max": "moyen",
       "raison": "Déclenchement précis, conventions et pièges réels (@typePolicy, @fieldPolicy, interceptor d'auth, pas de build phase). Règles testables. Annexes partielles, donc confiance moyenne."
+    },
+    {
+      "id": "dembsky/propmotion/scenekit-product-stages",
+      "nom": "scenekit-product-stages",
+      "repo": "dembsky/PropMotion",
+      "resume_fr": "fait évoluer un objet 3D dans SwiftUI → ombres réelles, animations fluides, retours haptiques",
+      "note": 9,
+      "pertinence": 6,
+      "score_pack": 7.8,
+      "note_juge": 9,
+      "modele": "haiku",
+      "risque_max": null,
+      "raison": "Skill iOS très précis, avec pièges réels et code Swift vérifiable (v1.9.0). Périmètre large pour un seul sujet, et SceneKit est en maintenance. Jugement limité : SKILL.md et annexes tronqués, confiance basse."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-07T17:29:09.290Z",
+  "genere_le": "2026-12-14T23:07:09.346Z",
   "type": "data",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -11,11 +11,11 @@
       "repo": "Jeffallan/claude-skills",
       "chemin_skill": "plugin/skills/pandas-pro",
       "skill_md": "plugin/skills/pandas-pro/SKILL.md",
-      "sha_epingle": "a18b83dc75227e1900e1cdd450d5834dd6cf7e9f",
-      "empreinte": "fb90323f39b53bedc64751863deb810f60ed6503b256ab71b24613b8a229cda6",
+      "sha_epingle": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+      "empreinte": "0f44662d007e603d7d7c562d88ac44415b0187c3f09e081868b67f4630f0874c",
       "licence": "MIT",
-      "resume_fr": "manipule, nettoie et agrège tes DataFrames pandas → traitements plus rapides, moins de mémoire",
-      "note": 8,
+      "resume_fr": "te guide sur jointures, pivots et séries temporelles → code pandas plus rapide et fiable",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": "info",
       "risque_max_projet": "info",
@@ -385,6 +385,23 @@
       ]
     },
     {
+      "id": "c2g-dev/city2graph/skills/city2graph",
+      "nom": "city2graph",
+      "place": "ajout",
+      "repo": "c2g-dev/city2graph",
+      "chemin_skill": "skills/city2graph",
+      "skill_md": "skills/city2graph/SKILL.md",
+      "sha_epingle": "981f328a2cf891fa7f3b0f31b1dfdb0dbbc5df0d",
+      "empreinte": "2a0e9e966e4ee74ccb6705ae05413322721efb73522bd3ed1adbef2a0f450887",
+      "licence": "BSD-3-Clause",
+      "resume_fr": "calcule isochrones et accès aux équipements sur réseaux urbains → analyses d'accessibilité reproductibles",
+      "note": 10,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
       "id": "datopian/portaljs/skills/portaljs-add-geo",
       "nom": "portaljs-add-geo",
       "place": "ajout",
@@ -428,68 +445,6 @@
       ]
     },
     {
-      "id": "c2g-dev/city2graph/skills/city2graph",
-      "nom": "city2graph",
-      "place": "ajout",
-      "repo": "c2g-dev/city2graph",
-      "chemin_skill": "skills/city2graph",
-      "skill_md": "skills/city2graph/SKILL.md",
-      "sha_epingle": "981f328a2cf891fa7f3b0f31b1dfdb0dbbc5df0d",
-      "empreinte": "2a0e9e966e4ee74ccb6705ae05413322721efb73522bd3ed1adbef2a0f450887",
-      "licence": "BSD-3-Clause",
-      "resume_fr": "calcule isochrones et accès aux équipements sur réseaux urbains → analyses d'accessibilité reproductibles",
-      "note": 10,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "agents365-ai/drawio-skill/skills/drawio-skill",
-      "nom": "drawio-skill",
-      "place": "ajout",
-      "repo": "Agents365-ai/drawio-skill",
-      "chemin_skill": "skills/drawio-skill",
-      "skill_md": "skills/drawio-skill/SKILL.md",
-      "sha_epingle": "4b05df22fe83e7c709c1b6516747ae07f10a2fcb",
-      "empreinte": "15727dd566f7abca70d3e7aa270ca69d2b88f6151f5beca576cc0790b7107fc8",
-      "licence": "MIT",
-      "resume_fr": "crée des diagrammes draw.io éditables depuis du code → évite les images figées à refaire",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/aiicons.py, scripts/asyncapiimports.py, scripts/autolayout.py, scripts/buildup.py, scripts/c4.py"
-        },
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Bash, Read, Write, WebFetch"
-        },
-        {
-          "gravite": "info",
-          "gravite_projet": "moyen",
-          "source": "scan",
-          "code": "fichier binaire",
-          "detail": "data/shape-index.json.gz"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Les scripts Python et l'export via binaire draw.io s'exécutent localement ; l'option d'export via URL (encode_drawio_url) et les icônes distantes envoient des données ou chargent du contenu tiers"
-        }
-      ]
-    },
-    {
       "id": "nvidia/skills/skills/kumo-graph-visualization",
       "nom": "kumo-graph-visualization",
       "place": "ajout",
@@ -514,83 +469,21 @@
       ]
     },
     {
-      "id": "data-goblin/power-bi-agentic-development/plugins/dashboards/skills/querying-fabric",
-      "nom": "querying-fabric",
+      "id": "mahanaicoach/google-maps-scraper-kit/.claude/skills/google-maps-scraper",
+      "nom": "google-maps-scraper",
       "place": "ajout",
-      "repo": "data-goblin/power-bi-agentic-development",
-      "chemin_skill": "plugins/dashboards/skills/querying-fabric",
-      "skill_md": "plugins/dashboards/skills/querying-fabric/SKILL.md",
-      "sha_epingle": "5a271d0ac25ae458981fec79859d1f4115dab818",
-      "empreinte": "ac799a0bdac7e37511f05bccc725417b7efbf1e5d1227ba7a154ab83b7e9dccc",
-      "licence": "GPL-3.0",
-      "resume_fr": "réutilise les mesures du modèle sémantique → chiffres identiques à tes rapports Power BI",
+      "repo": "Mahanaicoach/google-maps-scraper-kit",
+      "chemin_skill": ".claude/skills/google-maps-scraper",
+      "skill_md": ".claude/skills/google-maps-scraper/SKILL.md",
+      "sha_epingle": "afd698eb24e510a1a07accaf6fd42fb9a9d78b6c",
+      "empreinte": "6d40608a996279be1da86a1133f42280331f29abac368b45e239739d0b4dc7dd",
+      "licence": "AGPL-3.0",
+      "resume_fr": "extrait des prospects locaux avec téléphones, emails et réseaux → une liste CSV prête à prospecter",
       "note": 9,
       "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/lint_dax.py"
-        }
-      ]
-    },
-    {
-      "id": "data-goblin/power-bi-agentic-development/plugins/fabric-cli/skills/fabric-cli",
-      "nom": "fabric-cli",
-      "place": "ajout",
-      "repo": "data-goblin/power-bi-agentic-development",
-      "chemin_skill": "plugins/fabric-cli/skills/fabric-cli",
-      "skill_md": "plugins/fabric-cli/skills/fabric-cli/SKILL.md",
-      "sha_epingle": "5a271d0ac25ae458981fec79859d1f4115dab818",
-      "empreinte": "d5229939ffb4331ed0aa42da33c6accd320afd68217e6ce970845f9215e07b7d",
-      "licence": "GPL-3.0",
-      "resume_fr": "estime le coût en CU avant chaque opération Fabric → évite de saturer ta capacité",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "scan",
-          "code": "télécharge et exécute un script (curl | sh) (dans un exemple de code, à vérifier) (annexe references/notebooks.md)"
-        },
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/create_direct_lake_model.py, scripts/deploy_notebook.py, scripts/download_workspace.py, scripts/execute_dax.py,…"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "scripts embarqués, que rien ne lance",
-          "detail": "scripts/query_sql_mcp.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Consignes de bypass : `-f` appliqué d'office à `fab rm`, `fab import`, `fab mv` et `fab acl` supprime les confirmations, y compris sur des suppressions ou des changements de droits."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Écritures de paramètres tenant : `admin/tenantsettings/.../update` et les overrides de capacité modifient la gouvernance de tout le tenant, avec un risque de changement accidentel."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "donnees",
-          "code": "Secrets : le skill montre `az login --password \"$(az keyvault secret show ...)\"` et des corps JSON avec `servicePrincipalSecret` en clair ; le secret peut apparaître dans l'historique shell ou les ar…"
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "awslabs/agent-plugins/plugins/databases-on-aws/skills/dsql",
@@ -599,10 +492,10 @@
       "repo": "awslabs/agent-plugins",
       "chemin_skill": "plugins/databases-on-aws/skills/dsql",
       "skill_md": "plugins/databases-on-aws/skills/dsql/SKILL.md",
-      "sha_epingle": "c829ec19d5d5524863f5b57b46dec41a67363c0a",
-      "empreinte": "1de9cc7c597c2f4957f39498ad63c2c5e60d39473bcf62f04e5657da8f1bbe90",
+      "sha_epingle": "166915af63c9d3eb7e966c810845cb14e599eb3b",
+      "empreinte": "6290a4605967570619f92c92d9448f51534e884608244084f00b4174ec05ee0e",
       "licence": "Apache-2.0",
-      "resume_fr": "connaît les limites et codes d'erreur DSQL cachés → évite les surprises de quotas",
+      "resume_fr": "gère schémas, migrations et limites Aurora DSQL → évite erreurs de conception et de requêtes",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
@@ -614,12 +507,6 @@
           "source": "scan",
           "code": "scripts lancés par le SKILL.md ou une annexe",
           "detail": "mcp/tools/safe_query.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Configuration MCP en uvx awslabs.aurora-dsql-mcp-server@latest sans version épinglée : exécution de code distant non figé, et option --allow-writes à activer sur une base réelle."
         }
       ]
     },
@@ -651,6 +538,59 @@
           "source": "juge",
           "categorie": "execution",
           "code": "Le texte de la question utilisateur ($0) est inséré directement dans une commande shell duckdb -c \"...\" : risque d'injection si la question contient des guillemets ou des backticks."
+        }
+      ]
+    },
+    {
+      "id": "astronomer/agents/skills/airflow-state-store",
+      "nom": "airflow-state-store",
+      "place": "ajout",
+      "repo": "astronomer/agents",
+      "chemin_skill": "skills/airflow-state-store",
+      "skill_md": "skills/airflow-state-store/SKILL.md",
+      "sha_epingle": "35b9610bb2710c37ca11326c4cbf7818b6725fec",
+      "empreinte": "e81482cadafd846b981de7587caac2ce11482f710dcc7868d130378d650f5a62",
+      "licence": "Apache-2.0",
+      "resume_fr": "garde l'état des tâches entre relances → évite de relancer un job depuis zéro",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "astronomer/agents/skills/airflow",
+      "nom": "airflow",
+      "place": "ajout",
+      "repo": "astronomer/agents",
+      "chemin_skill": "skills/airflow",
+      "skill_md": "skills/airflow/SKILL.md",
+      "sha_epingle": "35b9610bb2710c37ca11326c4cbf7818b6725fec",
+      "empreinte": "407e0c8580793639b4031d2fbaa456ea93076696b5ef656ce6b7647403b50db8",
+      "licence": "Apache-2.0",
+      "resume_fr": "lance, relance et diagnostique tes DAG Airflow → moins de temps perdu sur les échecs",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "scripts embarqués, que rien ne lance",
+          "detail": "hooks/warm-uvx-cache.sh"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Les commandes `af api` d'écriture (POST/DELETE sur variables et connexions) et `af runs delete` agissent sur une instance de production ; le skill ne demande de confirmation que pour `af instance dis…"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "`af instance discover local --scan` balaie les ports 1024-65535 de la machine, ce qui peut être perçu comme une sonde réseau."
         }
       ]
     }

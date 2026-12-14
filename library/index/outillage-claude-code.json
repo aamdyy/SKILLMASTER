@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-07T17:29:09.292Z",
+  "genere_le": "2026-12-14T23:07:09.347Z",
   "type": "outillage-claude-code",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -145,28 +145,15 @@
       "repo": "NVIDIA/SkillEvaluator",
       "chemin_skill": "skills/skillevaluator",
       "skill_md": "skills/skillevaluator/SKILL.md",
-      "sha_epingle": "825647039840960650e41a3aaa560b1b788d2d0c",
-      "empreinte": "1d88516aa275db5191e942dcf6f65828dfa4ec71850187944af4d8707dfe515e",
+      "sha_epingle": "8187d084df85077dd4430ee62fc8bf2f3aee036d",
+      "empreinte": "fb12e752ce881ba0c18d3970e82d34c0e6001518dd390e06521278f028c9a8be",
       "licence": "Apache-2.0",
-      "resume_fr": "valide tes SKILL.md et mesure leur utilité pour l'agent → évite de publier des skills inutiles",
-      "note": 10,
+      "resume_fr": "valide et mesure un SKILL.md → évite de publier des skills faibles ou risqués",
+      "note": 9,
       "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Tier 3 avec --env-mode local exécute le CLI de l'agent sur l'hôte avec accès réseau activé par défaut ; risque si le skill évalué n'est pas de confiance"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Les données du skill et des prompts sont envoyées à un fournisseur LLM tiers lors des étapes LLM et Tier 3"
-        }
-      ]
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
     },
     {
       "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server",
@@ -241,10 +228,10 @@
       "repo": "erkamyaman/safe-anything",
       "chemin_skill": "skills/safe-anything",
       "skill_md": "skills/safe-anything/SKILL.md",
-      "sha_epingle": "5e65ce396af8f29ba64b3345475d87c2291189a8",
-      "empreinte": "80e995358dccd60a393a694ad6b15119400d3410f9f08baa299a44b4ba0e724f",
+      "sha_epingle": "95df5cc801a390756373eec97c96b350ec50656a",
+      "empreinte": "9165ac14cebe26cee280d36f6178b70ca956fe7d93254ea179770e2e20a70045",
       "licence": "MIT",
-      "resume_fr": "audite ton dépôt pour failles, secrets, agents IA → repère les risques avant release",
+      "resume_fr": "scanne ton dépôt (failles, secrets, dépendances, agents IA) → moins de failles avant chaque merge",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "eleve",
@@ -259,52 +246,12 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Les instructions d'installation (cargo install / npx) installent du code tiers sans vérification d'empreinte : à faire avec prudence."
+          "code": "Installation suggérée via npx safe-anything sans version épinglée : exécution d'un paquet npm non vérifié, à épingler"
         }
       ]
     }
   ],
   "ajouts": [
-    {
-      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
-      "nom": "build-mcpb",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcpb",
-      "skill_md": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "17edac3754e5427e26eeb979f3e866ac12648e65bf2baa42e9347e9ff1ddde05",
-      "licence": "Apache-2.0",
-      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
-      "note": 10,
-      "editeur_confiance": true,
-      "risque_max": "info",
-      "risque_max_projet": "info",
-      "risques": [
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/local-security.md)"
-        }
-      ]
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
-      "nom": "building-python-mcp-servers",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/mcp-server-design",
-      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
-      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
-      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
-      "licence": "MIT",
-      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
-      "note": 8,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
     {
       "id": "amelnagdy/delegate-skills/skills/claude-delegate",
       "nom": "claude-delegate",
@@ -358,6 +305,23 @@
       ]
     },
     {
+      "id": "kajisho5/ffmpeg-skill/.claude/skills/mcp-server-design",
+      "nom": "building-python-mcp-servers",
+      "place": "ajout",
+      "repo": "kajisho5/ffmpeg-skill",
+      "chemin_skill": ".claude/skills/mcp-server-design",
+      "skill_md": ".claude/skills/mcp-server-design/SKILL.md",
+      "sha_epingle": "f1c97cbffeac71b8fdfca2f790ceb00db3bcce65",
+      "empreinte": "c2fa516f96b03c8d3654dd24ae063cc1781caca7bfbf352d7fe773a65b30929e",
+      "licence": "MIT",
+      "resume_fr": "construit des serveurs MCP Python fiables avec FastMCP → évite erreurs opaques et blocages du serveur",
+      "note": 8,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
       "id": "anthropics/claude-plugins-official/plugins/plugin-dev/skills/mcp-integration",
       "nom": "mcp-integration",
       "place": "ajout",
@@ -373,34 +337,6 @@
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
-    },
-    {
-      "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
-      "nom": "writing-hookify-rules",
-      "place": "ajout",
-      "repo": "anthropics/claude-plugins-official",
-      "chemin_skill": "plugins/hookify/skills/writing-rules",
-      "skill_md": "plugins/hookify/skills/writing-rules/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "c7bb746fcc855d43870fba4ce18e7500342d64f7404b82f248ea3f7bb7aa15e1",
-      "licence": "Apache-2.0",
-      "resume_fr": "t'aide à écrire des règles hookify → évite les motifs regex trop larges et bruyants",
-      "note": 9,
-      "editeur_confiance": true,
-      "risque_max": "moyen",
-      "risque_max_projet": "moyen",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "source": "scan",
-          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier)"
-        },
-        {
-          "gravite": "info",
-          "source": "scan",
-          "code": "exécution dynamique de code (dans un exemple de code, à vérifier)"
-        }
-      ]
     },
     {
       "id": "mukul975/anthropic-cybersecurity-skills/skills/auditing-mcp-servers-for-tool-poisoning",
@@ -464,6 +400,59 @@
       ]
     },
     {
+      "id": "anthropics/claude-plugins-official/plugins/hookify/skills/writing-rules",
+      "nom": "writing-hookify-rules",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/hookify/skills/writing-rules",
+      "skill_md": "plugins/hookify/skills/writing-rules/SKILL.md",
+      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "empreinte": "c7bb746fcc855d43870fba4ce18e7500342d64f7404b82f248ea3f7bb7aa15e1",
+      "licence": "Apache-2.0",
+      "resume_fr": "t'aide à écrire des règles hookify → évite les motifs regex trop larges et bruyants",
+      "note": 9,
+      "editeur_confiance": true,
+      "risque_max": "moyen",
+      "risque_max_projet": "moyen",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "source": "scan",
+          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier)"
+        },
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "exécution dynamique de code (dans un exemple de code, à vérifier)"
+        }
+      ]
+    },
+    {
+      "id": "alirezarezvani/claude-skills/engineering/skills/mcp-oauth-triage",
+      "nom": "mcp-oauth-triage",
+      "place": "ajout",
+      "repo": "alirezarezvani/claude-skills",
+      "chemin_skill": "engineering/skills/mcp-oauth-triage",
+      "skill_md": "engineering/skills/mcp-oauth-triage/SKILL.md",
+      "sha_epingle": "8f082544116fc0d014188e521ca40304cdfc86b0",
+      "empreinte": "f18c029f28b07137ad63e729a57486b9a73ae7dfd5ee6cf70693cc45a6186de2",
+      "licence": "MIT",
+      "resume_fr": "classe la panne d'un connecteur OAuth MCP → évite de corriger le mauvais défaut",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/oauth_triage.py, scripts/run_fixtures.py"
+        }
+      ]
+    },
+    {
       "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-app",
       "nom": "build-mcp-app",
       "place": "ajout",
@@ -484,6 +473,29 @@
           "source": "juge",
           "categorie": "autre",
           "code": "Les exemples rendent des données de contacts via innerHTML sans échappement : risque de XSS si les données proviennent de tiers, et le skill sert ce motif de référence."
+        }
+      ]
+    },
+    {
+      "id": "anthropics/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcpb",
+      "nom": "build-mcpb",
+      "place": "ajout",
+      "repo": "anthropics/claude-plugins-official",
+      "chemin_skill": "plugins/mcp-server-dev/skills/build-mcpb",
+      "skill_md": "plugins/mcp-server-dev/skills/build-mcpb/SKILL.md",
+      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
+      "empreinte": "17edac3754e5427e26eeb979f3e866ac12648e65bf2baa42e9347e9ff1ddde05",
+      "licence": "Apache-2.0",
+      "resume_fr": "empaquette un serveur MCP local avec son runtime → installable sans Node ni Python",
+      "note": 10,
+      "editeur_confiance": true,
+      "risque_max": "info",
+      "risque_max_projet": "info",
+      "risques": [
+        {
+          "gravite": "info",
+          "source": "scan",
+          "code": "suppression récursive (rm -rf) (dans un exemple de code, à vérifier) (annexe references/local-security.md)"
         }
       ]
     },
@@ -536,10 +548,10 @@
       "repo": "anthropics/claude-plugins-official",
       "chemin_skill": "plugins/champion-kit/skills/routines",
       "skill_md": "plugins/champion-kit/skills/routines/SKILL.md",
-      "sha_epingle": "0412be76f50ab4f4f8abff3753efa9269fbbca5b",
-      "empreinte": "84c7d640397a66e10d695f97d85c16bd02688c017efb6afef4ef8e8d98e2bfb9",
+      "sha_epingle": "b0128d0087f8ba1c019f5eb68be4484c415c0e0f",
+      "empreinte": "af943a829d57bf496a4756d0bd5c9eaef4054398242829816648c17628b9480e",
       "licence": "Apache-2.0",
-      "resume_fr": "planifie digest hebdo et contrôles mensuels du dépôt → suivi automatique, sans lancement manuel",
+      "resume_fr": "programme des contrôles récurrents avec /schedule → évite d'oublier les mises à jour de CLAUDE.md",
       "note": 9,
       "editeur_confiance": true,
       "risque_max": null,
@@ -553,8 +565,8 @@
       "repo": "virgiliojr94/book-to-skill",
       "chemin_skill": "",
       "skill_md": "SKILL.md",
-      "sha_epingle": "7675fe1c59cd0999953a0935c5617185370724e9",
-      "empreinte": "8d74e74a51a2dc3da4b3226a0c68145d7181ada86e22a567aba78364113b2de0",
+      "sha_epingle": "9b81bceb3ea9637e1aaadc600957753a462c0054",
+      "empreinte": "5a3ceba3950fa6884ea2eb1d75a7c76d6a5d2c91207a1e6d39d8c825a4e47840",
       "licence": "MIT",
       "resume_fr": "transforme un livre en skill réutilisable → applique les cadres de l'auteur à tes projets",
       "note": 9,
@@ -596,19 +608,19 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "execution",
-          "code": "Ordre de recherche du script : une copie de extract.py dans la racine projet (.claude/skills, skills/) est testée avant les racines personnelles, donc un dépôt cloné peut fournir le script exécuté."
+          "code": "Installation de paquets Python ou npm à la demande (--install-missing ask) : code tiers exécuté après consentement, à vérifier avant installation."
+        },
+        {
+          "gravite": "info",
+          "source": "juge",
+          "categorie": "autre",
+          "code": "Configuration MCP : le skill modifie des fichiers de config d'hôte (~/.claude.json, ~/.copilot/mcp-config.json…) ; le consentement est exigé mais la portée d'écriture est large."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le mode MCP envoie des requêtes de recherche de livres à un fournisseur tiers (libgen-mcp), avec mise en cache temporaire signalée par le skill lui-même."
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "La configuration MCP propose npx -y (installation et exécution de paquet distant sans version figée) et la modification de fichiers de config des hôtes, après confirmation."
+          "code": "Mode Search & Read envoie des requêtes et, selon le provider, des extraits de livres à un service MCP tiers, avec un risque de droits d'auteur à signaler."
         }
       ]
     },
@@ -619,10 +631,10 @@
       "repo": "nanocoai/nanoclaw",
       "chemin_skill": ".claude/skills/add-codex",
       "skill_md": ".claude/skills/add-codex/SKILL.md",
-      "sha_epingle": "53099d281f894521049e3930ee9e56d0dad7c1cf",
-      "empreinte": "39be86108675f84d24fce9459e1be6725cc05bbf6de54c16e9fe939cdd248222",
+      "sha_epingle": "b407698a9e8d7b9a3d10a123bcee8362178e55d7",
+      "empreinte": "5e2de0618fb3636c2c4faf34f682523ab800db6ad8fac0856c4b9a6dbbd7854f",
       "licence": "MIT",
-      "resume_fr": "lance Codex comme agent complet par groupe → alternative à Claude, clés gardées dans le coffre",
+      "resume_fr": "fait tourner Codex comme agent complet par groupe → alternative à Claude, clés jamais exposées",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "eleve",
@@ -644,50 +656,19 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Le skill exécute pnpm dlx sur un paquet npm externe pendant la connexion ChatGPT, et installe un CLI global dans le conteneur."
-        },
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "destruction",
-          "code": "Les étapes copient et écrasent de nombreux fichiers de trunk et suppriment des fichiers (rm -f) via des directives nc:run, sans confirmation."
-        }
-      ]
-    },
-    {
-      "id": "nanocoai/nanoclaw/.claude/skills/add-cursor",
-      "nom": "add-cursor",
-      "place": "ajout",
-      "repo": "nanocoai/nanoclaw",
-      "chemin_skill": ".claude/skills/add-cursor",
-      "skill_md": ".claude/skills/add-cursor/SKILL.md",
-      "sha_epingle": "67335cdda78857662781c1f2e5b56a464de9c397",
-      "empreinte": "a641bd9823912378831fe880f70fff0bfad0ade16fd7573640677e52fe28721a",
-      "licence": "MIT",
-      "resume_fr": "utilise Cursor comme agent complet, outils MCP compris → choisis ton agent par groupe",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "payload/container/agent-runner/src/provider-contracts/cursor.ts, payload/container/agent-runner/src/providers/cursor-au…"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "execution",
-          "code": "Installe une dépendance tierce (@cursor/sdk) exécutée dans le conteneur et modifie des fichiers de barrel, sans mécanisme de vérification d'intégrité décrit."
+          "code": "Le login ChatGPT lance le CLI codex via pnpm dlx depuis le registre npm (exécution de paquet distant), même si la version est épinglée."
         },
         {
           "gravite": "moyen",
           "source": "juge",
           "categorie": "donnees",
-          "code": "Manipule une clé API Cursor et un fichier de transfert en mode 0600 ; la clé transite par une passerelle d'identifiants dont la sécurité n'est pas détaillée dans le skill."
+          "code": "Les identifiants de connexion transitent par un répertoire de login temporaire sur l'hôte (data/codex-login/) ; sa suppression dépend de la fin normale du script."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "execution",
+          "code": "Copie en masse de nombreux fichiers de code dans src/ et container/ sans relecture explicite, avec exécution au prochain build."
         }
       ]
     }

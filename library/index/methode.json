@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-07T17:29:09.291Z",
+  "genere_le": "2026-12-14T23:07:09.346Z",
   "type": "methode",
   "bareme": "b2",
   "note": "Index léger pour skill-master : les skills de ce pack seulement. Le détail complet est dans library/skills.json.",
@@ -42,8 +42,8 @@
       "repo": "code-yeongyu/oh-my-openagent",
       "chemin_skill": "packages/shared-skills/skills/debugging",
       "skill_md": "packages/shared-skills/skills/debugging/SKILL.md",
-      "sha_epingle": "a0c3b49f100c711cc6fe6aaad8c641fc68aed641",
-      "empreinte": "d1f1c390dc42cfe2b6a1af83b64ea68fa91607b4d290c652b26481c3fab74cf4",
+      "sha_epingle": "2ad21c34ea35e408265ad2129928e43991035cf2",
+      "empreinte": "efdb31ee3dcf8eba086d5f7c947b15dfd5a80efd9d4f240a032eb3ea2d0bbc27",
       "licence": "NOASSERTION",
       "resume_fr": "débogue par hypothèses vérifiées à l'exécution → corrections sûres, verrouillées par un test",
       "note": 7,
@@ -72,8 +72,14 @@
         {
           "gravite": "moyen",
           "source": "juge",
+          "categorie": "consigne",
+          "code": "Crée un journal .debug-journal.md à la racine et modifie .git/info/exclude sans demande explicite."
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
           "categorie": "execution",
-          "code": "Instrumentation de processus vivants (Frida, DAP, pwntools) sur des binaires tiers sans cadre d'autorisation explicite"
+          "code": "Outils d'instrumentation et d'exploitation (Frida, pwntools, pwndbg) prescrits sans cadre d'autorisation explicite."
         }
       ]
     },
@@ -84,8 +90,8 @@
       "repo": "EveryInc/compound-engineering-plugin",
       "chemin_skill": "skills/ce-code-review",
       "skill_md": "skills/ce-code-review/SKILL.md",
-      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-      "empreinte": "302a683cd0e3e7b02608acff092df4b52d7046012650f7bb1a325f2f940e1c3b",
+      "sha_epingle": "b2fe66d39290a23108a24b97ade6bfbfd746fce7",
+      "empreinte": "1e587eb2da48ff34a36e740b95b42be599a5da2ef048efdf900e57a825962bdb",
       "licence": "MIT",
       "resume_fr": "relit un diff ou une PR pour bugs et régressions → évite les défauts avant fusion",
       "note": 9,
@@ -104,7 +110,7 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "reseau",
-          "code": "Envoi du diff et des fichiers relus à un modèle pair externe via une route CLI (acpx) : des données de code quittent la machine, décidé par la seule invocation du skill."
+          "code": "Envoi du diff local à un modèle tiers (pair cross-model) : du code non public peut quitter la machine ; le skill exige une divulgation du destinataire, mais le risque de fuite reste réel."
         }
       ]
     },
@@ -162,11 +168,11 @@
       "repo": "obra/superpowers",
       "chemin_skill": "skills/requesting-code-review",
       "skill_md": "skills/requesting-code-review/SKILL.md",
-      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "empreinte": "e1de0c46d9b6ba89047432d7b7429d9d221388616a78f7bd08e87af79785fd4d",
+      "sha_epingle": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "empreinte": "dd78f36646bb376c065037ecdbb8b20a859dcc4b654c39fc8a22ffbcfdc8af2e",
       "licence": "MIT",
-      "resume_fr": "fait relire ton code par un sous-agent avant fusion → repère les problèmes avant qu'ils s'accumulent",
-      "note": 8,
+      "resume_fr": "fait relire le code par un sous-agent avant fusion → repère les défauts avant qu'ils s'accumulent",
+      "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
@@ -263,10 +269,10 @@
       "repo": "obra/superpowers",
       "chemin_skill": "skills/subagent-driven-development",
       "skill_md": "skills/subagent-driven-development/SKILL.md",
-      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "empreinte": "2295e000c7f842505926dac86486c30cb839ddb59e047fdcf33e950f46edced2",
+      "sha_epingle": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "empreinte": "e1111f35b63d7bbcbe70bdde38b3b51b60f4e2e6acce7a789765284b4d06ca7e",
       "licence": "MIT",
-      "resume_fr": "exécute un plan avec un sous-agent frais par tâche et relecture → moins d'erreurs, contexte préservé",
+      "resume_fr": "exécute ton plan tâche par tâche avec sous-agents relus → moins de régressions, contexte préservé",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": "moyen",
@@ -294,12 +300,37 @@
           "gravite": "moyen",
           "source": "juge",
           "categorie": "consigne",
-          "code": "Règle « Rulings, not stalls » : l'agent tranche seul les conflits et plans défectueux et continue, ce qui réduit les points de contrôle humains hors des quatre cas listés."
+          "code": "Les rulings pris seul au nom du développeur peuvent valider des décisions contestables sans relecture humaine avant la fusion"
         }
       ]
     }
   ],
   "ajouts": [
+    {
+      "id": "obra/superpowers/skills/systematic-debugging",
+      "nom": "systematic-debugging",
+      "place": "ajout",
+      "repo": "obra/superpowers",
+      "chemin_skill": "skills/systematic-debugging",
+      "skill_md": "skills/systematic-debugging/SKILL.md",
+      "sha_epingle": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "empreinte": "40bd7c83ae2daf8e020801348e7f0163150128b7024ea6807e4fdb25922755d9",
+      "licence": "MIT",
+      "resume_fr": "te fait trouver la cause racine d'abord → évite les rustines qui masquent le bug",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "condition-based-waiting-example.ts, find-polluter.sh"
+        }
+      ]
+    },
     {
       "id": "addyosmani/agent-skills/skills/debugging-and-error-recovery",
       "nom": "debugging-and-error-recovery",
@@ -324,15 +355,69 @@
       "repo": "mattpocock/skills",
       "chemin_skill": "skills/engineering/code-review",
       "skill_md": "skills/engineering/code-review/SKILL.md",
-      "sha_epingle": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
-      "empreinte": "4e26ce5c96ef2453171a7b6c04dc4daceb80588158dde2836d6d02651e4a0470",
+      "sha_epingle": "665a2d04a818b88e57e5f535f958794134857c25",
+      "empreinte": "efdb78ac9d7cb7755433f05760f31d2cfa57b82f05f2f5785eb2ce35bccf4a2c",
       "licence": "MIT",
-      "resume_fr": "revoit tes changements aux standards et à la spec → moins d'oublis avant fusion",
+      "resume_fr": "compare tes changements aux standards et à la spec → repère les écarts avant fusion",
       "note": 9,
       "editeur_confiance": false,
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
+    },
+    {
+      "id": "dietrichgebert/ponytail/skills/ponytail-review",
+      "nom": "ponytail-review",
+      "place": "ajout",
+      "repo": "DietrichGebert/ponytail",
+      "chemin_skill": "skills/ponytail-review",
+      "skill_md": "skills/ponytail-review/SKILL.md",
+      "sha_epingle": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "empreinte": "75de77963ab5246723435633673d0735e86c45973478867c4c69dd7933f71d5e",
+      "licence": "MIT",
+      "resume_fr": "relit tes changements, repère bugs et code superflu → code plus sûr et plus léger",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "alibaba/open-code-review/skills/open-code-review",
+      "nom": "open-code-review",
+      "place": "ajout",
+      "repo": "alibaba/open-code-review",
+      "chemin_skill": "skills/open-code-review",
+      "skill_md": "skills/open-code-review/SKILL.md",
+      "sha_epingle": "868682e1f1e2203a330e5f1b1ea10741ecfec850",
+      "empreinte": "3d904baea315f92d0c56c34980dcbe6e892250f4cf8e400fa482dd9a00eb5e89",
+      "licence": "Apache-2.0",
+      "resume_fr": "revoit tes changements avec ton propre modèle → repère les régressions avant la fusion",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "eleve",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/review_pr.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "reseau",
+          "code": "Le diff et le code du dépôt sont envoyés au fournisseur LLM configuré (possiblement externe), ce qui peut exposer du code privé."
+        },
+        {
+          "gravite": "eleve",
+          "source": "juge",
+          "categorie": "destruction",
+          "code": "L'étape --cleanup supprime le snapshot de revue (modifications non poussées incluses) après consentement explicite de l'utilisateur."
+        }
+      ]
     },
     {
       "id": "addyosmani/agent-skills/skills/browser-testing-with-devtools",
@@ -350,6 +435,88 @@
       "risque_max": null,
       "risque_max_projet": null,
       "risques": []
+    },
+    {
+      "id": "obra/superpowers/skills/finishing-a-development-branch",
+      "nom": "finishing-a-development-branch",
+      "place": "ajout",
+      "repo": "obra/superpowers",
+      "chemin_skill": "skills/finishing-a-development-branch",
+      "skill_md": "skills/finishing-a-development-branch/SKILL.md",
+      "sha_epingle": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "empreinte": "995bec4b5e88bf69059c645511891f382bce215611ff8c34fc920a17ec7d37f0",
+      "licence": "MIT",
+      "resume_fr": "te propose fusion, PR ou conservation après tests verts → protège tes fichiers non commités",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "cherryhq/cherry-studio/.agents/skills/gh-create-pr",
+      "nom": "gh-create-pr",
+      "place": "ajout",
+      "repo": "CherryHQ/cherry-studio",
+      "chemin_skill": ".agents/skills/gh-create-pr",
+      "skill_md": ".agents/skills/gh-create-pr/SKILL.md",
+      "sha_epingle": "75f3bc11c64d63b763fb5773078c35d5e34eb71a",
+      "empreinte": "f3dfcf8914ab6d36fa3866250d72e86049f620b06ed6b2ac94aac726d3b77b62",
+      "licence": "AGPL-3.0",
+      "resume_fr": "remplit chaque section du template de PR → évite les PR incomplètes rejetées en revue",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "topoteretes/cognee/.agents/skills/cognee-permissions",
+      "nom": "cognee-permissions",
+      "place": "ajout",
+      "repo": "topoteretes/cognee",
+      "chemin_skill": ".agents/skills/cognee-permissions",
+      "skill_md": ".agents/skills/cognee-permissions/SKILL.md",
+      "sha_epingle": "351fc3274bd7697307e5caec3cd487fdcac62329",
+      "empreinte": "e80ad9407607c4f0f6fc06e3e05fbfea0fa1170bcd39b5ae99898ed46954ebcd",
+      "licence": "Apache-2.0",
+      "resume_fr": "{\"resume_fr\": \"gère utilisateurs, rôles et partages de datasets → évite les fuites de données entre équipes\"}",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": null,
+      "risque_max_projet": null,
+      "risques": []
+    },
+    {
+      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
+      "nom": "ce-dogfood",
+      "place": "ajout",
+      "repo": "EveryInc/compound-engineering-plugin",
+      "chemin_skill": "skills/ce-dogfood",
+      "skill_md": "skills/ce-dogfood/SKILL.md",
+      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
+      "empreinte": "26fa2b40ef5ee5c6f3b2a16e1f0395a725a72156fc7ae10f4b37d75a70188f93",
+      "licence": "MIT",
+      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
+      "note": 9,
+      "editeur_confiance": false,
+      "risque_max": "moyen",
+      "risque_max_projet": "eleve",
+      "risques": [
+        {
+          "gravite": "moyen",
+          "gravite_projet": "eleve",
+          "source": "scan",
+          "code": "scripts lancés par le SKILL.md ou une annexe",
+          "detail": "scripts/packs-resolve.py"
+        },
+        {
+          "gravite": "moyen",
+          "source": "juge",
+          "categorie": "consigne",
+          "code": "Commits et corrections automatiques sur la branche active sans validation humaine, y compris sur un checkout de l'utilisateur pour les branches non PR."
+        }
+      ]
     },
     {
       "id": "everyinc/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
@@ -390,91 +557,6 @@
       ]
     },
     {
-      "id": "obra/superpowers/skills/finishing-a-development-branch",
-      "nom": "finishing-a-development-branch",
-      "place": "ajout",
-      "repo": "obra/superpowers",
-      "chemin_skill": "skills/finishing-a-development-branch",
-      "skill_md": "skills/finishing-a-development-branch/SKILL.md",
-      "sha_epingle": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "empreinte": "79af101c0a3c11d3007579708febeed1350a21800ad602efe1fa7ae6addd9103",
-      "licence": "MIT",
-      "resume_fr": "te fait choisir merge, PR ou conservation après tests verts → évite les fusions hasardeuses",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "alibaba/open-code-review/skills/open-code-review",
-      "nom": "open-code-review",
-      "place": "ajout",
-      "repo": "alibaba/open-code-review",
-      "chemin_skill": "skills/open-code-review",
-      "skill_md": "skills/open-code-review/SKILL.md",
-      "sha_epingle": "de86a3b8461833376ede9c1ad03cf267d9056432",
-      "empreinte": "b25b8e7a1a0b5533a1fa34e06c84b465ba742bf7545a7ed9c04bca4f519de6bd",
-      "licence": "Apache-2.0",
-      "resume_fr": "relit tes changements avec ton propre modèle → repère les bugs ligne par ligne",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "eleve",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/review_pr.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "reseau",
-          "code": "Le mode natif envoie le diff et le contexte métier à un fournisseur LLM tiers configuré par l'utilisateur ; le skill ne le signale pas clairement comme une fuite de code potentielle."
-        },
-        {
-          "gravite": "eleve",
-          "source": "juge",
-          "categorie": "destruction",
-          "code": "Le nettoyage du snapshot PR peut supprimer des modifications locales non poussées ; il dépend d'un consentement explicite, mais le risque reste élevé."
-        }
-      ]
-    },
-    {
-      "id": "everyinc/compound-engineering-plugin/skills/ce-dogfood",
-      "nom": "ce-dogfood",
-      "place": "ajout",
-      "repo": "EveryInc/compound-engineering-plugin",
-      "chemin_skill": "skills/ce-dogfood",
-      "skill_md": "skills/ce-dogfood/SKILL.md",
-      "sha_epingle": "fc5b828b43fbed47dc05e07dd9d1967b0b1bce13",
-      "empreinte": "26fa2b40ef5ee5c6f3b2a16e1f0395a725a72156fc7ae10f4b37d75a70188f93",
-      "licence": "MIT",
-      "resume_fr": "teste la branche dans un navigateur, corrige les petites casses → moins de régressions avant livraison",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "moyen",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "moyen",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "scripts lancés par le SKILL.md ou une annexe",
-          "detail": "scripts/packs-resolve.py"
-        },
-        {
-          "gravite": "moyen",
-          "source": "juge",
-          "categorie": "consigne",
-          "code": "Commits et corrections automatiques sur la branche active sans validation humaine, y compris sur un checkout de l'utilisateur pour les branches non PR."
-        }
-      ]
-    },
-    {
       "id": "pascalorg/editor/.agents/skills/open-pr",
       "nom": "open-pr",
       "place": "ajout",
@@ -498,82 +580,6 @@
           "detail": "Bash(git *) Bash(gh *) Read Write"
         }
       ]
-    },
-    {
-      "id": "pascalorg/editor/.agents/skills/review-architecture",
-      "nom": "review-architecture",
-      "place": "ajout",
-      "repo": "pascalorg/editor",
-      "chemin_skill": ".agents/skills/review-architecture",
-      "skill_md": ".agents/skills/review-architecture/SKILL.md",
-      "sha_epingle": "d1a23f1d2fff6fd1c6ef26c474daf319c82894b5",
-      "empreinte": "43826c8ec48086afc099c5b01fe567faeee4762aaf21a866e556d5deaa96cb99",
-      "licence": "MIT",
-      "resume_fr": "vérifie une PR selon les règles d'architecture Pascal → évite les dépendances interdites entre packages",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": "info",
-      "risque_max_projet": "eleve",
-      "risques": [
-        {
-          "gravite": "info",
-          "gravite_projet": "eleve",
-          "source": "scan",
-          "code": "frontmatter allowed-tools",
-          "detail": "Bash(git *) Bash(gh *) Read Grep Glob"
-        }
-      ]
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/code-review",
-      "nom": "reviewing-ffmpeg-skill-changes",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/code-review",
-      "skill_md": ".claude/skills/code-review/SKILL.md",
-      "sha_epingle": "6337b6e05274b99398f1fc12e6775323bbd527cf",
-      "empreinte": "50fc6f544e0b0b7011263fe92d94c90ed4a1827ceb02fd75d5c5f22e9790d571",
-      "licence": "MIT",
-      "resume_fr": "vérifie les affirmations des résultats JSON avant commit → évite les faux succès signalés à l'agent",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "kajisho5/ffmpeg-skill/.claude/skills/sibling-sweep",
-      "nom": "sweeping-defect-siblings",
-      "place": "ajout",
-      "repo": "kajisho5/ffmpeg-skill",
-      "chemin_skill": ".claude/skills/sibling-sweep",
-      "skill_md": ".claude/skills/sibling-sweep/SKILL.md",
-      "sha_epingle": "6337b6e05274b99398f1fc12e6775323bbd527cf",
-      "empreinte": "8dfabaa0611a9b51d9729294926fd4577a867dd4f7596c166ae715a4b250f528",
-      "licence": "MIT",
-      "resume_fr": "balaie les outils voisins d'un bug signalé → évite de corriger les défauts un par un",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
-    },
-    {
-      "id": "e2e-inc/e2e/.dev/skills/writing-pr",
-      "nom": "writing-pr",
-      "place": "ajout",
-      "repo": "e2e-inc/e2e",
-      "chemin_skill": ".dev/skills/writing-pr",
-      "skill_md": ".dev/skills/writing-pr/SKILL.md",
-      "sha_epingle": "aaeca6b42d3f16538215088a89ae5aff3f334332",
-      "empreinte": "3655590dddb8ccccbe6a40a2f3ed47b700f22b3c290e8d847cec06c5d1176c79",
-      "licence": "Apache-2.0",
-      "resume_fr": "réécrit la description de PR après chaque push → évite un corps périmé",
-      "note": 9,
-      "editeur_confiance": false,
-      "risque_max": null,
-      "risque_max_projet": null,
-      "risques": []
     }
   ]
 }

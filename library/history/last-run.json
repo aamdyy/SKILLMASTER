@@ -1,17 +1,17 @@
 {
-  "le": "2026-12-07T17:29:08.876Z",
-  "duree_min": 14,
+  "le": "2026-12-14T23:07:09.018Z",
+  "duree_min": 13,
   "skills": 1494,
   "cout": {
-    "total": 1.953778485,
-    "haiku": 0.5380916200000001,
-    "resumes": 0.17256205499999988,
-    "classements": 1.1150467,
-    "alertes": 0.014215549999999999,
-    "intentions": 0.01710615,
-    "traduction": 0.09675640999999997
+    "total": 1.8921135299999994,
+    "haiku": 0.5506102049999995,
+    "resumes": 0.17990405,
+    "classements": 1.0319028,
+    "alertes": 0.016420925000000003,
+    "intentions": 0.018740095,
+    "traduction": 0.09453545500000002
   },
   "tetes_changees": 1,
-  "nouveaux": 50,
+  "nouveaux": 38,
   "archives": 1
 }

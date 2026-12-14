@@ -1,6 +1,6 @@
 {
   "type": "android",
-  "genere_le": "2026-12-07T17:26:49.624Z",
+  "genere_le": "2026-12-14T23:05:27.170Z",
   "version_juge": "v3",
   "regles": "finale de 25 au plus : épinglés, tenants, puis les meilleurs au score qualité × poids + pertinence × poids avec une pertinence ≥ 6 ; Sonnet range la finale en 3 tirages, écarte les technos hors stack, et applique l’avantage au tenant (2 changements au plus, retenus à la majorité des tirages) ; type principal unique ; les 5 à 8 premiers avec une note du juge ≥ 6 (ajouts : ≥ 5) ; type confirmé par le juge ET la détection ; ni Expo ni React Native dans ios et android ; pas de risque critique ; pas de choix visuels autonomes pour les types à écrans ; 2 skills par dépôt au plus, sauf éditeurs de confiance et exceptions ; épinglages et exclusions dans library/overrides.json",
   "tenants_de": "tour précédent",
@@ -50,7 +50,7 @@
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Description précise et savoir-faire réel (phases, stabilité, faux pistes). Précision bonne avec exemples. Défaut : renvoie vers une « Gradle run » et des skills externes non fournis, formulations parfois très denses."
+      "raison": "Description précise et savoir-faire réel (phases snapshot, stabilité Compose 2.0.20+, pièges de faux pistes). Renvoie à des skills absents (gradle-run, compose-state-and-effects, compose-component-design) et contient des consignes de procédure un peu alambiquées."
     },
     {
       "id": "chrisbanes/skills/skills/compose-component-design",
@@ -279,14 +279,14 @@
       "id": "chrisbanes/skills/skills/compose-focus-navigation",
       "nom": "compose-focus-navigation",
       "repo": "chrisbanes/skills",
-      "resume_fr": "encadre la navigation D-pad et clavier de Compose → évite les focus perdus",
+      "resume_fr": "gère le focus D-pad et clavier avec FocusRequester → navigation TV et desktop sans focus perdu",
       "note": 9,
       "pertinence": 6,
       "score_pack": 7.8,
       "note_juge": 9,
       "modele": "haiku",
       "risque_max": null,
-      "raison": "Skill Compose ciblé, avec pièges réels (focus initial en LaunchedEffect, AnimatedContent, focusProperties, consommation des touches) et exemples de code et de test. Qualité réduite par une étape 2 confuse et un renvoi vers un skill non fourni."
+      "raison": "Déclenchement précis et pièges réels (identité dans AnimatedContent, focus après chargement, consommation ciblée des touches). Qualité amoindrie par une phrase parasite issue d'une revue et un renvoi vers un autre skill non fourni."
     },
     {
       "id": "athevon/genjutsu/skills/_jutsu/compose-graphics",
